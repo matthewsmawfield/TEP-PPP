@@ -3,7 +3,7 @@
 TEP Cosmological Distance Models
 =================================
 
-Version: TEP v0.10 (Jakarta)
+Version: TEP v0.14 (Jakarta)
 
 Provides the luminosity-distance--redshift relation for competing hypotheses,
 used by standard-siren and cosmology analyses across the TEP corpus.
@@ -33,16 +33,17 @@ Functions ``f_T_suppression``, ``f_T``, ``conformal_factor_native``,
 
 import numpy as np
 from scipy.integrate import cumulative_trapezoid, quad
+from scipy.interpolate import CubicSpline
 from . import constants as tep_const
 
 C_KM_S = 299792.458  # speed of light, km/s
 C_KMS = C_KM_S  # alias for backward compatibility
 
-_Z_CAP_FACTOR = 3.0
-# Numerical guardrail for exploratory parameter scans. The validated native
-# TEP parameter ranges stay well above this floor; hitting it means the scan is
-# outside the calibrated EFT regime rather than a new physical branch.
 _A_MIN = 0.1
+# The native TEP suppression factor S(z) = exp(-(z/z_T)^n_T) decays faster than
+# any power of z at high redshift, so A(z) -> 1 and alpha_A(z) -> 0 as z -> infinity.
+# No artificial redshift cap is used: the model is evaluated at the requested z
+# and reduces to the standard radiation-era rate at z >> z_T.
 
 
 def _as_array(z):
@@ -62,41 +63,24 @@ def _validate_tep_params(z_T, n_T, epsilon_T=None):
         raise ValueError("epsilon_T must be finite and non-negative")
 
 
-def _z_effective(z, z_T):
-    z_arr = _as_array(z)
-    cap = z_T * _Z_CAP_FACTOR
-    if np.any(z_arr > cap):
-        import warnings
-        warnings.warn(
-            f"_z_effective: z values above {cap} capped to {cap} for numerical stability. "
-            "High-z physics may differ from full TEP model.",
-            RuntimeWarning, stacklevel=3
-        )
-    return np.where(z_arr > cap, cap, z_arr)
-
-
 def f_T_suppression(z, z_T, n_T):
     """
     Early-universe suppression factor S(z) = exp(-(z/z_T)^n_T).
 
+    Decays super-exponentially at z >> z_T, ensuring the native TEP model
+    asymptotes to the standard expansion rate in the radiation era.
+
     Matches hi_class ``tep_f_transition`` (suppression only; the full
     transition function is ``f_T`` = ln(1+z) * S(z)).
-
-    At z = 0, S(0) = exp(0) = 1.0 (no suppression in the local universe).
-    For z < 0 (unphysical), returns 0.
     """
     _validate_tep_params(z_T, n_T)
     z_arr = _as_array(z)
-    out = np.zeros_like(z_arr, dtype=float)
-    # z = 0: S(0) = exp(0) = 1.0
-    mask_zero = z_arr == 0.0
-    if np.any(mask_zero):
-        out[mask_zero] = 1.0
-    # z > 0: S(z) = exp(-(z_eff/z_T)^n_T)
+    # z <= 0 returns the continuous z -> 0+ limit S(0) = 1, as in hi_class.
+    out = np.ones_like(z_arr, dtype=float)
     mask = z_arr > 0.0
     if np.any(mask):
-        z_eff = _z_effective(z_arr[mask], z_T)
-        out[mask] = np.exp(-np.power(z_eff / z_T, n_T))
+        z_pos = z_arr[mask]
+        out[mask] = np.exp(-np.power(z_pos / z_T, n_T))
     return _scalar_result(z, out)
 
 
@@ -120,6 +104,9 @@ def conformal_factor_native(z, epsilon_T, z_T, n_T):
     """
     Covariant conformal factor A(z) = exp(epsilon_T * ln(1+z) * S(z)).
 
+    At z >> z_T the suppression S(z) makes A(z) -> 1, so the Jordan-frame
+    metric reduces to the Einstein-frame static geometry and H_TEP -> H_LCDM.
+
     Matches hi_class ``tep_gamma_factor``.
     """
     _validate_tep_params(z_T, n_T, epsilon_T)
@@ -141,7 +128,8 @@ def alpha_A_native(z, epsilon_T, z_T, n_T):
     Jordan-frame coupling alpha_A = d ln A / d ln a_J.
 
     Since a_J = 1 / (1 + z), this is the negative of
-    d ln A / d ln(1+z).
+    d ln A / d ln(1+z).  At z >> z_T, alpha_A -> 0 because the
+    suppression S(z) decays faster than ln(1+z) grows.
 
     Matches hi_class ``tep_M_factor`` intermediate.
     """
@@ -150,12 +138,14 @@ def alpha_A_native(z, epsilon_T, z_T, n_T):
     out = np.zeros_like(z_arr, dtype=float)
     if epsilon_T == 0.0:
         return _scalar_result(z, out)
-    mask = z_arr > 0.0
+    # Clamp z <= 0 to the z -> 0+ limit (alpha_A(0) = -epsilon_T), matching
+    # hi_class tep_alpha_A; returning 0 there made M(z) discontinuous at z = 0.
+    mask = np.ones_like(z_arr, dtype=bool)
     if np.any(mask):
-        z_pos = z_arr[mask]
+        z_pos = np.maximum(z_arr[mask], 0.0)
         S = f_T_suppression(z_pos, z_T, n_T)
         dS = np.zeros_like(S)
-        deriv_mask = (z_pos > 1e-10) & (z_pos <= z_T * _Z_CAP_FACTOR)
+        deriv_mask = z_pos > 1e-10
         if np.any(deriv_mask):
             z_d = z_pos[deriv_mask]
             S_d = S[deriv_mask]
@@ -170,6 +160,9 @@ def jordan_frame_M(z, epsilon_T, z_T, n_T):
     """
     Jordan-frame expansion modifier M(z) = A(z) / (1 - alpha_A(z)).
 
+    H_TEP = M * H_LCDM.  At z >> z_T, A -> 1 and alpha_A -> 0, so M -> 1
+    and the effective rate reduces to the standard radiation-era rate.
+
     Matches hi_class ``tep_M_factor``; H_TEP = M * H_LCDM.
     """
     _validate_tep_params(z_T, n_T, epsilon_T)
@@ -178,9 +171,11 @@ def jordan_frame_M(z, epsilon_T, z_T, n_T):
         return _scalar_result(z, np.ones_like(z_arr, dtype=float))
     z_arr = _as_array(z)
     out = np.ones_like(z_arr, dtype=float)
-    mask = z_arr > 0.0
+    # Clamp z <= 0 to the z -> 0+ limit so M(0) = 1/(1 + epsilon_T) is
+    # continuous with interior values, matching hi_class tep_M_factor.
+    mask = np.ones_like(z_arr, dtype=bool)
     if np.any(mask):
-        z_pos = z_arr[mask]
+        z_pos = np.maximum(z_arr[mask], 0.0)
         A = conformal_factor_native(z_pos, epsilon_T, z_T, n_T)
         alpha = alpha_A_native(z_pos, epsilon_T, z_T, n_T)
         denom = 1.0 - alpha
@@ -292,13 +287,17 @@ def hubble_modifier_tep_c0(z, phi0, n=1.0, beta_A=tep_const.BETA_A):
     return phenomenological_redshift_factor(z, phi0, n, beta_A) / denom
 
 
-def luminosity_distance_tep(z, H0, phi0, n=1.0, beta_A=tep_const.BETA_A, Om=0.315):
+def luminosity_distance_tep(z, H0, phi0, n=1.0, beta_A=tep_const.BETA_A, Om=0.315, C_T_optical=1.0):
     """
     Endpoint-only TEP luminosity distance in Mpc: d_L^TEP = A(z) * d_L^LCDM.
 
+    The C_T_optical parameter incorporates the phenomenological transport
+    closure from integrating the spatial-gradient variance (sigma^2 = <(nabla chi)^2>)
+    along the optical ray bundle, as required by the non-linear disformal transport equation.
+
     Accepts scalar or array-like z.
     """
-    return phenomenological_redshift_factor(z, phi0, n, beta_A) * luminosity_distance_lcdm(z, H0, Om)
+    return C_T_optical * phenomenological_redshift_factor(z, phi0, n, beta_A) * luminosity_distance_lcdm(z, H0, Om)
 
 
 def luminosity_distance_tep_c0_jordan(
@@ -309,6 +308,7 @@ def luminosity_distance_tep_c0_jordan(
     beta_A=tep_const.BETA_A,
     Om=0.315,
     include_gw_endpoint=True,
+    C_T_optical=1.0
 ):
     """
     TEP-C0 Jordan-frame GW luminosity distance in Mpc.
@@ -316,6 +316,9 @@ def luminosity_distance_tep_c0_jordan(
     The matter-frame distance integral uses physical Jordan-frame redshift and
     H_J = [A / (1 - alpha_A)] H_LCDM. For standard-siren comparisons, the
     default also applies the GW endpoint factor A(z).
+
+    For optical (EM) observations, C_T_optical represents the spatial-gradient 
+    variance coordinate correction.
     """
     if H0 <= 0.0:
         raise ValueError("H0 must be positive")
@@ -334,6 +337,7 @@ def luminosity_distance_tep_c0_jordan(
     dl = (1.0 + z_arr) * (C_KM_S / H0) * integrals
     if include_gw_endpoint:
         dl = phenomenological_redshift_factor(z_arr, phi0, n, beta_A) * dl
+    dl = C_T_optical * dl
     return dl if np.ndim(z) else float(dl[0])
 
 
@@ -361,6 +365,30 @@ def redshift_at_distance(dl_target, H0, Om=0.315, z_max=3.0):
     return brentq(f, 1e-4, z_max)
 
 
+def _integrated_distance(z, integrand):
+    """Integrate a smooth distance kernel without low-z linear interpolation bias.
+
+    A cubic interpolant of the kernel in log(1+z) is integrated analytically.
+    In contrast to interpolating a cumulative integral, this resolves the
+    origin even when low- and high-redshift objects share an evaluation batch.
+    """
+    z_arr = np.atleast_1d(np.asarray(z, dtype=float))
+    if not np.all(np.isfinite(z_arr)) or np.any(z_arr < 0):
+        raise ValueError("Distance redshifts must be finite and nonnegative")
+    if z_arr.size == 0:
+        return np.array([], dtype=float)
+    max_z = float(np.max(z_arr))
+    if max_z == 0:
+        distances = np.zeros_like(z_arr)
+    else:
+        u = np.linspace(0., np.log1p(max_z), 2049)
+        grid = np.expm1(u)
+        kernel = np.asarray(integrand(grid)) * np.exp(u)
+        primitive = CubicSpline(u, kernel).antiderivative()
+        distances = primitive(np.log1p(z_arr))-primitive(0.)
+    return float(distances[0]) if np.isscalar(z) else distances
+
+
 class TEPCosmology:
     """TEP cosmology with temporal shear effects."""
 
@@ -374,7 +402,7 @@ class TEPCosmology:
         Omega_m: float = 0.3,
         epsilon_T: float = 0.0,
         z_T: float = 5.0,
-        n_T: float = 1.0,
+        n_T: float = 2.0,
     ):
         self.H0 = H0
         self.Omega_m = Omega_m
@@ -435,19 +463,8 @@ class TEPCosmology:
 
     def comoving_distance(self, z: float | np.ndarray) -> float | np.ndarray:
         """TEP comoving distance in Mpc."""
-        z_arr = np.atleast_1d(np.asarray(z, dtype=float))
-        c = 299792.458  # km/s
-
-        max_z = float(np.max(z_arr))
-        if max_z <= 0:
-            distances = np.zeros_like(z_arr)
-            return float(distances[0]) if np.isscalar(z) else distances
-
-        grid = np.linspace(0.0, max_z, 1000)
-        integrand = c / (self.H0 * self.e_func(grid)) * self.tep_gamma(grid)
-        cumulative = cumulative_trapezoid(integrand, grid, initial=0.0)
-        distances = np.interp(z_arr, grid, cumulative)
-        return float(distances[0]) if np.isscalar(z) else distances
+        return _integrated_distance(
+            z, lambda grid: C_KM_S / (self.H0 * self.e_func(grid)) * self.tep_gamma(grid))
 
     def angular_diameter_distance(self, z: float | np.ndarray) -> float | np.ndarray:
         """TEP angular diameter distance in Mpc."""
@@ -480,25 +497,8 @@ class CosmologyFLRW:
         return np.sqrt(self.Om0 * zp1**3 + self.Ode0 + self.Ok0 * zp1**2)
 
     def comoving_distance(self, z: float | np.ndarray) -> float | np.ndarray:
-        """Comoving distance in Mpc.
-
-        Uses vectorised trapezoidal integration on a fine redshift grid,
-        which is ~100x faster than calling quad() for each redshift
-        individually and has negligible accuracy loss (<0.001%).
-        """
-        z_arr = np.atleast_1d(np.asarray(z, dtype=float))
-        c = 299792.458  # km/s
-
-        max_z = float(np.max(z_arr)) if z_arr.size > 0 else 0.0
-        if max_z <= 0.0:
-            distances = np.zeros_like(z_arr)
-            return float(distances[0]) if np.isscalar(z) else distances
-
-        grid = np.linspace(0.0, max_z, 2000)
-        integrand = c / (self.H0 * self.e_func(grid))
-        cumulative = cumulative_trapezoid(integrand, grid, initial=0.0)
-        distances = np.interp(z_arr, grid, cumulative)
-        return float(distances[0]) if np.isscalar(z) else distances
+        """Comoving distance in Mpc, with an integrated smooth kernel."""
+        return _integrated_distance(z, lambda grid: C_KM_S / (self.H0 * self.e_func(grid)))
 
     def angular_diameter_distance(self, z: np.ndarray) -> np.ndarray:
         """Angular diameter distance in Mpc."""
@@ -759,18 +759,41 @@ def evaluate_tep_eft_sector(alpha_A):
     Returns the exact dimensionless Bellini-Sawicki parameters and
     stability discriminants in the pure conformal limit (beta_A = -1.0).
 
-    Mapping from TEP bi-metric action to Jordan-frame EFT:
-      alpha_M = d ln M_*^2 / d ln a = -2 alpha_A
+    Canonical derivation (Jordan/matter frame). The Weyl transform
+    g_tilde = A^2(phi) g of the canonical Einstein-frame scalar sector
+    maps to the scalar-tensor action
+
+        F(phi) R_tilde/2 + W(phi) X_tilde - U(phi),
+        F = M_Pl^2 A^-2,
+        W = A^-2 (1 - 6 M_Pl^2 A_,phi^2/A^2)  [= A^-2(1 - 6 beta_A^2)
+            for A = exp(beta_A phi/M_Pl)],
+        U = A^-4 V,
+
+    with X_tilde = -(1/2) g_tilde^{mn} phi_,m phi_,n.  The standard
+    Horndeski map (identical to the hi_class brans_dicke model:
+    alpha_B = -alpha_M, alpha_K = 2X G2_X/(H^2 M_*^2)) then gives:
+
+      alpha_M = d ln F / d ln a = -2 alpha_A
       alpha_B = -alpha_M = 2 alpha_A
-      alpha_K = -5 alpha_A^2   (conformal anomaly from kinetic mixing)
       alpha_T = 0
+      alpha_K = (W/F) (d phi/d ln a)^2
+              = (1 - 6 beta_A^2)/beta_A^2 * alpha_A^2
+              = -5 alpha_A^2   (beta_A = -1)
 
     Physical no-ghost discriminant:
       D = alpha_K + (3/2) alpha_B^2
         = -5 alpha_A^2 + (3/2)(4 alpha_A^2)
         = alpha_A^2  >= 0  (strictly, for all z)
 
-    Sound speed: c_s^2 = 1 exactly (conformal isomorphism to FLRW).
+    Equivalently the Jordan ghost-free combination is
+    2WF + 3F_,phi^2 = 2 M_Pl^2 A^-4 > 0: the beta_A^2 pieces of the
+    explicit kineticity (negative for |beta_A| > 1/sqrt(6)) and the
+    braiding-generated kineticity cancel, which is the discriminant
+    signature of a canonical Einstein-frame scalar.  The boundary
+    W = 0 at beta_A^2 = 1/6 is the f(R) limit, where the entire
+    scalar kineticity resides in the braiding.
+
+    Sound speed: c_s^2 = 1 exactly (Jordan G2 linear in X_tilde).
     """
     alpha_A = np.atleast_1d(alpha_A)
 
@@ -803,7 +826,7 @@ def evaluate_tep_eft_sector(alpha_A):
     }
 
 
-def tep_alpha_M(z, epsilon_T=0.1, z_T=3.0, n_T=1.0):
+def tep_alpha_M(z, epsilon_T=0.1, z_T=3.0, n_T=2.0):
     """
     Planck-mass running alpha_M = d ln M_*^2 / d ln a = -2 alpha_A.
     Uses the exact native TEP conformal-factor derivative.
@@ -812,24 +835,27 @@ def tep_alpha_M(z, epsilon_T=0.1, z_T=3.0, n_T=1.0):
     return -2.0 * alpha_A
 
 
-def tep_alpha_B(z, epsilon_T=0.1, z_T=3.0, n_T=1.0):
+def tep_alpha_B(z, epsilon_T=0.1, z_T=3.0, n_T=2.0):
     """
     Kinetic braiding alpha_B = -alpha_M = 2 alpha_A.
     """
     return -tep_alpha_M(z, epsilon_T, z_T, n_T)
 
 
-def tep_alpha_K(z, epsilon_T=0.1, z_T=3.0, n_T=1.0):
+def tep_alpha_K(z, epsilon_T=0.1, z_T=3.0, n_T=2.0):
     """
-    Kineticity alpha_K = -5 alpha_A^2.
-    The apparent negative value is balanced by the full no-ghost
-    discriminant D = alpha_K + (3/2) alpha_B^2 = +alpha_A^2.
+    Kineticity alpha_K = (1 - 6 beta_A^2)/beta_A^2 * alpha_A^2 = -5 alpha_A^2
+    (beta_A = -1), from the canonical Jordan-frame Weyl derivation in
+    evaluate_tep_eft_sector. The negative explicit kineticity is the
+    required Jordan-frame signature of a canonical Einstein-frame scalar
+    at |beta_A| > 1/sqrt(6); the no-ghost discriminant
+    D = alpha_K + (3/2) alpha_B^2 = +alpha_A^2 remains positive.
     """
     alpha_A = alpha_A_native(z, epsilon_T, z_T, n_T)
     return -5.0 * (alpha_A ** 2)
 
 
-def get_hiclass_perturbation_params(epsilon_T, z_T=3.0, n_T=1.0, tep_perturbations='minimal_conformal'):
+def get_hiclass_perturbation_params(epsilon_T, z_T=3.0, n_T=2.0, tep_perturbations='minimal_conformal'):
     """
     Configures hi_class for the active scalar perturbation closure.
     """
@@ -847,7 +873,7 @@ def get_hiclass_perturbation_params(epsilon_T, z_T=3.0, n_T=1.0, tep_perturbatio
     return params
 
 
-def check_stability(z, epsilon_T=0.1, z_T=3.0, n_T=1.0):
+def check_stability(z, epsilon_T=0.1, z_T=3.0, n_T=2.0):
     """
     Checks no-ghost (D > 0) and gradient (c_s^2 > 0) stability.
     For the pure conformal limit, D = alpha_A^2 and c_s^2 = 1 exactly.

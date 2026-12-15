@@ -59,7 +59,7 @@ def _meta_lambda_pattern() -> str:
 
 
 def main() -> int:
-    manuscripts = sorted(ROOT.glob("33-TEP-PPP-*.md"))
+    manuscripts = sorted(ROOT.glob("B33-TEP-PPP-*.md"))
     if not manuscripts:
         print("FAIL: no generated manuscript found")
         return 1

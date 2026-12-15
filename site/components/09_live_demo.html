@@ -57,22 +57,25 @@
             $-5.63\%$ ($5$ of $24$) at the deployed penalty yet climbs
             monotonically with shrinkage to a resolved plateau peaking at $+2.75\%$ ($20$ of $24$,
             CI $[+1.45, +4.22]\%$) at $\lambda = 5\times10^{6}$ ($+2.57\%$, $22$ of $24$, CI $[+1.42, +3.85]\%$
-            under causal per-seal holdout-Gram selection, and $+3.39\%$, $22$ of $24$, CI $[+1.89, +5.11]\%$
-            untapered), against an
+            when selecting regularisation on the newest member's overlapping holdout Gram, whose target epochs
+            share $89.1\%$ with the next evaluation window, and $+3.39\%$, $22$ of $24$, CI $[+1.89, +5.11]\%$
+            untapered; strictly future zero-overlap slices and the $7{,}140$-pair strict-future lattice average
+            $-0.68\%$ and $-2.09\%$), against an
             oracle-replay echo ceiling of $+47.48\%$ &mdash; establishing
             the sealed figure as verified retrodiction of the observed
             field with a small, spatially specific ($z = +5.8$ to $+6.6$ under station permutation)
-            forward component frozen under a hashed prospective preregistration
+            clean-origin plateau frozen under a hashed prospective preregistration
             (<code>results/outputs/step_180_prospective_preregistration.json</code>,
             commitment SHA-256 <code>e12f4d5f&hellip;</code>): the honest boundary of the ex-ante claim. Finally, the
-            per-epoch correction is a completed-window batch estimate: the
-            feature basis (station-curve lag shifts and multi-scale smoothing)
+            archived per-epoch correction is a completed-window batch estimate: the
+            archived feature basis (station-curve lag shifts and multi-scale smoothing)
             reads the streaming station data symmetrically about each scored
             epoch, up to roughly half an hour inside the two-hour window, so
-            the scores characterise a final-product estimate of the whole
-            holdout rather than a strictly per-epoch streaming forecast; a
-            per-epoch deployment would emit with equivalent latency or use
-            causal-only filters.
+            the archived scores characterise a final-product estimate of the whole
+            holdout rather than a strictly per-epoch streaming forecast; the
+            production feature builder now defaults to strictly trailing-only
+            causal filters (<code>TEP_CAUSAL_RIDGE_STRICT_CAUSAL=1</code>) for
+            prospective per-epoch deployment.
         </p>
     </div>
 

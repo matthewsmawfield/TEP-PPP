@@ -1,0 +1,476 @@
+{
+  "step": "79c",
+  "title": "Vector-area holonomy estimator (exact geometry, transverse rank-2 + joint network)",
+  "timestamp": "2026-12-09T18:26:54.696481+00:00",
+  "pairs": [
+    {
+      "pair": "WTZR-WTZZ",
+      "baseline_km": 0.0033023053674794203,
+      "n_obs": 11465,
+      "Ft_vector_m^-1": [
+        1.5688728761786762e-08,
+        -4.264377505571209e-08,
+        1.8318733211146415e-09
+      ],
+      "Ft_magnitude": 4.547508681715407e-08,
+      "z": 105.9632088605285,
+      "leverage_total": 0.11414134624184555,
+      "sigma_F_formal": 1.2900446485398536e-09,
+      "sigma_F_empirical": 6.051853754087804e-10,
+      "injection_recovery_magnitude": 1.0000000001709801,
+      "null_Ft_magnitude_mean": 7.704456386993946e-10,
+      "transverse_basis": {
+        "u1": [
+          -0.316101841445666,
+          0.9487252636220135,
+          0.0
+        ],
+        "u2": [
+          -0.5772554201076945,
+          -0.19233334272547967,
+          -0.7935893555437424
+        ],
+        "bhat": [
+          -0.7528982705458609,
+          -0.2508550566390564,
+          0.6084537244258331
+        ]
+      }
+    },
+    {
+      "pair": "ZIM2-ZIMM",
+      "baseline_km": 0.018771100979916886,
+      "n_obs": 21696,
+      "Ft_vector_m^-1": [
+        2.6267009829469433e-11,
+        4.611969196108125e-12,
+        -5.378941598368721e-11
+      ],
+      "Ft_magnitude": 6.003771595516803e-11,
+      "z": 27.971513756699128,
+      "leverage_total": 0.26875700033233957,
+      "sigma_F_formal": 9.943684295609499e-12,
+      "sigma_F_empirical": 2.9506124228821946e-12,
+      "injection_recovery_magnitude": 1.0000000000003049,
+      "null_Ft_magnitude_mean": 3.658309280714791e-12,
+      "transverse_basis": {
+        "u1": [
+          0.9887140694320878,
+          0.1498148487535219,
+          -0.0
+        ],
+        "u2": [
+          -0.0017398892645964518,
+          0.011482526661896857,
+          -0.99993255990932
+        ],
+        "bhat": [
+          -0.14980474522653675,
+          0.9886473904655886,
+          0.01161359691026988
+        ]
+      }
+    },
+    {
+      "pair": "WAB2-ZIMM",
+      "baseline_km": 5.199186024511033,
+      "n_obs": 12805,
+      "Ft_vector_m^-1": [
+        -1.4403074269919358e-12,
+        1.6018855951604566e-11,
+        1.1770396515742578e-12
+      ],
+      "Ft_magnitude": 1.6126489197090705e-11,
+      "z": 29.291109237319745,
+      "leverage_total": 0.09716845356114479,
+      "sigma_F_formal": 7.494138659069649e-13,
+      "sigma_F_empirical": 3.0435489958892194e-13,
+      "injection_recovery_magnitude": 0.9999999999999603,
+      "null_Ft_magnitude_mean": 5.63428581185967e-12,
+      "transverse_basis": {
+        "u1": [
+          0.14902412457104264,
+          -0.9888335604619386,
+          0.0
+        ],
+        "u2": [
+          -0.6261431059344142,
+          -0.09436413967834915,
+          -0.7739768859814679
+        ],
+        "bhat": [
+          0.7653343198802988,
+          0.11534122787160993,
+          -0.6332138501062892
+        ]
+      }
+    },
+    {
+      "pair": "PADO-VEN1",
+      "baseline_km": 35.91289102394428,
+      "n_obs": 22386,
+      "Ft_vector_m^-1": [
+        1.0542314879226164e-13,
+        2.991713478068674e-14,
+        -5.710534703096645e-14
+      ],
+      "Ft_magnitude": 1.2357222954324415e-13,
+      "z": 58.75717335608263,
+      "leverage_total": 0.2705355360405018,
+      "sigma_F_formal": 5.913220369637563e-15,
+      "sigma_F_empirical": 2.5377227185356e-15,
+      "injection_recovery_magnitude": 1.0000000000000007,
+      "null_Ft_magnitude_mean": 3.0189482749615874e-15,
+      "transverse_basis": {
+        "u1": [
+          0.9677750122686722,
+          0.2518164522591236,
+          -0.0
+        ],
+        "u2": [
+          -0.010599289760696514,
+          0.040734938826164926,
+          -0.9991137672034139
+        ],
+        "bhat": [
+          -0.25159328426041155,
+          0.9669173383130831,
+          0.04209133146626042
+        ]
+      }
+    },
+    {
+      "pair": "BRUX-REDU",
+      "baseline_km": 104.77193734153582,
+      "n_obs": 19354,
+      "Ft_vector_m^-1": [
+        -6.327998075900332e-13,
+        7.212659002879832e-13,
+        7.215622390677097e-14
+      ],
+      "Ft_magnitude": 9.622196298417019e-13,
+      "z": 140.98454174658863,
+      "leverage_total": 0.14792011131531901,
+      "sigma_F_formal": 1.5437676775103528e-14,
+      "sigma_F_empirical": 5.782375809894919e-15,
+      "injection_recovery_magnitude": 0.9999999999999866,
+      "null_Ft_magnitude_mean": 4.6961344375952926e-14,
+      "transverse_basis": {
+        "u1": [
+          0.6947797123932046,
+          -0.7192226020133239,
+          0.0
+        ],
+        "u2": [
+          -0.38660783664147746,
+          -0.3734689104580569,
+          -0.843240981907704
+        ],
+        "bhat": [
+          0.606477973131929,
+          0.5858667268879979,
+          -0.5375357164238777
+        ]
+      }
+    },
+    {
+      "pair": "BRUX-DLF1",
+      "baseline_km": 132.18239375898176,
+      "n_obs": 21709,
+      "Ft_vector_m^-1": [
+        3.544533204167622e-14,
+        -4.696208453995932e-13,
+        1.0910368711042458e-14
+      ],
+      "Ft_magnitude": 4.710829503843077e-13,
+      "z": 206.0471408961885,
+      "leverage_total": 0.11431212334916173,
+      "sigma_F_formal": 5.2286183027086885e-15,
+      "sigma_F_empirical": 1.804661624980876e-15,
+      "injection_recovery_magnitude": 1.0000000000000002,
+      "null_Ft_magnitude_mean": 2.1709475384132813e-14,
+      "transverse_basis": {
+        "u1": [
+          -0.0568303253819933,
+          0.9983838510898384,
+          0.0
+        ],
+        "u2": [
+          -0.6224214854885142,
+          -0.03542967517597892,
+          -0.7818799348488207
+        ],
+        "bhat": [
+          -0.7806163004442376,
+          -0.0444344911071102,
+          0.6234290396515101
+        ]
+      }
+    },
+    {
+      "pair": "GRAS-IENG",
+      "baseline_km": 151.33314385641043,
+      "n_obs": 20306,
+      "Ft_vector_m^-1": [
+        -4.3580444549215234e-14,
+        4.00977580998223e-13,
+        -2.2487525292439364e-13
+      ],
+      "Ft_magnitude": 4.61791246114631e-13,
+      "z": 54.65377235302457,
+      "leverage_total": 0.12508337628696534,
+      "sigma_F_formal": 1.5667558306692057e-14,
+      "sigma_F_empirical": 7.011976124572795e-15,
+      "injection_recovery_magnitude": 0.9999999999999901,
+      "null_Ft_magnitude_mean": 3.230838892166366e-14,
+      "transverse_basis": {
+        "u1": [
+          0.3883627142850037,
+          0.9215065936569224,
+          -0.0
+        ],
+        "u2": [
+          -0.6052722701065991,
+          0.25508789987840247,
+          -0.7540395496097205
+        ],
+        "bhat": [
+          -0.6948524168434537,
+          0.2928408461646728,
+          0.6568290170389627
+        ]
+      }
+    },
+    {
+      "pair": "BRUX-WSRT",
+      "baseline_km": 281.7366138430005,
+      "n_obs": 21095,
+      "Ft_vector_m^-1": [
+        5.796906155165433e-14,
+        9.599390293743522e-14,
+        -1.059456992915428e-14
+      ],
+      "Ft_magnitude": 1.1263874293654454e-13,
+      "z": 144.51668428927337,
+      "leverage_total": 0.14881625385641972,
+      "sigma_F_formal": 3.001765909652567e-15,
+      "sigma_F_empirical": 9.487673702181178e-16,
+      "injection_recovery_magnitude": 1.0000000000000124,
+      "null_Ft_magnitude_mean": 4.926622875552979e-15,
+      "transverse_basis": {
+        "u1": [
+          0.5648218857121803,
+          0.825212843707935,
+          -0.0
+        ],
+        "u2": [
+          -0.4258384683797002,
+          0.2914676965499781,
+          -0.8565676743351228
+        ],
+        "bhat": [
+          -0.7068506463663791,
+          0.48380816905806084,
+          0.5160347074413881
+        ]
+      }
+    }
+  ],
+  "verdict": {
+    "n_pairs": 8,
+    "n_test_pairs": 5,
+    "n_detected_z_gt_3": 5,
+    "detected_pairs": [
+      "PADO-VEN1",
+      "BRUX-REDU",
+      "BRUX-DLF1",
+      "GRAS-IENG",
+      "BRUX-WSRT"
+    ],
+    "common_vector_consistent": false,
+    "n_consistent": 0,
+    "n_contradicting": 5,
+    "p_gof": 0.0,
+    "lopo_r2": -0.6889159588242544,
+    "joint_network_fit": {
+      "pairs": [
+        "PADO-VEN1",
+        "BRUX-REDU",
+        "BRUX-DLF1",
+        "GRAS-IENG",
+        "BRUX-WSRT"
+      ],
+      "F_vector_m^-1": [
+        -5.040427698118623e-13,
+        2.6188465416301574e-13,
+        3.587502699050394e-13
+      ],
+      "F_magnitude": 6.718217338272372e-13,
+      "z_pooled_norm": 144.81777885493534,
+      "z": 144.81777885493534,
+      "null_F_magnitude_mean": 1.8863519842590435e-14,
+      "F_gls_empirical_m^-1": [
+        2.416009934373086e-13,
+        -1.054567468953259e-13,
+        -1.6508880792253665e-13
+      ],
+      "F_gls_formal_m^-1": [
+        1.542184640736056e-13,
+        -8.532962994519334e-14,
+        -9.224582319361953e-14
+      ],
+      "goodness_of_fit": {
+        "dof": 7,
+        "chi2_ols_empirical": 209998.20688121853,
+        "p_ols_empirical": 0.0,
+        "chi2_gls_empirical": 73766.5400014413,
+        "p_gls_empirical": 0.0,
+        "chi2_ols_formal": 46289.86166358825,
+        "p_ols_formal": 0.0,
+        "chi2_gls_formal": 21944.829720839723,
+        "p_gls_formal": 0.0,
+        "p_gof_primary": 0.0
+      },
+      "consistency_summary": {
+        "n_total": 5,
+        "n_direction_consistent": 2,
+        "n_magnitude_consistent": 3,
+        "n_consistent": 0,
+        "n_contradicting": 5,
+        "n_pass": 0,
+        "n_failed": 5,
+        "p_direction_sign": 0.8125,
+        "lopo_r2": -0.6889159588242544,
+        "n_heldout_consistent": 1,
+        "p_heldout_sign": 0.8125,
+        "common_vector_consistent": false
+      },
+      "per_pair_consistency": [
+        {
+          "pair": "PADO-VEN1",
+          "cos_with_joint_projection": -0.979869018461581,
+          "measured_mag": 1.2357222954324415e-13,
+          "predicted_mag": 5.433349615068352e-13,
+          "magnitude_ratio": 0.2274328697725254,
+          "residual_mag": 6.648774086089743e-13,
+          "chi2_emp_2dof": 52626.85644953143,
+          "p_emp_2dof": 0.0,
+          "chi2_formal_2dof": 16258.803354530788,
+          "p_formal_2dof": 0.0,
+          "direction_consistent": false,
+          "magnitude_consistent": false,
+          "consistent_with_common_vector": false
+        },
+        {
+          "pair": "BRUX-REDU",
+          "cos_with_joint_projection": 0.9623164596588375,
+          "measured_mag": 9.622196298417019e-13,
+          "predicted_mag": 5.764102400103531e-13,
+          "magnitude_ratio": 1.6693312558507274,
+          "residual_mag": 4.3663482913820874e-13,
+          "chi2_emp_2dof": 6530.140019617237,
+          "p_emp_2dof": 0.0,
+          "chi2_formal_2dof": 9567.125859203632,
+          "p_formal_2dof": 0.0,
+          "direction_consistent": true,
+          "magnitude_consistent": true,
+          "consistent_with_common_vector": false
+        },
+        {
+          "pair": "BRUX-DLF1",
+          "cos_with_joint_projection": -0.9986095697506966,
+          "measured_mag": 4.710829503843077e-13,
+          "predicted_mag": 2.9109316424930533e-13,
+          "magnitude_ratio": 1.6183236442503715,
+          "residual_mag": 7.619259104562356e-13,
+          "chi2_emp_2dof": 116375.37521726204,
+          "p_emp_2dof": 0.0,
+          "chi2_formal_2dof": 11240.89170089837,
+          "p_formal_2dof": 0.0,
+          "direction_consistent": false,
+          "magnitude_consistent": true,
+          "consistent_with_common_vector": false
+        },
+        {
+          "pair": "GRAS-IENG",
+          "cos_with_joint_projection": 0.9020908207715069,
+          "measured_mag": 4.61791246114631e-13,
+          "predicted_mag": 1.1114908845087364e-13,
+          "magnitude_ratio": 4.154701154555454,
+          "residual_mag": 3.646927802968169e-13,
+          "chi2_emp_2dof": 2066.7081747097845,
+          "p_emp_2dof": 0.0,
+          "chi2_formal_2dof": 824.1031256548678,
+          "p_formal_2dof": 1.1175835597104688e-179,
+          "direction_consistent": true,
+          "magnitude_consistent": false,
+          "consistent_with_common_vector": false
+        },
+        {
+          "pair": "BRUX-WSRT",
+          "cos_with_joint_projection": -0.9923697055496546,
+          "measured_mag": 1.1263874293654454e-13,
+          "predicted_mag": 7.049930333771028e-14,
+          "magnitude_ratio": 1.597728454095145,
+          "residual_mag": 1.828068936757446e-13,
+          "chi2_emp_2dof": 32399.12702009803,
+          "p_emp_2dof": 0.0,
+          "chi2_formal_2dof": 8398.937623300593,
+          "p_formal_2dof": 0.0,
+          "direction_consistent": false,
+          "magnitude_consistent": true,
+          "consistent_with_common_vector": false
+        }
+      ],
+      "leave_one_pair_out": [
+        {
+          "pair": "PADO-VEN1",
+          "cos_heldout": -0.9802211074469527,
+          "measured_mag": 1.2357222954324415e-13,
+          "predicted_mag_heldout": 6.362684005790541e-13,
+          "magnitude_ratio_heldout": 0.1942139974746251,
+          "residual_mag_heldout": 7.577912299460524e-13,
+          "heldout_consistent": false
+        },
+        {
+          "pair": "BRUX-REDU",
+          "cos_heldout": 0.9498710130738556,
+          "measured_mag": 9.622196298417019e-13,
+          "predicted_mag_heldout": 5.769896414449867e-13,
+          "magnitude_ratio_heldout": 1.667654946858253,
+          "residual_mag_heldout": 4.5173492734170116e-13,
+          "heldout_consistent": true
+        },
+        {
+          "pair": "BRUX-DLF1",
+          "cos_heldout": -0.9998442277502766,
+          "measured_mag": 4.710829503843077e-13,
+          "predicted_mag_heldout": 6.806386731778761e-13,
+          "magnitude_ratio_heldout": 0.6921189890442742,
+          "residual_mag_heldout": 1.151678256025347e-12,
+          "heldout_consistent": false
+        },
+        {
+          "pair": "GRAS-IENG",
+          "cos_heldout": 0.19440491417432662,
+          "measured_mag": 4.61791246114631e-13,
+          "predicted_mag_heldout": 1.1839116590654663e-14,
+          "magnitude_ratio_heldout": 39.0055493227553,
+          "residual_mag_heldout": 4.596363980576365e-13,
+          "heldout_consistent": false
+        },
+        {
+          "pair": "BRUX-WSRT",
+          "cos_heldout": -0.10390278138802406,
+          "measured_mag": 1.1263874293654454e-13,
+          "predicted_mag_heldout": 1.2022091389428917e-13,
+          "magnitude_ratio_heldout": 0.9369313481977714,
+          "residual_mag_heldout": 1.7307385808944727e-13,
+          "heldout_consistent": false
+        }
+      ]
+    },
+    "geometry_note": "loop area is exactly transverse to each baseline (S . b = 0): single baselines measure only the two transverse flux components; the full vector exists only in the joint network fit.  Coherence is quantitative: each pair's measured transverse vector must match the joint vector projected into its sensitive plane, in direction AND magnitude, verified by covariance-weighted goodness-of-fit and leave-one-pair-out held-out prediction.",
+    "conclusion": "PER-PAIR TRANSVERSE ANOMALIES DETECTED; COMMON UNIFORM NETWORK FLUX REJECTED BY COVARIANCE GOODNESS-OF-FIT"
+  }
+}

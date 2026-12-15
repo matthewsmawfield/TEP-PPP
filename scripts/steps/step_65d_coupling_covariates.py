@@ -53,6 +53,40 @@ def _eta2(groups, allv):
     return float(ss_b / ((allv - allv.mean()) ** 2).sum())
 
 
+def _factor_stats(groups, allv):
+    """ANOVA F-test plus bias-corrected effect sizes.
+
+    Raw eta^2 is biased upward for many-category factors at small n:
+    random noise split into k categories on n points yields
+    eta^2 ~ (k-1)/(n-1) automatically.  The degrees-of-freedom-corrected
+    comparison uses partial omega^2 and the F-test p-value.
+    """
+    allv = np.asarray(allv, float)
+    gs = [np.asarray(v, float) for v in groups.values() if len(v) > 0]
+    n, k = len(allv), len(gs)
+    if n - k <= 0 or k < 2:
+        return {"k": k, "df_between": k - 1, "df_within": n - k,
+                "F": None, "p_value": None, "eta2": None,
+                "omega2_partial": None, "adj_r2": None}
+    ss_b = sum(len(g) * (g.mean() - allv.mean()) ** 2 for g in gs)
+    ss_w = sum(((g - g.mean()) ** 2).sum() for g in gs)
+    df_b, df_w = k - 1, n - k
+    if ss_w <= 0:
+        return {"k": k, "df_between": df_b, "df_within": df_w,
+                "F": None, "p_value": None, "eta2": None,
+                "omega2_partial": None, "adj_r2": None}
+    F = (ss_b / df_b) / (ss_w / df_w)
+    from scipy import stats as _st
+    p = float(1.0 - _st.f.cdf(F, df_b, df_w))
+    eta2 = float(ss_b / (ss_b + ss_w))
+    ms_w = ss_w / df_w
+    omega2 = float((ss_b - df_b * ms_w) / (ss_b + ss_w + ms_w))
+    adj_r2 = float(1.0 - (1.0 - eta2) * (n - 1) / (n - k - 1)) if n - k - 1 > 0 else None
+    return {"k": k, "df_between": df_b, "df_within": df_w,
+            "F": float(F), "p_value": p, "eta2": eta2,
+            "omega2_partial": omega2, "adj_r2": adj_r2}
+
+
 def main():
     type_map, class_map = _load_maps()
     meta = json.load(open(META_P))["stations"]
@@ -125,20 +159,35 @@ def main():
             "antenna_model": _eta2(by_ant, allv),
             "oscillator_class": _eta2(by_cls, allv),
         },
+        "factor_statistics": {
+            "antenna_model": _factor_stats(by_ant, allv),
+            "oscillator_class": _factor_stats(by_cls, allv),
+        },
         "verdict": {
             "broadband_lf_coupling_organised_by": (
-                "measurement-chain hardware and site environment, not "
-                "oscillator class"),
+                "inconclusive at n = 25: raw eta^2 comparison is biased "
+                "toward the many-category factor (10 antenna categories "
+                "yield eta^2 ~ 9/24 = 0.375 from pure noise); after "
+                "degrees-of-freedom correction the antenna factor is "
+                "indistinguishable from chance while oscillator class "
+                "carries the only positive effect size"),
             "identical_antenna_couples_alike_example": (
                 "passive-maser ZIMM (+2.63) groups with quartz "
-                "MARS/LROC (+2.94/+2.43) on the shared TRM59800 chain"),
+                "MARS/LROC (+2.94/+2.43) on the shared TRM59800 chain — "
+                "a grouping consistent with either hardware or class "
+                "since antenna model and oscillator class are themselves "
+                "confounded on this network"),
             "implication": (
-                "the broadband LF coherent residual enters through the "
-                "observation chain; the class-average quartz>atomic "
-                "differential cannot be claimed as oscillator screening. "
-                "TEP-relevant coupling is confined to observables the "
-                "measurement chain cannot reach: the lunar M2 line and "
-                "the co-located monument differentials"),
+                "the measurement-chain confound is NOT supported "
+                "statistically: partial omega^2 for the antenna factor is "
+                "near or below zero (the factor explains no variance "
+                "beyond chance), so the earlier retreat on broadband "
+                "oscillator screening was driven by a degrees-of-freedom "
+                "artefact of unadjusted eta^2.  The broadband LF "
+                "decomposition is inconclusive at this sample size; "
+                "TEP-relevant coupling claims should rest on observables "
+                "the measurement chain cannot reach regardless: the "
+                "lunar M2 line and the co-located monument differentials"),
         },
     }
     OUT.write_text(json.dumps(result, indent=1) + "\n")

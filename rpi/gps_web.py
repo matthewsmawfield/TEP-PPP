@@ -278,14 +278,29 @@ def _env_float(name: str, default: float) -> float:
 # ---------------------------------------------------------------------------
 _RIDGE_LAGS = (0.0, 540.0, -540.0, 1800.0, -1800.0)
 _RIDGE_LAGS3 = (0.0, 540.0, -540.0)
+_RIDGE_LAGS_CAUSAL = (0.0, 540.0, 1800.0)
+_RIDGE_LAGS3_CAUSAL = (0.0, 540.0)
 _RIDGE_SID_TAPS = (150.0, 300.0, 600.0, 900.0)
+
+
+def _ridge_strict_causal_enabled() -> bool:
+    """Default True: strictly trailing-only per-epoch causal feature bank.
+
+    Set TEP_CAUSAL_RIDGE_STRICT_CAUSAL=0 only to reproduce the legacy
+    completed-window symmetric batch feature schema archived in Oct 2026.
+    """
+    return _env_float("TEP_CAUSAL_RIDGE_STRICT_CAUSAL", 1.0) > 0.0
 
 
 def _gconv_same(c, k):
     """np.convolve(c, k, 'same') via FFT — identical to ~1e-15 but
     O(n log n) instead of O(n*m) (the sigma-900 kernel is 5401 taps
     on a ~7k curve; direct convolve cost ~10 s/window of builder
-    time in the walk-forward screens)."""
+    time in the walk-forward screens).
+
+    NOTE: symmetric ('same') convolution reads future samples up to
+    len(k)//2 ahead and is valid only for completed-window batch
+    estimates, never for strictly causal per-epoch streaming."""
     n = len(c)
     m = len(k)
     L = 1 << (n + m - 2).bit_length()
@@ -294,18 +309,130 @@ def _gconv_same(c, k):
     return y[s:s + n]
 
 
+def _gconv_causal(c, sigma: float):
+    """Strictly causal one-sided trailing half-Gaussian smoother.
+
+    Uses direct time-domain convolution so at every index i, output y[i]
+    is bit-for-bit independent of c[j] for all j > i (even avoiding FFT
+    floating-point cross-talk from large future values).
+    """
+    c = np.asarray(c, float)
+    n = len(c)
+    if n == 0:
+        return c.copy()
+    m = max(1, int(3.0 * sigma) + 1)
+    x = np.arange(m, dtype=float)
+    k = np.exp(-0.5 * (x / max(float(sigma), 1e-6)) ** 2)
+    num = np.convolve(c, k, mode="full")[:n]
+    den_full = np.cumsum(k)
+    if n <= m:
+        den = den_full[:n]
+    else:
+        den = np.empty(n, dtype=float)
+        den[:m] = den_full
+        den[m:] = den_full[-1]
+    return num / np.maximum(den, 1e-30)
+
+
+def _causal_ewma(c, tau: float):
+    """Strictly causal trailing exponential moving average.
+
+    Uses direct time-domain convolution so output y[i] is bit-for-bit
+    independent of c[j] for all j > i.
+    """
+    c = np.asarray(c, float)
+    n = len(c)
+    if n == 0:
+        return c.copy()
+    m = max(1, int(6.0 * tau) + 1)
+    k = np.exp(-np.arange(m, dtype=float) / max(float(tau), 1e-6))
+    num = np.convolve(c, k, mode="full")[:n]
+    den_full = np.cumsum(k)
+    if n <= m:
+        den = den_full[:n]
+    else:
+        den = np.empty(n, dtype=float)
+        den[:m] = den_full
+        den[m:] = den_full[-1]
+    return num / np.maximum(den, 1e-30)
+
+
+def _causal_diff(c, h):
+    """Strictly causal backward first derivative dc/dh (zero look-ahead)."""
+    c = np.asarray(c, float)
+    h = np.asarray(h, float)
+    out = np.zeros_like(c, dtype=float)
+    if len(c) > 1:
+        dh = np.diff(h)
+        dc = np.diff(c)
+        ok = np.abs(dh) > 1e-12
+        out[1:] = np.where(ok, dc / np.where(ok, dh, 1.0), 0.0)
+    return out
+
+
+def _causal_interp_hold(q, xp, fp):
+    """Strictly causal zero-order-hold lookup at query times q.
+
+    Returns fp[k] where xp[k] is the greatest sample <= q (or fp[0] if
+    q < xp[0]).  Unlike linear np.interp across gaps, never peeks at
+    future samples xp[k+1] > q.
+    """
+    xp = np.asarray(xp, float)
+    fp = np.asarray(fp, float)
+    q = np.asarray(q, float)
+    idx = np.clip(np.searchsorted(xp, q, side="right") - 1, 0, len(xp) - 1)
+    return fp[idx]
+
+
+def _causal_expanding_demean(a):
+    """Causal expanding-prefix demean: at index i uses only a[0..i]."""
+    a = np.asarray(a, float)
+    n = len(a)
+    if n == 0:
+        return a.copy()
+    cnt = np.arange(1, n + 1, dtype=float)
+    return a - np.cumsum(a) / cnt
+
+
 _ROVER_LL = (53.63995268123613, 0.10305056829427862)
 # ^ surveyed receiver lat/lon — ecef_to_latlon of the --ref-ecef
 #   CLI arg (3789584.4809, 6815.8468, 5113127.1333, h=49.46 m).
 #   Static instrument; used by the wavefront-composite features.
 
 
-def _ridge_norm_c(arr, h, lag):
+def _ridge_norm_c(arr, h, lag, strict_causal: bool = False):
     if arr is None:
         return None
     a = np.asarray(arr, float)
     if len(a) != len(h) or not np.isfinite(a).all():
         return None
+    if strict_causal:
+        if lag < 0.0:
+            return None
+        if lag > 0.0:
+            a = _causal_interp_hold(h - lag, h, a)
+        n = len(a)
+        if n == 0:
+            return None
+        cnt = np.arange(1, n + 1, dtype=float)
+        cmean = np.cumsum(a) / cnt
+        ad = a - cmean
+        cvar = np.maximum(np.cumsum(ad * ad) / cnt, 0.0)
+        csd = np.sqrt(cvar)
+        # Causal 3.5-sigma soft clip using strictly prior running RMS
+        clip_ref = np.empty(n, dtype=float)
+        clip_ref[0] = 0.0
+        clip_ref[1:] = csd[:-1]
+        has_scale = clip_ref > 1e-6
+        ad_c = np.where(has_scale,
+                        np.clip(ad, -3.5 * clip_ref, 3.5 * clip_ref),
+                        ad)
+        ad_c = ad_c - np.cumsum(ad_c) / cnt
+        csd_c = np.sqrt(np.maximum(np.cumsum(ad_c * ad_c) / cnt, 0.0))
+        if float(csd_c[-1]) < 1e-6:
+            return None
+        out = np.where(csd_c > 1e-6, ad_c / np.maximum(csd_c, 1e-6), 0.0)
+        return out
     if lag:
         a = np.interp(h - lag, h, a)
     ad = a - float(np.mean(a))
@@ -419,15 +546,45 @@ def _sta_sid_maybe_save() -> None:
         pass
 
 
-def _ridge_feature_dict(h, corr_d):
+def _ridge_feature_dict(h, corr_d, strict_causal=None):
     """Standardized feature vectors on the holdout grid h.
 
     corr_d maps channel names to unit curves — either a raw_window pkl
-    dict or self._last_holdout_data (identical schema).  Returns
-    {feature_name: 1-D array, unit RMS} — every curve is causal network
-    data (kriged bands, station curves, sidereal echoes, harmonics).
+    dict or self._last_holdout_data (identical schema).
+
+    When strict_causal is True (the default unless
+    TEP_CAUSAL_RIDGE_STRICT_CAUSAL=0), every feature column at epoch
+    h[i] is a strictly trailing causal functional of samples <= h[i]
+    (non-negative lags only, one-sided trailing Gaussian smoothers,
+    backward finite differences, trailing-only sidereal/wavefront taps,
+    and expanding-prefix standardization — zero look-ahead).
+
+    Setting strict_causal=False reproduces the legacy completed-window
+    symmetric batch feature schema used in the archived Oct-2026 replay.
     """
     h = np.asarray(h, float)
+    if strict_causal is None:
+        strict_causal = _ridge_strict_causal_enabled()
+    else:
+        strict_causal = bool(strict_causal)
+    _lags = _RIDGE_LAGS_CAUSAL if strict_causal else _RIDGE_LAGS
+    _lags3 = _RIDGE_LAGS3_CAUSAL if strict_causal else _RIDGE_LAGS3
+
+    def _smooth(c, sg):
+        if strict_causal:
+            return _gconv_causal(c, sg)
+        _nn = int(6 * sg) | 1
+        _x = np.arange(_nn) - _nn // 2
+        _k = np.exp(-0.5 * (_x / sg) ** 2)
+        _k /= _k.sum()
+        return _gconv_same(c, _k)
+
+    def _diff(c):
+        return _causal_diff(c, h) if strict_causal else np.gradient(c, h)
+
+    def _norm(arr, lag):
+        return _ridge_norm_c(arr, h, lag, strict_causal=strict_causal)
+
     feats = {}
     # Channel-*_corr features ablated 2026-10-19 (tmp/
     # ridge_novel_screens.py): dropping all 285 chan curves leaves
@@ -460,8 +617,8 @@ def _ridge_feature_dict(h, corr_d):
             if (a.ndim != 1 or len(a) != len(h)
                     or not np.isfinite(a).all()):
                 continue
-            for lag in _RIDGE_LAGS:
-                u = _ridge_norm_c(a, h, lag)
+            for lag in _lags:
+                u = _norm(a, lag)
                 if u is not None:
                     feats[f"{k}@{int(lag):+d}"] = u
     # Self/sid echo channels at the lag grid (wf screen 2026-10-19):
@@ -478,8 +635,8 @@ def _ridge_feature_dict(h, corr_d):
             _a = corr_d.get(_k)
             if _a is None:
                 continue
-            for _lg in _RIDGE_LAGS:
-                _uu = _ridge_norm_c(_a, h, _lg)
+            for _lg in _lags:
+                _uu = _norm(_a, _lg)
                 if _uu is not None:
                     feats[f"{_k}@{int(_lg):+d}"] = _uu
     ss = corr_d.get("self_sid_corr")
@@ -487,18 +644,26 @@ def _ridge_feature_dict(h, corr_d):
         try:
             ssa = np.asarray(ss, float).ravel()
             if len(ssa) == len(h) and np.isfinite(ssa).all():
-                u0 = ssa - float(np.mean(ssa))
-                feats["selfsid_u0"] = u0
-                for fd in _RIDGE_SID_TAPS:
-                    up = np.interp(h + fd, h, u0)
-                    um = np.interp(h - fd, h, u0)
-                    e = 0.5 * (up + um) - u0
-                    o = 0.5 * (up - um)
-                    feats[f"sidE{int(fd)}"] = e - float(np.mean(e))
-                    feats[f"sidO{int(fd)}"] = o - float(np.mean(o))
+                if strict_causal:
+                    u0 = _causal_expanding_demean(ssa)
+                    feats["selfsid_u0"] = u0
+                    for fd in _RIDGE_SID_TAPS:
+                        um = _causal_interp_hold(h - fd, h, u0)
+                        td = u0 - um
+                        feats[f"sidT{int(fd)}"] = _causal_expanding_demean(td)
+                else:
+                    u0 = ssa - float(np.mean(ssa))
+                    feats["selfsid_u0"] = u0
+                    for fd in _RIDGE_SID_TAPS:
+                        up = np.interp(h + fd, h, u0)
+                        um = np.interp(h - fd, h, u0)
+                        e = 0.5 * (up + um) - u0
+                        o = 0.5 * (up - um)
+                        feats[f"sidE{int(fd)}"] = e - float(np.mean(e))
+                        feats[f"sidO{int(fd)}"] = o - float(np.mean(o))
         except Exception:
             pass
-    u = _ridge_norm_c(corr_d.get("raw_corr"), h, 0.0)
+    u = _norm(corr_d.get("raw_corr"), 0.0)
     if u is not None:
         feats["raw_corr@0"] = u
     # Per-station realized residual curves on the holdout axis —
@@ -529,9 +694,11 @@ def _ridge_feature_dict(h, corr_d):
                     _tl = float(_st[-1])
                     _a = _tl - (((_tl % 86400.0) - _t0 + 43200.0)
                                 % 86400.0 - 43200.0)
-                    _c = np.interp(_a + h, _st[_m], _sv[_m])
-                    for _lg in _RIDGE_LAGS:
-                        _uu = _ridge_norm_c(_c, h, _lg)
+                    _c = (_causal_interp_hold(_a + h, _st[_m], _sv[_m])
+                          if strict_causal
+                          else np.interp(_a + h, _st[_m], _sv[_m]))
+                    for _lg in _lags:
+                        _uu = _norm(_c, _lg)
                         if _uu is not None:
                             feats[f"sta_{_sta}@{int(_lg):+d}"] = _uu
                     # Multi-resolution station basis (wf screen
@@ -544,53 +711,25 @@ def _ridge_feature_dict(h, corr_d):
                     # / all-126-positive vs +11.36 / +0.76 for the
                     # raw-only basis — better on every metric.
                     for _sg in _sigs:
-                        _nn = int(6 * _sg) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k = np.exp(-0.5 * (_x / _sg) ** 2)
-                        _k /= _k.sum()
-                        _cs = _gconv_same(_c, _k)
-                        for _lg in _RIDGE_LAGS:
-                            _uu = _ridge_norm_c(_cs, h, _lg)
+                        _cs = _smooth(_c, _sg)
+                        for _lg in _lags:
+                            _uu = _norm(_cs, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_s{int(_sg)}"
                                       f"@{int(_lg):+d}"] = _uu
-                        # Station-rate features (wf screen
-                        # 2026-10-19 late, tmp/ridge_union_screen3.py
-                        # + tmp/ridge_round2.py): d/dh of the smoothed
-                        # station residual curve — the network
-                        # residual VELOCITY field, causal under the
-                        # same contract (CORS residuals stream
-                        # through the outage).  dep+rate basis on the
-                        # 118-window wf: +21.03 % vs +20.38 deployed
-                        # at matched cfg; combined with hl=1.5/
-                        # lam=3e3/cap=6: +24.09 % / +3.00 % min,
-                        # all-118 positive.  s300 rate at the full
-                        # lag grid + s900 rate at {0,+-540} (the
-                        # screen's rt3/rt9 groups).  s150 rate at
-                        # the full grid added 2026-10-20 (round-3
-                        # screen: +1.58 mean / +0.85 min — the
-                        # fastest residual-velocity scale is the
-                        # most predictive — the ladder extends
-                        # to s75 (+1.27/+0.71 again 2026-10-20;
-                        # the s75 LEVEL block is a wash, so it
-                        # stays out — s75 is rate-only).
                         if _rate_on and _sg in (150.0, 300.0, 900.0):
-                            _rt = np.gradient(_cs, h)
-                            _rl = (_RIDGE_LAGS if _sg != 900.0
-                                   else _RIDGE_LAGS3)
+                            _rt = _diff(_cs)
+                            _rl = (_lags if _sg != 900.0
+                                   else _lags3)
                             for _lg in _rl:
-                                _uu = _ridge_norm_c(_rt, h, _lg)
+                                _uu = _norm(_rt, _lg)
                                 if _uu is not None:
                                     feats[f"sta_{_sta}_r{int(_sg)}"
                                           f"@{int(_lg):+d}"] = _uu
                     if _rate_on:
-                        _nn = int(6 * 75.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k = np.exp(-0.5 * (_x / 75.0) ** 2)
-                        _k /= _k.sum()
-                        _rt = np.gradient(_gconv_same(_c, _k), h)
-                        for _lg in _RIDGE_LAGS:
-                            _uu = _ridge_norm_c(_rt, h, _lg)
+                        _rt = _diff(_smooth(_c, 75.0))
+                        for _lg in _lags:
+                            _uu = _norm(_rt, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_r75"
                                       f"@{int(_lg):+d}"] = _uu
@@ -601,144 +740,93 @@ def _ridge_feature_dict(h, corr_d):
                     # rate flag's dedicated second pass below.
                     if _rate_on and _env_float(
                             "TEP_CAUSAL_RIDGE_CV", 0.0) > 0.0:
-                        _nn = int(6 * 150.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k = np.exp(-0.5 * (_x / 150.0) ** 2)
-                        _k /= _k.sum()
-                        _c1 = _gconv_same(_c, _k)
-                        _cv = np.gradient(np.gradient(_c1, h), h)
-                        for _lg in _RIDGE_LAGS3:
-                            _uu = _ridge_norm_c(_cv, h, _lg)
+                        _c1 = _smooth(_c, 150.0)
+                        _cv = _diff(_diff(_c1))
+                        for _lg in _lags3:
+                            _uu = _norm(_cv, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_cv150"
                                       f"@{int(_lg):+d}"] = _uu
-                    # Fast-scale pack (round-5 screen 2026-10-20,
-                    # tmp/ridge_union_build5.py + ridge_round5{,b,c}
-                    # on the 123-window corpus): the rate ladder
-                    # still pays below s75 — s40 and s25 rates at
-                    # the 5-lag grid, s75 curvature + r75 at +-270 s
-                    # fine lags, plus two nonlinear basis functions
-                    # that carry the field's INTENSITY, not its
-                    # sign: |r75| (rectified rate) and rolling-RMS
-                    # of (c - s300) under a s300 kernel.  Combo
-                    # {r25,r40,cv75,ab75,vl3,f75f}: wf +29.44 % mean
-                    # / +4.77 % min / all-111 positive vs dep
-                    # +27.21/+4.23 — better on both metrics.  j15
-                    # jerk, f75n +-90 s lags, s75-level, pw3 signed-
-                    # square all screened and rejected (marginal
-                    # mean for tail cost).
                     if _rate_on and _env_float(
                             "TEP_CAUSAL_RIDGE_FAST", 0.0) > 0.0:
-                        _nn = int(6 * 25.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k25 = np.exp(-0.5 * (_x / 25.0) ** 2)
-                        _k25 /= _k25.sum()
-                        _s25 = _gconv_same(_c, _k25)
-                        _nn = int(6 * 40.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k40 = np.exp(-0.5 * (_x / 40.0) ** 2)
-                        _k40 /= _k40.sum()
-                        _s40 = _gconv_same(_c, _k40)
-                        _nn = int(6 * 75.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k75 = np.exp(-0.5 * (_x / 75.0) ** 2)
-                        _k75 /= _k75.sum()
-                        _s75 = _gconv_same(_c, _k75)
-                        _r25 = np.gradient(_s25, h)
-                        _r40 = np.gradient(_s40, h)
-                        _r75 = np.gradient(_s75, h)
-                        for _lg in _RIDGE_LAGS:
-                            _uu = _ridge_norm_c(_r25, h, _lg)
+                        _s25 = _smooth(_c, 25.0)
+                        _s40 = _smooth(_c, 40.0)
+                        _s75 = _smooth(_c, 75.0)
+                        _r25 = _diff(_s25)
+                        _r40 = _diff(_s40)
+                        _r75 = _diff(_s75)
+                        for _lg in _lags:
+                            _uu = _norm(_r25, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_r25"
                                       f"@{int(_lg):+d}"] = _uu
-                            _uu = _ridge_norm_c(_r40, h, _lg)
+                            _uu = _norm(_r40, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_r40"
                                       f"@{int(_lg):+d}"] = _uu
-                        _cv75 = np.gradient(_r75, h)
+                        _cv75 = _diff(_r75)
                         _ab75 = np.abs(_r75)
-                        _nn = int(6 * 300.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k3 = np.exp(-0.5 * (_x / 300.0) ** 2)
-                        _k3 /= _k3.sum()
-                        _s300 = _gconv_same(_c, _k3)
+                        _s300 = _smooth(_c, 300.0)
                         _vl3 = np.sqrt(np.maximum(
-                            _gconv_same((_c - _s300) ** 2, _k3), 0.0))
-                        for _lg in _RIDGE_LAGS3:
-                            _uu = _ridge_norm_c(_cv75, h, _lg)
+                            _smooth((_c - _s300) ** 2, 300.0), 0.0))
+                        for _lg in _lags3:
+                            _uu = _norm(_cv75, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_cv75"
                                       f"@{int(_lg):+d}"] = _uu
-                            _uu = _ridge_norm_c(_ab75, h, _lg)
+                            _uu = _norm(_ab75, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_ab75"
                                       f"@{int(_lg):+d}"] = _uu
-                            _uu = _ridge_norm_c(_vl3, h, _lg)
+                            _uu = _norm(_vl3, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_vl3"
                                       f"@{int(_lg):+d}"] = _uu
-                        for _lg in (270.0, -270.0):
-                            _uu = _ridge_norm_c(_r75, h, _lg)
+                        _f75_lags = (270.0,) if strict_causal else (270.0, -270.0)
+                        for _lg in _f75_lags:
+                            _uu = _norm(_r75, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_f75f"
                                       f"@{int(_lg):+d}"] = _uu
-                    # Fast-pack extension (round-6 screen 2026-10-20,
-                    # tmp/ridge_round6b/c on cache5): s12 rate, s25/s40
-                    # curvature, fast volatility vs s150, and the
-                    # causal-EWMA level.  Combo {r12,cv25,cv40,vl15,
-                    # ew75}: wf +30.03/+4.80 vs deployed +29.28/+4.77.
-                    # Rejected same round: j75/ab25/vl9/sgn/f25f/f40f/
-                    # hrm (washes or tail costs), capped/lo-prms/hi-prms
-                    # training targets and subsets (all worse), and a
-                    # learned per-epoch optimal-combination taper
-                    # (round-7: +15..+24 vs +29.3 — per-epoch trailing
-                    # error estimates are too noisy; the fixed
-                    # trapezoid stands).
                     if (_rate_on
                             and _env_float("TEP_CAUSAL_RIDGE_FAST",
                                            0.0) > 0.0
                             and _env_float("TEP_CAUSAL_RIDGE_FAST2",
                                            0.0) > 0.0):
-                        _nn = int(6 * 12.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k12 = np.exp(-0.5 * (_x / 12.0) ** 2)
-                        _k12 /= _k12.sum()
-                        _r12 = np.gradient(_gconv_same(_c, _k12), h)
-                        for _lg in _RIDGE_LAGS:
-                            _uu = _ridge_norm_c(_r12, h, _lg)
+                        _r12 = _diff(_smooth(_c, 12.0))
+                        for _lg in _lags:
+                            _uu = _norm(_r12, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_r12"
                                       f"@{int(_lg):+d}"] = _uu
-                        _cv25 = np.gradient(_r25, h)
-                        _cv40 = np.gradient(_r40, h)
-                        _nn = int(6 * 150.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k15 = np.exp(-0.5 * (_x / 150.0) ** 2)
-                        _k15 /= _k15.sum()
-                        _s150b = _gconv_same(_c, _k15)
+                        _cv25 = _diff(_r25)
+                        _cv40 = _diff(_r40)
+                        _s150b = _smooth(_c, 150.0)
                         _vl15 = np.sqrt(np.maximum(
-                            _gconv_same((_c - _s150b) ** 2, _k15),
+                            _smooth((_c - _s150b) ** 2, 150.0),
                             0.0))
-                        _kk = np.exp(np.arange(-int(6 * 75.0) - 1, 1)
-                                     / 75.0)
-                        _kk /= _kk.sum()
-                        _ew = np.convolve(_c, _kk)[len(_kk) - 1:
-                                                  ][:len(_c)]
-                        for _lg in _RIDGE_LAGS3:
-                            _uu = _ridge_norm_c(_cv25, h, _lg)
+                        if strict_causal:
+                            _ew = _causal_ewma(_c, 75.0)
+                        else:
+                            _kk = np.exp(np.arange(-int(6 * 75.0) - 1, 1)
+                                         / 75.0)
+                            _kk /= _kk.sum()
+                            _ew = np.convolve(_c, _kk)[len(_kk) - 1:
+                                                      ][:len(_c)]
+                        for _lg in _lags3:
+                            _uu = _norm(_cv25, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_cv25"
                                       f"@{int(_lg):+d}"] = _uu
-                            _uu = _ridge_norm_c(_cv40, h, _lg)
+                            _uu = _norm(_cv40, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_cv40"
                                       f"@{int(_lg):+d}"] = _uu
-                            _uu = _ridge_norm_c(_vl15, h, _lg)
+                            _uu = _norm(_vl15, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_vl15"
                                       f"@{int(_lg):+d}"] = _uu
-                            _uu = _ridge_norm_c(_ew, h, _lg)
+                            _uu = _norm(_ew, _lg)
                             if _uu is not None:
                                 feats[f"sta_{_sta}_ew75"
                                       f"@{int(_lg):+d}"] = _uu
@@ -775,7 +863,9 @@ def _ridge_feature_dict(h, corr_d):
                         _tl = float(_st[-1])
                         _a = _tl - (((_tl % 86400.0) - _t0 + 43200.0)
                                     % 86400.0 - 43200.0)
-                        _c = np.interp(_a + h, _st[_m], _sv[_m])
+                        _c = (_causal_interp_hold(_a + h, _st[_m], _sv[_m])
+                              if strict_causal
+                              else np.interp(_a + h, _st[_m], _sv[_m]))
                         if not np.isfinite(_c).all():
                             continue
                         _cur.append(_c)
@@ -791,31 +881,33 @@ def _ridge_feature_dict(h, corr_d):
                     _D = np.asarray(_dd)
                     _A = np.asarray(_az)
                     _C = np.stack(_cur)
-                    _nn3 = int(6 * 300.0) | 1
-                    _x3 = np.arange(_nn3) - _nn3 // 2
-                    _k3 = np.exp(-0.5 * (_x3 / 300.0) ** 2)
-                    _k3 /= _k3.sum()
                     for _th in (30.0, 60.0, 120.0, 210.0, 240.0):
                         _pj = _D * np.cos(np.radians(_A - _th))
                         for _v in (1200.0, 2200.0, 3600.0):
                             _tau = _pj / _v * 3600.0
                             _wv = np.zeros(len(h))
-                            for _j in range(len(_cur)):
-                                _wv += np.interp(
-                                    h + _tau[_j], h, _C[_j],
-                                    left=np.nan, right=np.nan)
-                            _wv /= len(_cur)
-                            if not np.isfinite(_wv).all():
-                                _fv = float(np.nanmean(_wv)) \
-                                    if np.isfinite(_wv).any() else 0.0
-                                _wv = np.nan_to_num(_wv, nan=_fv)
+                            if strict_causal:
+                                _tau_c = np.minimum(_tau, 0.0)
+                                for _j in range(len(_cur)):
+                                    _wv += _causal_interp_hold(
+                                        h + _tau_c[_j], h, _C[_j])
+                                _wv /= len(_cur)
+                            else:
+                                for _j in range(len(_cur)):
+                                    _wv += np.interp(
+                                        h + _tau[_j], h, _C[_j],
+                                        left=np.nan, right=np.nan)
+                                _wv /= len(_cur)
+                                if not np.isfinite(_wv).all():
+                                    _fv = float(np.nanmean(_wv)) \
+                                        if np.isfinite(_wv).any() else 0.0
+                                    _wv = np.nan_to_num(_wv, nan=_fv)
                             _tag = f"wv{int(_th)}_{int(_v)}"
-                            for _lg in _RIDGE_LAGS3:
-                                _uu = _ridge_norm_c(_wv, h, _lg)
+                            for _lg in _lags3:
+                                _uu = _norm(_wv, _lg)
                                 if _uu is not None:
                                     feats[f"{_tag}@{int(_lg):+d}"] = _uu
-                            _uu = _ridge_norm_c(
-                                _gconv_same(_wv, _k3), h, 0.0)
+                            _uu = _norm(_smooth(_wv, 300.0), 0.0)
                             if _uu is not None:
                                 feats[f"{_tag}_s300"] = _uu
             except Exception:
@@ -877,20 +969,18 @@ def _ridge_feature_dict(h, corr_d):
                                        _sidq - _tt[_idx - 1])
                     if float(np.mean(_near < 90.0)) < 0.6:
                         continue
-                    _c = np.interp(_sidq, _tt, _vv)
+                    _c = (_causal_interp_hold(_sidq, _tt, _vv)
+                          if strict_causal
+                          else np.interp(_sidq, _tt, _vv))
                     if not np.isfinite(_c).all():
                         continue
-                    for _lg in _RIDGE_LAGS:
-                        _uu = _ridge_norm_c(_c, h, _lg)
+                    for _lg in _lags:
+                        _uu = _norm(_c, _lg)
                         if _uu is not None:
                             feats[f"sid_{_sta}@{int(_lg):+d}"] = _uu
-                    _nn = int(6 * 300.0) | 1
-                    _x = np.arange(_nn) - _nn // 2
-                    _k = np.exp(-0.5 * (_x / 300.0) ** 2)
-                    _k /= _k.sum()
-                    _cs = _gconv_same(_c, _k)
-                    for _lg in _RIDGE_LAGS:
-                        _uu = _ridge_norm_c(_cs, h, _lg)
+                    _cs = _smooth(_c, 300.0)
+                    for _lg in _lags:
+                        _uu = _norm(_cs, _lg)
                         if _uu is not None:
                             feats[f"sid_{_sta}_s300@{int(_lg):+d}"] = _uu
                 _sta_sid_maybe_save()
@@ -1059,63 +1149,45 @@ def _ridge_feature_dict(h, corr_d):
                     if _fcv == "t15":
                         _dev = 15.0 * np.tanh(_dev / 15.0)
                     elif _fcv == "gate":
-                        _nn = int(6 * 300.0) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k = np.exp(-0.5 * (_x / 300.0) ** 2)
-                        _k /= _k.sum()
-                        _s = _gconv_same(_dev, _k)
+                        _s = _smooth(_dev, 300.0)
                         _dev = _dev * (np.abs(_s) <= 20.0)
-                    for _lg in _RIDGE_LAGS:
-                        _uu = _ridge_norm_c(_dev, h, _lg)
+                    for _lg in _lags:
+                        _uu = _norm(_dev, _lg)
                         if _uu is not None:
                             feats[f"fc@{int(_lg):+d}"] = _uu
                     for _sg in (300.0, 900.0):
-                        _nn = int(6 * _sg) | 1
-                        _x = np.arange(_nn) - _nn // 2
-                        _k = np.exp(-0.5 * (_x / _sg) ** 2)
-                        _k /= _k.sum()
-                        _cs = _gconv_same(_dev, _k)
-                        _lgv = (_RIDGE_LAGS if _sg < 900.0
-                                else _RIDGE_LAGS3)
+                        _cs = _smooth(_dev, _sg)
+                        _lgv = (_lags if _sg < 900.0
+                                else _lags3)
                         for _lg in _lgv:
-                            _uu = _ridge_norm_c(_cs, h, _lg)
+                            _uu = _norm(_cs, _lg)
                             if _uu is not None:
                                 feats[f"fc_s{int(_sg)}@{int(_lg):+d}"] = _uu
-                    _rt = np.gradient(_cs, h)
-                    for _lg in _RIDGE_LAGS:
-                        _uu = _ridge_norm_c(_rt, h, _lg)
+                    _rt = _diff(_cs)
+                    for _lg in _lags:
+                        _uu = _norm(_rt, _lg)
                         if _uu is not None:
                             feats[f"fc_r900@{int(_lg):+d}"] = _uu
-                    # fc LEVEL scalars (2026-10-20 eve): the post-dep
-                    # residual keeps a per-window DC offset that
-                    # demeaned curves cannot carry — the early fc
-                    # level correlates with e_late at ~+0.3 on the
-                    # first fc archives.  Emitted UNNORMALIZED (like
-                    # pw stats): clipped scalar x fixed h-shape, so
-                    # the column amplitude is the regressor.
+                    # fc LEVEL scalars (2026-10-20 eve): in strict_causal
+                    # mode use causal running mean up to min(h, Ts) so
+                    # early epochs never peek at later epochs within [0, Ts).
                     _hh = np.minimum(h, 7200.0)
                     _rmp = np.minimum(_hh / 1800.0, 1.0)
                     for _Ts, _nm in ((900, "fc_lvl9"),
                                      (2700, "fc_lvl27")):
                         _ml = h < float(_Ts)
                         if int(_ml.sum()) >= 60:
-                            _sv = float(np.clip(
-                                _dev[_ml].mean(), -6.0, 6.0)) / 6.0
-                            feats[f"{_nm}_flt"] = _sv * np.ones_like(h)
-                            feats[f"{_nm}_rmp"] = _sv * _rmp
-                    # fc BAND-LEVEL scalars (TEP_CAUSAL_RIDGE_FCB,
-                    # default off — devgain probe 2026-10-21): dev's
-                    # per-1800 s band mean x band mask.  norm_c
-                    # demeans every fc curve column, stripping the DC
-                    # that IS the signal (dev ~ -r is DC-dominated —
-                    # <2 mHz carries ~60 % of power on w1792560425;
-                    # devonly(0.8) alone scores +37.9 % there).
-                    # Emitted UNNORMALIZED scalar x band-indicator —
-                    # the column amplitude is the regressor.  A band
-                    # whose s300-smoothed dev mean exceeds
-                    # TEP_CAUSAL_RIDGE_FCB_MAX (default 20 m — the
-                    # free-arm-divergence band) reads as zero rather
-                    # than injecting a poisoned level.
+                            if strict_causal:
+                                _c_in = np.cumsum(_dev * _ml)
+                                _n_in = np.maximum(np.cumsum(_ml.astype(float)), 1.0)
+                                _sv_arr = np.clip(_c_in / _n_in, -6.0, 6.0) / 6.0
+                                feats[f"{_nm}_flt"] = _sv_arr
+                                feats[f"{_nm}_rmp"] = _sv_arr * _rmp
+                            else:
+                                _sv = float(np.clip(
+                                    _dev[_ml].mean(), -6.0, 6.0)) / 6.0
+                                feats[f"{_nm}_flt"] = _sv * np.ones_like(h)
+                                feats[f"{_nm}_rmp"] = _sv * _rmp
                     if _env_float("TEP_CAUSAL_RIDGE_FCB", 0.0) > 0.0:
                         _bmax = _env_float(
                             "TEP_CAUSAL_RIDGE_FCB_MAX", 20.0)
@@ -1125,11 +1197,20 @@ def _ridge_feature_dict(h, corr_d):
                             _mb = (h >= _b0) & (h < _b1)
                             if int(_mb.sum()) < 300:
                                 continue
-                            _bm = float(_cs[_mb].mean())
-                            _sv = (0.0 if abs(_bm) > _bmax else
-                                   float(np.clip(_bm, -6.0, 6.0))
-                                   / 6.0)
-                            feats[f"fcb{_bi}"] = _sv * _mb
+                            if strict_causal:
+                                _c_b = np.cumsum(_cs * _mb)
+                                _n_b = np.maximum(np.cumsum(_mb.astype(float)), 1.0)
+                                _bm_arr = _c_b / _n_b
+                                _sv_arr = np.where(
+                                    np.abs(_bm_arr) > _bmax, 0.0,
+                                    np.clip(_bm_arr, -6.0, 6.0) / 6.0)
+                                feats[f"fcb{_bi}"] = _sv_arr * _mb
+                            else:
+                                _bm = float(_cs[_mb].mean())
+                                _sv = (0.0 if abs(_bm) > _bmax else
+                                       float(np.clip(_bm, -6.0, 6.0))
+                                       / 6.0)
+                                feats[f"fcb{_bi}"] = _sv * _mb
         except Exception:
             pass
     return feats
@@ -1195,6 +1276,8 @@ def _ridge_stats_load_or_build(pkl_path: Path):
         _schema += "_bnd" + os.environ.get(
             "TEP_CAUSAL_RIDGE_BND_SPEC", "devb:inv").replace(
             ",", "-").replace(":", "")
+    if _ridge_strict_causal_enabled():
+        _schema += "_strict"
     try:
         if sp.exists():
             z = np.load(sp, allow_pickle=False)
@@ -1281,7 +1364,8 @@ def _ridge_stats_fit_load_or_build(pkl_path: Path):
     arrays.  Returns (keys, xtx, xtr) or None.
     """
     sp = _ridge_stats_fit_dir() / (pkl_path.stem + ".npz")
-    _schema = "fit2h_sta_v3"
+    _schema = ("fit2h_sta_v3_strict" if _ridge_strict_causal_enabled()
+               else "fit2h_sta_v3")
     try:
         if sp.exists():
             with np.load(sp, allow_pickle=False) as z:
@@ -1300,7 +1384,12 @@ def _ridge_stats_fit_load_or_build(pkl_path: Path):
         t_pre = np.asarray(d["t_pre"], float)
         b_pre = np.asarray(d["b_pre"], float).ravel()
         lev = float(np.asarray(d["persist_pred"], float).ravel()[0])
-        if len(t_pre) < 1200 or len(b_pre) != len(t_pre):
+        # Keep the production 1 Hz floor by default; alternate sampling
+        # cadences can set an explicit floor for a separate replay.
+        min_fit_epochs = int(float(os.environ.get(
+            "TEP_RIDGE_FIT_MIN_EPOCHS", "1200"
+        )))
+        if len(t_pre) < min_fit_epochs or len(b_pre) != len(t_pre):
             return None
         h_f = t_pre - float(t_pre[-1])
         r_f = lev - b_pre

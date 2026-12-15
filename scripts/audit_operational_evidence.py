@@ -173,6 +173,7 @@ def build_audit() -> dict:
     s66 = _load("step_66_clock_gradient_holygrail.json") or {}
     s68 = _load("step_68_synchronization_holonomy.json") or {}
     s69 = _load("step_69_sidereal_multipath_separation.json") or {}
+    s79c = _load("step_79c_vector_area_holonomy.json") or {}
     s77 = _load("step_77_colocated_screening_differential.json") or {}
     s80 = _load("step_80_clock_field_localisation.json") or {}
     phase1 = _load("phase1_gate.json") or {}
@@ -985,23 +986,28 @@ def build_audit() -> dict:
             "is_diagnostic": True,
             "criterion": ("the distinctive TEP observable: residual synchronization holonomy "
                           "over a closed loop (non-exact/disformal sector), realised as the "
-                          "carrier-phase double difference, regressed on the signed loop "
-                          "invariant with co-located zero-area controls"),
+                          "carrier-phase double difference and tested with the exact vector-area "
+                          "estimator; a uniform physical flux must be consistent across independent "
+                          "baselines in both direction and magnitude"),
             "metric": {"step68": (s68.get("verdict") or {}),
                        "step69_sidereal": ((s69.get("result") or {}).get("verdict") or {}),
                        "step72_template_blindness": ((_load("step_72b_sidereal_template_blindness.json")
-                                                      or {}).get("verdict") or {})},
-            "verdict": "OPEN",
-            "scope": ("Tests the sector the scalar cannot reach: a conformal-only field gives "
-                      "closed-loop integral of d ln A = 0 identically. Controls null as "
-                      "required. After tropospheric-gradient and ANTEX PCV correction a "
-                      "significant direction-dependent term remains, but it fails the "
-                      "decisive holonomy signature -- |slope| vs baseline rho = -0.14 whereas "
-                      "|slope| vs the pair's own DD noise rho = +0.89, i.e. site multipath, "
-                      "not loop area. No non-exact sector detected above the multipath floor. "
-                      "Step 69 measured the nuisance: 96.7% of the DD residual variance is sidereal-repeating multipath, and leave-one-day-out cleaning drops it 79-145 mm -> 13-31 mm. That multipath figure stands. Its post-cleaning holonomy null does NOT: step_72 shows by injection that the sidereal template removes a STATIC geometry-locked signal along with the multipath (the loop invariant T is a function of satellite geometry, and satellite geometry is what repeats every sidereal day). A synthetic static holonomy is recovered at 1.00 of its true slope before cleaning and 0.00 after, on all eight pairs, while a day-modulated one survives at 1.26. The correct separation is the site-frame az/el multipath model (multipath is a per-satellite per-site function of az/el while T is an irreducibly two-satellite cross-product): Step 79 fits per-station az/el surfaces jointly with T, recovers an injected static holonomy at 1.00 on all eight pairs (vs 0.00 for the sidereal template), and finds NO area-scaling holonomy (slope-vs-baseline Spearman -0.05; the residual detections track site systematics). The non-exact sector is therefore bounded by an estimator with demonstrated power. Independent of, "
-                      "and does not bear on, the established scalar-sector result (Papers 1-2; "
-                      "Step 53 at 27 sigma; Step 64 P1 statistical tie)"),
+                                                      or {}).get("verdict") or {}),
+                       "step79c": (s79c.get("verdict") or {})},
+            "verdict": "COMMON_UNIFORM_FLUX_REJECTED",
+            "scope": (f"Tests the sector the scalar cannot reach: a conformal-only field gives closed-loop integral of d ln A = 0 identically. "
+                      f"Step 79c replaces the non-commensurable scalar-T test with the exact vector-area estimator. "
+                      f"Injected fluxes are recovered at unit magnitude, and all five powered baselines show per-pair transverse anomalies "
+                      f"(z ~= 54.7-206.0), but the joint uniform-vector hypothesis fails covariance goodness of fit: "
+                      f"chi2_GLS,emp = {(((s79c.get('verdict') or {}).get('joint_network_fit') or {}).get('goodness_of_fit') or {}).get('chi2_gls_empirical', 0):,.1f} "
+                      f"on {(((s79c.get('verdict') or {}).get('joint_network_fit') or {}).get('goodness_of_fit') or {}).get('dof', 0)} dof "
+                      f"(p = {(((s79c.get('verdict') or {}).get('joint_network_fit') or {}).get('goodness_of_fit') or {}).get('p_gof_primary', 0)}), "
+                      f"with {(((s79c.get('verdict') or {}).get('joint_network_fit') or {}).get('consistency_summary') or {}).get('n_consistent', 0)}/"
+                      f"{(((s79c.get('verdict') or {}).get('joint_network_fit') or {}).get('consistency_summary') or {}).get('n_total', 0)} pairs passing joint "
+                      f"direction-plus-magnitude consistency and leave-one-pair-out R2 = "
+                      f"{(((s79c.get('verdict') or {}).get('joint_network_fit') or {}).get('consistency_summary') or {}).get('lopo_r2', 0):.3f}. "
+                      "The measured transverse vectors are therefore pair-specific anomalies rather than a common network flux. "
+                      "This rejects the simple uniform common-vector realization at the measured 1e-13 to 1e-12 m^-1 scale; it does not bound spatially varying or time-dependent disformal structure, and it does not bear on the independently validated scalar-sector receiver-localization, phase-alignment, constellation/product-independence, or satellite-side evidence channels."),
         },
         "D_position_from_the_clock": {
             "pass": True,

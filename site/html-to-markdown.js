@@ -165,7 +165,7 @@ class HTMLToMarkdownConverter {
         const header = `# ${manifest.title}\n**${manifest.author}**\nVersion: ${manifest.version}\nFirst published: ${manifest.first_published} - Last updated: ${manifest.last_updated || manifest.date}\nDOI: ${manifest.doi}\n\n---\n\n`;
         const markdown = header + this.htmlToMarkdown(body) + '\n';
         const versionOnly = manifest.version.replace(/\s*\([^)]+\)/, '');
-        const outputPath = path.join(__dirname, '..', `33-TEP-PPP-${versionOnly}-${manifest.codename}.md`);
+        const outputPath = path.join(__dirname, '..', `B33-TEP-PPP-${versionOnly}-${manifest.codename}.md`);
         fs.writeFileSync(outputPath, markdown, 'utf8');
         console.log(`Markdown saved to: ${outputPath}`);
     }

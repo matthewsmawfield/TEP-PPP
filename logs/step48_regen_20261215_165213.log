@@ -1,0 +1,16 @@
+  DOY 100: phase Gram from DOY 99: 11/13 stations, mean_phase_cos=0.831
+Traceback (most recent call last):
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 3386, in <module>
+    main()
+    ~~~~^^
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 1382, in main
+    d = _station_epochs(c4, doy, grid)
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 293, in _station_epochs
+    truth = sx.station_xyz(code4, 2024, doy)
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/lib/tep_sinex.py", line 149, in station_xyz
+    d2 = _load_day(year, dd)
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/lib/tep_sinex.py", line 124, in _load_day
+    path = download(year, doy)
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/lib/tep_sinex.py", line 50, in download
+    import requests
+ModuleNotFoundError: No module named 'requests'

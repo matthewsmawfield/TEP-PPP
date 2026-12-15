@@ -47,22 +47,29 @@ def download(year: int, doy: int, session=None) -> Path | None:
     if out.exists() and out.stat().st_size > 500_000:
         return out
     SNX_DIR.mkdir(parents=True, exist_ok=True)
+    import requests
+
     if session is None:
-        import requests
-        from scripts.steps.step_01_acquire_data import _get_auth
-        session = requests.Session()
-        session.auth = _get_auth()
-    from scripts.steps.step_01_acquire_data import _download_with_retry
-    wk = _gps_week(year, doy)
+        # Requests consults netrc for CDDIS and the Earthdata login redirect.
+        with requests.Session() as client:
+            return download(year, doy, session=client)
+
+    week = _gps_week(year, doy)
     for url in (
-        f"https://cddis.nasa.gov/archive/gnss/products/{wk}/{_snx_name(year, doy)}",
-        # weekly fallback (7-day combined), same block layout
-        f"https://cddis.nasa.gov/archive/gnss/products/{wk}/"
+        f"https://cddis.nasa.gov/archive/gnss/products/{week}/{_snx_name(year, doy)}",
+        f"https://cddis.nasa.gov/archive/gnss/products/{week}/"
         f"IGS0OPSSNX_{year}{doy:03d}0000_07D_07D_SOL.SNX.gz",
     ):
-        content = _download_with_retry(session, url, timeout_s=120, label="SNX")
-        if content and len(content) > 500_000:
-            out.write_bytes(content)
+        try:
+            response = session.get(url, timeout=(8, 30))
+            response.raise_for_status()
+        except requests.RequestException:
+            continue
+        content = response.content
+        if len(content) > 500_000 and content.startswith(b"\x1f\x8b"):
+            candidate = out.with_suffix(".gz.partial")
+            candidate.write_bytes(content)
+            candidate.replace(out)
             return out
     return None
 

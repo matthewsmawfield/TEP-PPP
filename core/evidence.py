@@ -3,7 +3,7 @@
 TEP Evidence and Model-Comparison Utilities
 ==========================================
 
-Version: TEP v0.10 (Jakarta)
+Version: TEP v0.19 (Jakarta)
 
 Provides Bayesian evidence calculations and model-comparison statistics
 used across the TEP corpus.
@@ -93,7 +93,7 @@ def model_comparison_summary(evidence_null, evidence_alt, model_names=("Null", "
     log10_bf = log_bf / np.log(10.0)
     # Report bf as a float, capping to avoid inf in JSON serialisation.
     if log_bf > 700:
-        bf = np.inf
+        bf = 1e300
     elif log_bf < -700:
         bf = 0.0
     else:
@@ -102,8 +102,8 @@ def model_comparison_summary(evidence_null, evidence_alt, model_names=("Null", "
     favoured = model_names[1] if log_bf > 0 else model_names[0]
 
     return {
-        "bf": bf,
-        "log_bf": log_bf,
+        "bf": float(bf),
+        "log_bf": float(log_bf),
         "log10_bf": float(log10_bf),
         "strength": strength,
         "favoured_model": favoured,
@@ -132,6 +132,8 @@ def p_value_from_sigma(sigma):
 def sigma_from_p_value(p):
     """Two-tailed sigma from a p-value."""
     from scipy.stats import norm
-    if p <= 0 or p >= 1:
+    if p <= 0:
         return np.inf
+    if p >= 1:
+        return 0.0
     return float(norm.ppf(1.0 - p / 2.0))

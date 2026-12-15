@@ -48,7 +48,7 @@ def load_citation_metadata():
             # Parse manually if yaml not available
             with open(citation_file, 'r') as f:
                 content = f.read()
-            version_match = re.search(r'version:\s*"?([^"\n]+)"?', content)
+            version_match = re.search(r'^version:\s*"?([^"\n]+)"?', content, re.MULTILINE)
             version_str = version_match.group(
                 1).strip() if version_match else 'v0.1'
 
@@ -105,7 +105,7 @@ def copy_pdf_to_docs(source_pdf: Path, docs_dir: Path):
     version_str = f"v{metadata['version']}-{metadata['codename']}"
 
     # Primary PDF name (using new naming convention)
-    target_name = f"33-TEP-PPP-{version_str}.pdf"
+    target_name = f"B33-TEP-PPP-{version_str}.pdf"
     target_path = docs_dir / target_name
 
     # Copy the file
@@ -124,7 +124,7 @@ def copy_pdf_to_root(source_pdf: Path, base_dir: Path):
     version_str = f"v{metadata['version']}-{metadata['codename']}"
 
     # Primary PDF name (using new naming convention)
-    target_name = f"33-TEP-PPP-{version_str}.pdf"
+    target_name = f"B33-TEP-PPP-{version_str}.pdf"
     target_path = base_dir / target_name
 
     # Copy the file

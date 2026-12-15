@@ -2310,19 +2310,22 @@ def main():
                         kres_abs_wide_pg_s56 = _clip_kres(kres_abs_wide_pg_s56)
                         kres_abs_spp = _clip_kres(kres_abs_spp)
                         kres_abs_spp_s56 = _clip_kres(kres_abs_spp_s56)
-                        if kres_abs_spp is not None:
-                            tep_clk = local + kres_abs_spp
-                            tep_clk_phase = local + (
-                                kres_abs_spp_s56 if kres_abs_spp_s56 is not None
-                                else kres_abs_spp)
-                        elif kres_abs_pg is not None:
-                            tep_clk = (local + kres_abs_pg if kres_abs_pg is not None else None)
-                            tep_clk_phase = local + (
-                                kres_abs_pg_s56 if kres_abs_pg_s56 is not None
-                                else kres_abs_pg)
-                        else:
-                            tep_clk = local + anchor_resid + kres
-                            tep_clk_phase = local + anchor_resid + kres_pg_s56
+                        # Operational architecture (validated; issues.md #62):
+                        # predict the clock CHANGE from a common causal anchor.
+                        # Kriging the absolute LEVELS of independently
+                        # detrended station residuals injects the arbitrary
+                        # per-station detrending level into every prediction
+                        # (see the calibration note above: "kriging absolute
+                        # residual levels is invalid") — under the absolute-
+                        # residual flagship assignment the parameter-free
+                        # conventional spatial controls degraded to 44-197 m
+                        # while the anchored-change and local arms stayed at
+                        # ~1.0x, confirming the defect is architectural, not
+                        # parameter sensitivity.  Absolute-residual variants
+                        # remain available as the diagnostic
+                        # tep_blind_phase_abs* arms only.
+                        tep_clk = local + anchor_resid + kres
+                        tep_clk_phase = local + anchor_resid + kres_pg_s56
                         # Phase-resolved with precise anchor (Step 55 style):
                         # replace the noisy SPP anchor (~5-8 m) with the precise
                         # anchor (~0.82 m) computed relative to the SPP trend.
@@ -2790,8 +2793,8 @@ def main():
               "tep_covariance": {"form": TEP_FORM, "lambda_km": TEP_LAMBDA_KM,
                                  "nugget": TEP_NUGGET, "tuned_on_test_data": False,
                                  "predicted_quantity":
-                                     "absolute causal residual (Step 55/56: trend + kriged live reference residuals)",
-                                 "absolute_residual_levels_kriged": True},
+                                     "clock-residual change from a common causal anchor (operational arms); absolute-residual variants are diagnostic only",
+                                 "absolute_residual_levels_kriged": False},
               "phase_resolved_covariance": {
                   "form": TEP_FORM, "lambda_km": PHASE_LAMBDA_KM,
                   "nugget": PHASE_NUGGET, "tuned_on_test_data": False,
@@ -2799,7 +2802,7 @@ def main():
                   "psd_guarantee": "Schur product (Hadamard of distance covariance and spectral Gram)",
                   "validated_in": "Step 56 (causal phase-cos bridge, 2.7-17.0% clock-domain gain)",
                   "predicted_quantity":
-                      "absolute causal residual, phase-resolved (Step 55/56 architecture)",
+                      "clock-residual change from a common causal anchor, phase-resolved (operational arms); absolute-residual variants diagnostic only",
               },
               "exploratory_astronomical_variants_enabled": EXPLORATORY_ASTRONOMY,
               "tep_calibrated": {"sigma_calibration": "same-horizon rolling-origin pseudo-gap on pre-window",
@@ -2941,8 +2944,18 @@ def main():
         k3_int = k3_row.get("tep_integrity")
         # Flagship evidence must come from the genuinely blind nonlinear arm.
         # RAIM/multistart-labelled exploratory variants are not promoted here.
-        k3_blind = (k3_row.get("tep_blind_integrity") or
-                    k3_row.get("tep_blind"))
+        # The operational skill estimate is the phase-resolved arm (Step 56);
+        # the integrity arm is the safety gate, reported separately above.
+        # The selected arm and its method label are chosen together here so
+        # they can never disagree (issues.md #62).
+        k3_blind = None
+        blind_ref_name = None
+        for _cand in ("tep_blind_phase_s56", "tep_blind_integrity",
+                      "tep_blind"):
+            if k3_row.get(_cand):
+                k3_blind = k3_row[_cand]
+                blind_ref_name = _cand
+                break
         k3_blind_adaptive = k3_row.get("tep_blind_adaptive")
         blind_controls = {
             name: k3_row.get(name) for name in
@@ -2960,13 +2973,12 @@ def main():
         blind_paired = {}
         raw_k3, _raw_k3_L = _acc_k3(acc)
         raw_k3 = raw_k3 or {}
-        # Phase-resolved TEP is the operational clock (Step 56).  The
-        # integrity arm (7.5 m) is a safety gate, not the skill estimate.
-        blind_ref_name = "tep_blind_phase_s56"
-        if not raw_k3.get(blind_ref_name, {}).get("err"):
-            blind_ref_name = "tep_blind_integrity"
+        # blind_ref_name is fixed above to the same arm whose metrics are
+        # promoted into k3_blind_tep; pairing uses that arm's raw errors.
         for name in blind_controls:
-            if not raw_k3.get(blind_ref_name, {}).get("err") or not raw_k3.get(name, {}).get("err"):
+            if (blind_ref_name is None
+                    or not raw_k3.get(blind_ref_name, {}).get("err")
+                    or not raw_k3.get(name, {}).get("err")):
                 continue
             pair = _paired_metrics(
                 raw_k3[blind_ref_name]["err"], raw_k3[name]["err"],

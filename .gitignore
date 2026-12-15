@@ -112,3 +112,6 @@ cline-runner*
 
 # local credentials (never commit)
 .env.local
+
+# Cleanup / hygiene rules
+.venv*/

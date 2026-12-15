@@ -43,9 +43,7 @@ def main():
             doys.append(int(tok))
 
     import requests
-    from scripts.steps.step_01_acquire_data import _get_auth
     sess = requests.Session()
-    sess.auth = _get_auth()
 
     print_status(f"Acquiring daily IGS SINEX for {args.year} DOY "
                  f"{doys[0]}-{doys[-1]} ({len(doys)} days)", "TITLE")
@@ -61,7 +59,7 @@ def main():
             else:
                 miss.append(d)
         # parse + cache the coord table now so downstream steps are instant
-        n = len(sx._load_day(args.year, d))
+        n = len(sx._load_day(args.year, d)) if d not in miss else 0
         if (have + got) % 10 == 0:
             print_status(f"{have + got}/{len(doys)} days  "
                          f"({n} stations in DOY {d:03d})", "INFO")

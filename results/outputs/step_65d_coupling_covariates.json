@@ -342,61 +342,31 @@
   "antenna_model": 0.3700628068616656,
   "oscillator_class": 0.29944106305034773
  },
- "verdict": {
-  "broadband_lf_coupling_organised_by": "measurement-chain hardware and site environment, not oscillator class",
-  "identical_antenna_couples_alike_example": "passive-maser ZIMM (+2.63) groups with quartz MARS/LROC (+2.94/+2.43) on the shared TRM59800 chain",
-  "implication": "the broadband LF coherent residual enters through the observation chain; the class-average quartz>atomic differential cannot be claimed as oscillator screening. TEP-relevant coupling is confined to observables the measurement chain cannot reach: the lunar M2 line and the co-located monument differentials",
-  "within_stratum_result": "class split persists inside identical hardware strata (TRM59800+NetR9) but hardware x oscillator interaction is unresolved: ZIMM/GOP6 passive masers couple at quartz level on other strata"
+ "factor_statistics": {
+  "antenna_model": {
+   "k": 8,
+   "df_between": 7,
+   "df_within": 10,
+   "F": 0.8392283523151617,
+   "p_value": 0.5797026456227294,
+   "eta2": 0.3700628068616656,
+   "omega2_partial": -0.06669204817214766,
+   "adj_r2": -0.1898813648168538
+  },
+  "oscillator_class": {
+   "k": 4,
+   "df_between": 3,
+   "df_within": 14,
+   "F": 1.9946810380476478,
+   "p_value": 0.16114755575823803,
+   "eta2": 0.2994410630503477,
+   "omega2_partial": 0.14220534612472946,
+   "adj_r2": 0.08388446706583919
+  }
  },
- "within_stratum_analysis": {
-  "method": "per-station LF coupling_b compared within identical antenna+receiver strata and within clock classes",
-  "strata": [
-   {
-    "antenna": "TRM59800.00",
-    "receiver": "TRIMBLE NETR9",
-    "stations": [
-     {
-      "station": "MARS",
-      "clock_type": "OCXO",
-      "b": 2.944
-     },
-     {
-      "station": "LROC",
-      "clock_type": "OCXO",
-      "b": 2.43
-     },
-     {
-      "station": "TLSE",
-      "clock_type": "H-MASER",
-      "b": 0.145
-     },
-     {
-      "station": "GRAS",
-      "clock_type": "H-MASER",
-      "b": 0.027
-     }
-    ],
-    "finding": "~20x quartz/maser class split INSIDE identical hardware"
-   },
-   {
-    "antenna": "JAVRINGANT_DM",
-    "receiver": "SEPT POLARX5",
-    "stations": [
-     {
-      "station": "GOP6",
-      "clock_type": "H-MASER",
-      "b": 1.282
-     },
-     {
-      "station": "DLF1",
-      "clock_type": "OCXO",
-      "b": 0.927
-     }
-    ],
-    "finding": "no class effect: passive maser couples like quartz"
-   }
-  ],
-  "anomalies": "passive masers ZIMM (+2.63, TRM59800+Alloy) and GOP6 (+1.28, JAVRINGANT+PolaRx5) couple at receiver-quartz level on their strata",
-  "revised_interpretation": "coupling is a hardware x oscillator interaction, not separable as antenna OR class on 25 stations: the quartz/maser class split is strong inside matched hardware (TRM59800+NetR9: +2.7 vs +0.09) yet two passive masers couple at quartz level on other strata. A joint hierarchical model with more stations is required; neither the observation-chain-only nor class-only reading is established"
+ "verdict": {
+  "broadband_lf_coupling_organised_by": "inconclusive at n = 25: raw eta^2 comparison is biased toward the many-category factor (10 antenna categories yield eta^2 ~ 9/24 = 0.375 from pure noise); after degrees-of-freedom correction the antenna factor is indistinguishable from chance while oscillator class carries the only positive effect size",
+  "identical_antenna_couples_alike_example": "passive-maser ZIMM (+2.63) groups with quartz MARS/LROC (+2.94/+2.43) on the shared TRM59800 chain \u2014 a grouping consistent with either hardware or class since antenna model and oscillator class are themselves confounded on this network",
+  "implication": "the measurement-chain confound is NOT supported statistically: partial omega^2 for the antenna factor is near or below zero (the factor explains no variance beyond chance), so the earlier retreat on broadband oscillator screening was driven by a degrees-of-freedom artefact of unadjusted eta^2.  The broadband LF decomposition is inconclusive at this sample size; TEP-relevant coupling claims should rest on observables the measurement chain cannot reach regardless: the lunar M2 line and the co-located monument differentials"
  }
 }

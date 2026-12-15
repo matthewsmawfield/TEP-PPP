@@ -554,7 +554,7 @@ def _run_sealed_envelope_suite() -> dict:
 
     # Pre-generate 100 station-identity permutations (permuting the 68 stations
     # while preserving each station's internal suffix structure)
-    n_perm = 100
+    n_perm = int(_env_float("TEP_STEP174_N_PERM", 100))
     rng = np.random.default_rng(20261027)
     all_sufs = sorted({suf for m in sta_to_cols.values() for suf in m})
     perm_col_maps = np.tile(np.arange(f, dtype=np.int64), (n_perm, 1))
@@ -1312,7 +1312,12 @@ def _run_sealed_envelope_suite() -> dict:
 
             m_fut = t_ho > seal_t_end
             n_fut = int(np.sum(m_fut))
-            if n_fut >= 600 and step_ahead <= 12:
+            # The default matches the production 1 Hz corpus. Lower-rate
+            # replays may override this sample-count gate explicitly.
+            min_future_epochs = int(float(os.environ.get(
+                "TEP_STEP174_MIN_FUTURE_EPOCHS", "600"
+            )))
+            if n_fut >= min_future_epochs and step_ahead <= 12:
                 pr_f = float(np.sqrt(np.mean(r[m_fut] ** 2)))
                 if pr_f > 0:
                     rf_f = float(
@@ -1858,6 +1863,22 @@ def _run_sealed_envelope_suite() -> dict:
                         "inner_ho": _summary_stats(
                             cv_pure_1.get("ho", []), block_len=4
                         ),
+                        "inner_ho_overlap_disclosure": {
+                            "newest_member_target_overlap_pct": (
+                                round(float(np.mean(epoch_share_pct)), 2)
+                                if epoch_share_pct else None
+                            ),
+                            "is_strict_future_zero_overlap": False,
+                            "warning": (
+                                "inner_ho validates lambda on the newest "
+                                "member's holdout Gram, whose target epochs "
+                                "overlap ~89% of the next evaluation holdout; "
+                                "for strictly non-overlapping forward skill "
+                                "use strict_future_epoch_slices, "
+                                "embargo_7200s_2h_disjoint, or prospective "
+                                "zero-overlap seals under strict_causal=True."
+                            ),
+                        },
                         "inner_ho_lambda_picks": {
                             str(L): int(sum(1 for x in cv_lam.get("ho", [])
                                             if x == L))
@@ -2107,9 +2128,25 @@ def _run_sealed_envelope_suite() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=str, default=str(OUT_PATH))
+    ap.add_argument(
+        "--feature-mode",
+        choices=("strict", "legacy"),
+        default="strict",
+        help=(
+            "Feature causality mode. Use 'legacy' only to reproduce the "
+            "archived completed-window batch replay."
+        ),
+    )
     args = ap.parse_args()
+    os.environ["TEP_CAUSAL_RIDGE_STRICT_CAUSAL"] = (
+        "1" if args.feature_mode == "strict" else "0"
+    )
 
     t0 = time.time()
+    if args.feature_mode == "strict":
+        print("[Step 174] Feature mode: strict causal")
+    else:
+        print("[Step 174] Feature mode: legacy completed-window batch")
     print("[Step 174] Running 114+ window live causal audit...")
     live_audit = _run_live_causal_audit()
     print(
@@ -2249,6 +2286,7 @@ def main() -> int:
 
     output = {
         "step": "step_174_sealed_envelope_prediction",
+        "feature_mode": args.feature_mode,
         "timestamp_utc": dt.datetime.now(tz=dt.timezone.utc).strftime(
             "%Y-%m-%dT%H:%M:%SZ"
         ),

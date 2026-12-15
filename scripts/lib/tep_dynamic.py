@@ -253,22 +253,25 @@ def find_nav(date_tag: str):
 
 
 def _decompress_crx(crx_gz: Path, out_dir: Path) -> Path:
-    """Hatanaka .crx.gz -> .rnx in out_dir."""
+    """Hatanaka .crx.gz -> .rnx in out_dir (non-interactive, reuses intact cache)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     rnx = out_dir / crx_gz.stem
     if rnx.suffix == ".gz":
         rnx = rnx.with_suffix("")
     if rnx.suffix != ".rnx" and rnx.suffix != ".obs" and rnx.suffix != ".o":
         rnx = rnx.with_suffix(".rnx")
+    if rnx.exists() and rnx.stat().st_size > 0:
+        return rnx
     # crx2rnx writes the .rnx next to the .crx; name the intermediate .crx
-    # to match the desired output basename.
+    # to match the desired output basename.  Always pass -f and DEVNULL stdin
+    # so crx2rnx never blocks on an interactive overwrite prompt.
     crx = rnx.with_suffix(".crx")
     with open(crx, "wb") as f:
-        subprocess.run(["gunzip", "-c", str(crx_gz)], stdout=f, check=True)
-    subprocess.run(["crx2rnx", str(crx)], capture_output=True)
-    if not rnx.exists():
-        subprocess.run(["crx2rnx", "-f", str(crx)], capture_output=True)
-    return rnx if rnx.exists() else None
+        subprocess.run(["gunzip", "-c", str(crx_gz)], stdout=f,
+                       stdin=subprocess.DEVNULL, check=True)
+    subprocess.run(["crx2rnx", "-f", str(crx)], capture_output=True,
+                   stdin=subprocess.DEVNULL)
+    return rnx if rnx.exists() and rnx.stat().st_size > 0 else None
 
 
 def read_rinex_text(path: Path, out_dir: Path | None = None) -> str | None:

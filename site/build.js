@@ -83,7 +83,7 @@
         }
 
         // CI checks out the root PDF, but site/public/docs is gitignored.
-        const stem = `33-TEP-PPP-${manifest.version.replace(/\s*\([^)]+\)/, '')}-${manifest.codename}`;
+        const stem = `B33-TEP-PPP-${manifest.version.replace(/\s*\([^)]+\)/, '')}-${manifest.codename}`;
         const rootPdf = path.join(siteDir, '..', `${stem}.pdf`);
         const docsDest = path.join(publicDest, 'docs');
         if (fs.existsSync(rootPdf)) {

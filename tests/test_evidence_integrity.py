@@ -507,7 +507,7 @@ def test_step56_phase_bridge_beats_its_controls_after_reset_exclusion():
 
 def test_step48_flagship_is_genuinely_blind_not_raim_labelled_linear_fallback():
     source = (ROOT / "scripts" / "steps" / "step_48_three_satellite.py").read_text()
-    assert 'blind_ref_name = "tep_blind_phase_s56"' in source
+    assert 'for _cand in ("tep_blind_phase_s56", "tep_blind_integrity",' in source
     assert '"tep_blind_phase_s56": tep_clk_phase' in source
     assert 'blind_ref_name = ("tep_blind_raim_ms"' not in source
     assert "blind_gain >= 5.0" in source
@@ -597,19 +597,18 @@ def test_paired_method_comparison_uses_only_common_successful_epochs():
     assert np.isclose(result["a_vs_b_rms_pct"], 50.0)
 
 
-def test_step48_flagship_kriges_absolute_residuals_not_stale_anchor():
-    """The winning Step 55/56 predictor is an absolute residual.
+def test_step48_flagship_kriges_anchored_change_not_invalid_absolute_levels():
+    """Operational Step 48 predictor kriges anchored clock-residual changes (issues.md #62).
 
-    Change-on-stale-SPP-anchor is retained as a diagnostic, but it must not
-    be the flagship: that architecture drowned the TEP signal in the target's
-    own noisy SPP residual and inverted the clock-domain win.
+    Kriging absolute levels of independently detrended station residuals injects
+    arbitrary per-station detrending offsets; absolute-residual arms remain
+    available as diagnostic variants only.
     """
     source = (ROOT / "scripts" / "steps" / "step_48_three_satellite.py").read_text()
-    assert '"absolute_residual_levels_kriged": True' in source
-    # Flagship is SPP-domain absolute residual (same observable as AR1).
-    assert "tep_clk = local + kres_abs_spp" in source
+    assert '"absolute_residual_levels_kriged": False' in source
+    assert "tep_clk = local + anchor_resid + kres" in source
+    assert "tep_clk_phase = local + anchor_resid + kres_pg_s56" in source
     assert "kres_abs_spp = kres_abs_spp_diff + abs_spp_mean" in source
-    assert "tep_clk = local + kres_abs_pg" in source
 
 
 def _synthetic_spp_grid(truth):
@@ -941,7 +940,7 @@ def test_p1_audit_scores_arsenal_versus_tuned_conventional():
 
 def test_step88_manuscript_rows_match_all_four_subsets():
     root = Path(__file__).resolve().parents[1]
-    text = sorted(root.glob("33-TEP-PPP-*.md"))[-1].read_text()
+    text = sorted(root.glob("B33-TEP-PPP-*.md"))[-1].read_text()
     seasons = json.loads((root / "results/outputs/step_88_per_station_breakdown.json").read_text())["seasonal_stability"]
     assert check_step88_rows(text, seasons) == []
     assert "Step 88 Q2 1 h / 4 h" in check_step88_rows(text.replace("+37.1%", "+36.1%"), seasons)[0]

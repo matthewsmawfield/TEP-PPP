@@ -9,19 +9,21 @@ Analyzes the 65-day March-April 2023 European optical-fiber clock comparison cam
 PTB, and INRIM) along seven complementary axes:
 
   1. Differential Clock Frequency-Ratio Consistency Constraint & Star-Topology Closure:
-     Active phase-stabilized two-way fiber links reflect the optical carrier around a
-     closed path, cancelling the exact conformal proper-time integral (oint d ln A = 0)
-     and constraining differential frequency-ratio offsets on NPL-YbE3 / PTB-Yb1E3
+     Active phase-stabilized two-way fiber links reflect the optical carrier back along the
+     reciprocal fiber path, cancelling the one-way link optical-path integral (2/c int delta u dl)
+     while preserving the endpoint proper-time clock-rate ratio nu_tilde_B / nu_tilde_A = A_loc(u_B)/A_loc(u_A),
+     constraining differential frequency-ratio offsets on NPL-YbE3 / PTB-Yb1E3
      (2,155 km fiber, 705 km chord) to -7.1 +/- 7.7 x 10^-18 (1 sigma; conditional
      Gaussian 95% single-effect magnitude envelope <= 2.2 x 10^-17, B = 1.13; daily
      Birge B = 1.09, B_wn = 0.883 against 1,000 s white-noise floor; a model-independent
      disformal synchronization holonomy bound requires a physically closed b1 >= 1 fiber loop).
 
-  2. DerSimonian-Laird Excess Between-Day Floor (tau_DL), 40,000 s Excess ADEV,
+  2. DerSimonian-Laird Excess Between-Day Floor (tau_DL), Strictly Contiguous 40,000 s Excess ADEV,
      Projection-Noise Unmasking, and Geodesic vs Fiber-Length Scaling:
      Subtracts each daily run's internal 100 s white-noise variance u_i^2 in quadrature
-     to extract the between-day excess standard deviation tau_DL and 40,000 s overlapping
-     Allan deviation excess sigma_exc(40 ks). Across the 8 non-interleaved clock pairs
+     to extract the between-day excess standard deviation tau_DL and strictly contiguous true-UTC
+     40,000 s Allan deviation excess sigma_exc(40 ks) (zero cross-day gap stitching, duty-cycle
+     white-noise calibrated). Across the 8 non-interleaved clock pairs
      (0 km -> 705 km -> 755 km -> 915 km), tau_DL increases monotonically with geodesic
      chord distance d_geo (Spearman rho = +0.927, p = 0.00094), and increases by
      +72% to +89% from NPL-PTB (d_geo = 705 km, L_fiber = 2,155 km, tau_DL = 9.65-10.61e-18)
@@ -47,13 +49,13 @@ PTB, and INRIM) along seven complementary axes:
      time-varying sub-mHz floor.
 
   5. Zero-Fiber, Zero-Satellite 705 km Anti-Phase Coherence Between Co-Located Optical
-     Clock Pairs at NPL and PTB (Opposite-Sign Differential Scalar Coupling Delta K_alpha):
-     Compares the 100% local co-located ratio at NPL (NPL_YbE3 - NPL_Sr1, 0 km fiber,
-     Delta K_alpha = -5.95 - 0.06 = -6.01 < 0) against the 100% local co-located ratio
-     inside a single Paul trap at PTB 705 km away (PTB_Yb1E2 - PTB_Yb1E3, 0 km fiber,
-     Delta K_alpha = +1.00 - (-5.95) = +6.95 > 0). Because Delta K_1 * Delta K_2 = -41.77 < 0,
-     a spatially coherent scalar field (lambda_T ~ 4,200 km >> 705 km) drives the two
-     local ratios in anti-phase (PA < 0): across n = 45 simultaneous 3-h windows,
+     Clock Pairs at NPL and PTB (Macroscopic Apparatus/Trap Differential Under Universal TEP Coupling):
+     Under universal TEP matter-metric coupling g_tilde_munu (Rules 2, 3, 18, 21), co-located
+     point-like atomic transitions share identical proper time (delta ln alpha = 0, confirmed by
+     NPL co-located tau_DL = 0.00e-18). Comparing the local ratio at NPL (NPL_YbE3 - NPL_Sr1,
+     0 km fiber) against the local single-ion Paul-trap ratio at PTB 705 km away
+     (PTB_Yb1E2 - PTB_Yb1E3, 0 km fiber) isolates cross-site apparatus/cavity environmental
+     gradient coherence across n = 45 simultaneous 3-h windows:
      PA = -0.335 +/- 0.091 (z = -3.69, p = 0.00022; window-shuffle null +0.002 +/- 0.103,
      differential -0.336, z_null = -3.28, p_perm = 0.0010; and in the 10-500 uHz band,
      PA = -0.292 +/- 0.104, z = -2.80, p = 0.0052 at 3 h; PA = -0.388 +/- 0.143,
@@ -212,19 +214,18 @@ def _load_pair_files_valid(name: str):
 
 
 def _adev_bin(t_mjd: np.ndarray, y: np.ndarray, tau_s: float) -> float:
-    t_sec = (t_mjd - np.floor(t_mjd[0])) * 86400.0
-    b_idx = (t_sec // tau_s).astype(int)
+    t_sec = np.round((t_mjd - MJD_2023_001) * 86400.0).astype(np.int64)
+    b_idx = (t_sec // int(tau_s)).astype(np.int64)
     u_b, inv, cnts = np.unique(b_idx, return_inverse=True, return_counts=True)
     sums = np.bincount(inv, weights=y)
     means = sums / cnts
     valid = cnts >= 0.4 * tau_s
     u_b = u_b[valid]
     means = means[valid]
+    # Strictly adjacent UTC bins only; never difference across multi-day gaps
     contig = np.where(np.diff(u_b) == 1)[0]
     if len(contig) >= 3:
         diffs = means[contig + 1] - means[contig]
-    elif len(means) >= 4:
-        diffs = np.diff(means)
     else:
         return float("nan")
     return float(np.sqrt(0.5 * np.mean(diffs ** 2)))
@@ -240,22 +241,40 @@ def _fit_harmonic_amp(tb: np.ndarray, yb: np.ndarray, f_hz: float) -> float:
 
 def _compute_dl_and_40ks(name: str, mjd_cutoff: float | None = None) -> dict:
     files_data = _load_pair_files_valid(name)
-    dm, du, ys = [], [], []
+    dm, du, ts, ys = [], [], [], []
     for _, t_f, y_f in files_data:
         if mjd_cutoff is not None:
             m = t_f < mjd_cutoff
             t_f, y_f = t_f[m], y_f[m]
         if len(y_f) > 0:
+            ts.append(t_f)
             ys.append(y_f)
         if len(y_f) >= 3600:
+            # Within-day 100 s block variance (single daily .dat file; N_eff = len(y_f)/100 matches np.mean(y_f))
             nb = len(y_f) // 100
             bm = y_f[: nb * 100].reshape(nb, 100).mean(axis=1)
             dm.append(float(np.mean(y_f)))
             du.append(float(np.std(bm, ddof=1) / np.sqrt(nb)))
-    y_all = np.concatenate(ys) if ys else np.array([])
-    nb_all = len(y_all) // 100
-    bm_all = y_all[: nb_all * 100].reshape(nb_all, 100).mean(axis=1)
-    s100 = float(np.sqrt(0.5 * np.mean(np.diff(bm_all) ** 2)))
+    if ts:
+        t_all = np.concatenate(ts)
+        y_all = np.concatenate(ys)
+        order = np.argsort(t_all)
+        t_all, y_all = t_all[order], y_all[order]
+    else:
+        t_all = np.array([])
+        y_all = np.array([])
+
+    # Strictly adjacent true-UTC 100 s bins (zero cross-day gap stitching)
+    t_sec = np.round((t_all - MJD_2023_001) * 86400.0).astype(np.int64) if len(t_all) else np.array([], dtype=np.int64)
+    b100 = t_sec // 100
+    ub100, inv100, cnt100 = np.unique(b100, return_inverse=True, return_counts=True)
+    ok100 = cnt100 >= 80
+    ub100, bm100, cnt100_ok = ub100[ok100], np.bincount(inv100, weights=y_all)[ok100] / cnt100[ok100], cnt100[ok100]
+    c100 = np.where(np.diff(ub100) == 1)[0]
+    w100 = float(0.5 * np.mean(1.0 / cnt100_ok[c100 + 1] + 1.0 / cnt100_ok[c100]))
+    s100_obs = float(np.sqrt(0.5 * np.mean((bm100[c100 + 1] - bm100[c100]) ** 2)))
+    sigma_1s_sq = (s100_obs ** 2) / w100
+    s100 = float(np.sqrt(sigma_1s_sq / 100.0))
 
     dm_a = np.asarray(dm)
     du_a = np.asarray(du)
@@ -268,22 +287,32 @@ def _compute_dl_and_40ks(name: str, mjd_cutoff: float | None = None) -> dict:
     tau_dl = float(np.sqrt(max(0.0, (Q - df) / C))) if C > 0 else 0.0
 
     tau_40k = 40000
-    # Require at least 4 independent 40,000 s windows (>= 160,000 valid seconds)
-    if len(y_all) >= 4 * tau_40k and mjd_cutoff is None:
-        cs = np.concatenate([[0.0], np.cumsum(y_all)])
-        m40 = (cs[tau_40k:] - cs[:-tau_40k]) / tau_40k
-        d40 = m40[tau_40k:] - m40[:-tau_40k]
-        s40 = float(np.sqrt(0.5 * np.mean(d40 ** 2)))
-        s40_w = s100 / np.sqrt(400.0)
+    # Strictly adjacent true-UTC 40,000 s bins (zero cross-day gap stitching)
+    # with exact per-bin duty-cycle white-noise subtraction (>= 4 adjacent pairs)
+    if len(t_sec) > 0 and mjd_cutoff is None:
+        b40 = t_sec // tau_40k
+        ub40, inv40, cnt40 = np.unique(b40, return_inverse=True, return_counts=True)
+        ok40 = cnt40 >= int(0.4 * tau_40k)
+        ub40, bm40, cnt40_ok = ub40[ok40], np.bincount(inv40, weights=y_all)[ok40] / cnt40[ok40], cnt40[ok40]
+        c40 = np.where(np.diff(ub40) == 1)[0]
+    else:
+        c40 = np.array([], dtype=int)
+
+    if len(c40) >= 4:
+        s40 = float(np.sqrt(0.5 * np.mean((bm40[c40 + 1] - bm40[c40]) ** 2)))
+        s40_w = float(np.sqrt(0.5 * sigma_1s_sq * np.mean(1.0 / cnt40_ok[c40 + 1] + 1.0 / cnt40_ok[c40])))
         s40_exc = float(np.sqrt(max(0.0, s40 ** 2 - s40_w ** 2)))
         ratio40 = float(s40 / s40_w) if s40_w > 0 else None
+        n_contig_40ks = int(len(c40))
     else:
         s40_exc = None
         ratio40 = None
+        n_contig_40ks = int(len(c40))
 
     return {
         "n_valid_seconds": int(len(y_all)),
         "n_days_ge_1h": int(len(dm_a)),
+        "n_adjacent_40ks_pairs": n_contig_40ks,
         "sigma_y_100s_1e18": round(s100 * 1e18, 1),
         "median_daily_white_u_1e18": round(float(np.median(du_a)) * 1e18, 1),
         "daily_birge_B": round(birge_dl, 2),
@@ -567,10 +596,13 @@ def _compute_zero_fiber_705km_antiphase() -> dict:
         "shared_clocks": 0,
         "shared_fiber_links": 0,
         "shared_gnss_satellites": 0,
-        "delta_K_alpha_pair_1": -6.01,
-        "delta_K_alpha_pair_2": +6.95,
-        "delta_K_alpha_product": -41.77,
-        "predicted_phase_sign": "negative (anti-phase, pi shift due to opposite-sign Delta K_alpha)",
+        "universal_tep_coupling_scope": (
+            "Under universal TEP matter-metric coupling g_tilde_munu (Rules 2, 3, 18, 21), "
+            "co-located point-like atomic transition ratios are strictly invariant (delta ln alpha = 0); "
+            "the observed anti-phase residual probes macroscopic optical-cavity/Paul-trap environmental "
+            "gradient susceptibility across the two laboratories (or serves as an external WEP bound), "
+            "without introducing non-universal fine-structure couplings into TEP."
+        ),
         "windows": windows,
     }
 
@@ -1479,7 +1511,7 @@ def main() -> None:
             "measured_birge_vs_1000s_wn": matrix_results["NPL_YbE3-PTB_Yb_CombKnoten"]["birge_vs_1000s_wn"],
             "conditional_1sigma_offset_uncertainty_1e18": 7.7,
             "bound_95pct_abs_offset_1e18": round(7.1 + 1.96 * 7.7, 1),
-            "observable_scope": "Differential clock frequency-ratio consistency constraint across Doppler-cancelled link; 1 s star-tree closure (b1=0) is an algebraic data-processing check, while a model-independent disformal synchronization holonomy bound requires a physically closed b1>=1 fiber loop.",
+            "observable_scope": "Differential clock frequency-ratio consistency constraint across Doppler-cancelled link (cancelling reciprocal fiber path delay while preserving endpoint proper-time clock-rate ratio nu_tilde_B/nu_tilde_A); 1 s star-tree closure (b1=0) is an algebraic data-processing check, while a model-independent disformal synchronization holonomy bound requires a physically closed b1>=1 fiber loop.",
         },
         "dersimonian_laird_excess_floor": {
             "paper1_predicted_range_10ks_1e17": [1.4, 8.6],

@@ -520,7 +520,10 @@ def _score_frozen_on_pkl(
     )
 
 
-def verify_envelope(manifest_path: Path | None = None) -> dict:
+def verify_envelope(
+    manifest_path: Path | None = None,
+    max_post_windows: int = 0,
+) -> dict:
     if manifest_path is None:
         manifest_path = ENVELOPE_DIR / "latest_envelope.json"
     if not manifest_path.exists():
@@ -584,6 +587,8 @@ def verify_envelope(manifest_path: Path | None = None) -> dict:
             if fr is not None:
                 row.update(fr)
         post_windows.append(row)
+        if max_post_windows > 0 and len(post_windows) >= max_post_windows:
+            break
 
     report = {
         "verified_utc": dt.datetime.now(tz=dt.timezone.utc).strftime(
@@ -908,9 +913,29 @@ def main() -> int:
         _print_report(rep, manifest=manifest)
 
     if args.watch > 0:
+        if args.seal_every and (ENVELOPE_DIR / "latest_envelope.json").exists():
+            try:
+                _lm = json.loads(
+                    (ENVELOPE_DIR / "latest_envelope.json").read_text()
+                )
+                _cut = int(_lm.get("last_window_before_seal", 0))
+                _jps = sorted(
+                    RESULTS_DIR.glob("last_result_window_*.json"),
+                    key=lambda p: p.name,
+                )
+                _newest = _window_id(_jps[-1]) if _jps else 0
+                if _newest - _cut > 14400:
+                    mpath = seal_envelope()
+                    manifest = json.loads(mpath.read_text())
+                    if args.anchor:
+                        _anchor_record(manifest)
+            except Exception:
+                pass
         seen = -1
         while True:
-            rep = verify_envelope()
+            rep = verify_envelope(
+                max_post_windows=3 if args.seal_every else 0
+            )
             n_post = rep["n_post_seal_windows"]
             if n_post != seen:
                 _print_report(rep, manifest=None)
@@ -921,6 +946,24 @@ def main() -> int:
                     manifest = json.loads(mpath.read_text())
                     if args.anchor:
                         _anchor_record(manifest)
+                    rep0 = verify_envelope(max_post_windows=1)
+                    _print_report(rep0, manifest=None)
+                    seen = rep0["n_post_seal_windows"]
+                    sys.stdout.flush()
+                    for _scr in (
+                        "scripts/live/live_seal_ledger.py",
+                        "scripts/live/anchor_chain_status.py",
+                        "scripts/live/live_observatory_audit.py",
+                    ):
+                        try:
+                            __import__("subprocess").run(
+                                [sys.executable, str(REPO_ROOT / _scr)],
+                                cwd=str(REPO_ROOT),
+                                timeout=60,
+                                capture_output=True,
+                            )
+                        except Exception:
+                            pass
             time.sleep(args.watch)
     return 0
 
