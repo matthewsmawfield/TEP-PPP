@@ -1,0 +1,4 @@
+  DOY 100: phase Gram from DOY 99: 11/13 stations, mean_phase_cos=0.831
+  DOY 100: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 100: precise kriging: 10/10 stations with precise clocks
+  DOY 100: 10 stations with full-sky clocks (event_days=3.0)

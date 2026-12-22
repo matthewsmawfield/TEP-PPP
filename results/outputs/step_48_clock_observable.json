@@ -1,0 +1,45 @@
+{
+  "n_station_days": 70,
+  "n_common_increments": 19600,
+  "max_clock_refit_error_m": 5.002220859751105e-12,
+  "median_absolute_increment_m": {
+    "archive": 0.7922031970053816,
+    "step48": 0.4177319839538196,
+    "refit_step48": 0.41773198395373434,
+    "clock_only": 0.18309831764612983,
+    "clock_xyz": 0.6558339927257103,
+    "clock_xyz_15deg": 0.7378642997280025,
+    "clock_xyz_wet": 2.9874277404648084,
+    "wet_delay": 0.24328617968285488
+  },
+  "archive_pearson": {
+    "archive": 1.0,
+    "step48": -0.5063935580687108,
+    "refit_step48": -0.5063935580687116,
+    "clock_only": 0.24122088763725025,
+    "clock_xyz": 0.7816194942600815,
+    "clock_xyz_15deg": 0.9013298214591215,
+    "clock_xyz_wet": -0.027587854849194886,
+    "wet_delay": 0.6472925775700157
+  },
+  "archive_spearman": {
+    "archive": 1.0,
+    "step48": -0.4441529325322524,
+    "refit_step48": -0.4441529325322524,
+    "clock_only": 0.25775925061637406,
+    "clock_xyz": 0.8029433323944487,
+    "clock_xyz_15deg": 0.8995989168892349,
+    "clock_xyz_wet": 0.17730027020176004,
+    "wet_delay": 0.6451784315895731
+  },
+  "step48_spearman": {
+    "archive": -0.44415293253225235,
+    "step48": 1.0,
+    "refit_step48": 1.0,
+    "clock_only": 0.4288288796012193,
+    "clock_xyz": -0.5628248705305836,
+    "clock_xyz_15deg": -0.42522210021312784,
+    "clock_xyz_wet": 0.11143118872292415,
+    "wet_delay": -0.8709684801712859
+  }
+}

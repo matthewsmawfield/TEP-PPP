@@ -1,109 +1,109 @@
 {
   "step": 65,
   "title": "Oscillator-type screening of the TEP field",
-  "timestamp": "2026-11-01T15:29:41.158797+00:00",
+  "timestamp": "2026-12-22T13:09:13.231020+00:00",
   "hypothesis": "quartz (OCXO) receiver clocks are less screened from the TEP field than atomic (H-maser/Cs) references: larger residual but higher network coherence and predictability",
   "result": {
     "n_station_days": {
-      "atomic": 437,
-      "quartz": 353
+      "atomic": 435,
+      "quartz": 348
     },
     "band_limited_rms_m": {
       "atomic": {
-        "median": 5.74327214333713,
-        "n": 437,
+        "median": 1.721789673836787,
+        "n": 435,
         "ci95": [
-          5.689821149835186,
-          5.836812145929337
+          1.705765469102778,
+          1.7498951609719426
         ]
       },
       "quartz": {
-        "median": 7.190257120791795,
-        "n": 353,
+        "median": 2.15437136633272,
+        "n": 348,
         "ci95": [
-          6.892710668104047,
-          7.523794082903685
+          2.0682884616499035,
+          2.245874751535578
         ]
       }
     },
     "phase_cos_coherence_with_network": {
       "atomic": {
-        "median": 0.5924776743021871,
-        "n": 437,
+        "median": 0.5925915171779683,
+        "n": 435,
         "ci95": [
-          0.5773971025458784,
-          0.605360859046522
+          0.577948403611277,
+          0.6053608590465224
         ]
       },
       "quartz": {
-        "median": 0.571337733374208,
-        "n": 353,
+        "median": 0.5730604029471511,
+        "n": 348,
         "ci95": [
-          0.5547052535269374,
-          0.5852987616866847
+          0.5556462545799361,
+          0.5858374746010079
         ]
       }
     },
     "network_predictable_fraction": {
       "atomic": {
-        "median": 0.5352069414308811,
-        "n": 437,
+        "median": 0.5394129536561653,
+        "n": 435,
         "ci95": [
-          0.5089715260371371,
-          0.5629330254179166
+          0.5087464391519245,
+          0.5666706537055611
         ]
       },
       "quartz": {
-        "median": 0.6152454680607284,
-        "n": 353,
+        "median": 0.6253269429130454,
+        "n": 348,
         "ci95": [
-          0.5945749396733412,
-          0.641052737239171
+          0.5963035520402316,
+          0.6422889354708221
         ]
       }
     },
     "absolute_coherent_power_m2": {
       "atomic": {
-        "median": 19.82681123225345,
-        "n": 437,
+        "median": 1.7950285697239186,
+        "n": 435,
         "ci95": [
-          19.263804857228365,
-          20.583114040627564
+          1.731344439817938,
+          1.8556430176288403
         ]
       },
       "quartz": {
-        "median": 30.41935339659337,
-        "n": 353,
+        "median": 2.719764246654254,
+        "n": 348,
         "ci95": [
-          28.006927984467335,
-          32.707218448790634
+          2.499024873139734,
+          2.9233216798241783
         ]
       }
     },
     "absolute_predictable_power_m2": {
       "atomic": {
-        "median": 17.777300874173115,
-        "n": 437,
+        "median": 1.6057952564692433,
+        "n": 435,
         "ci95": [
-          16.73908254223109,
-          18.9277404019488
+          1.5062981568281903,
+          1.7000736441278643
         ]
       },
       "quartz": {
-        "median": 33.4633173687469,
-        "n": 353,
+        "median": 3.0061429236841404,
+        "n": 348,
         "ci95": [
-          30.772629759492546,
-          36.58561392757344
+          2.7632681141586346,
+          3.223984415971367
         ]
       }
     },
     "label_shuffle_null": {
-      "real_quartz_minus_atomic_coherence": -0.021139940927979106,
-      "coherence_diff_z": -2.2764019834606217,
-      "coherence_diff_p": 0.0285,
-      "real_quartz_minus_atomic_skill": 0.08003852662984734,
-      "skill_diff_z": 5.9503838564795,
+      "real_quartz_minus_atomic_coherence": -0.019531114230817215,
+      "coherence_diff_z": -2.009666890621646,
+      "coherence_diff_p": 0.047,
+      "real_quartz_minus_atomic_skill": 0.0859139892568801,
+      "skill_diff_z": 6.45863502425189,
       "skill_diff_p": 0.0
     },
     "station_level_permutation_null": {
@@ -113,27 +113,27 @@
       },
       "n_exact_combinations": 43758,
       "unit": "station (exact C(18,8)=43,758 station-label assignments, all daily repeats reassigned together)",
-      "cluster_skill_diff_z": 1.1191044285595613,
-      "cluster_skill_diff_p_one_sided": 0.1459618812559989,
-      "cluster_skill_diff_p_two_sided": 0.286621874857169,
-      "cluster_predictable_power_ratio": 1.8823620979134381,
-      "cluster_predictable_power_diff_m2": 15.686016494573785,
-      "cluster_predictable_power_z": 2.110540659804768,
-      "cluster_predictable_power_p_one_sided": 0.018693724576077517,
+      "cluster_skill_diff_z": 1.1828167429326177,
+      "cluster_skill_diff_p_one_sided": 0.13435257552904611,
+      "cluster_skill_diff_p_two_sided": 0.26287764523058643,
+      "cluster_predictable_power_ratio": 1.8720586647477861,
+      "cluster_predictable_power_diff_m2": 1.4003476672148971,
+      "cluster_predictable_power_z": 2.1217706971585195,
+      "cluster_predictable_power_p_one_sided": 0.017688194158782394,
       "station_collapsed_medians": {
-        "atomic_rms_m": 5.786699070242266,
-        "quartz_rms_m": 7.817838683759804,
-        "atomic_skill": 0.5532319162809267,
-        "quartz_skill": 0.6129138097132988,
-        "atomic_predictable_power_m2": 18.98999782217038,
-        "quartz_predictable_power_m2": 38.48673170131532,
-        "predictable_power_ratio_station_median": 2.026684366250056
+        "atomic_rms_m": 1.7349699124148796,
+        "quartz_rms_m": 2.3437290766441166,
+        "atomic_skill": 0.5540727986467253,
+        "quartz_skill": 0.6140539324852962,
+        "atomic_predictable_power_m2": 1.7241589702143503,
+        "quartz_predictable_power_m2": 3.455971612912373,
+        "predictable_power_ratio_station_median": 2.004439075871711
       }
     },
     "verdict": {
       "quartz_residual_larger": true,
       "quartz_more_network_predictable": true,
-      "quartz_more_predictable_power_ratio": 1.8823620979134381,
+      "quartz_more_predictable_power_ratio": 1.8720586647477861,
       "supported": true,
       "note": "normalised phase-cos coherence is marginally lower for quartz (-0.021) because it also carries more incoherent local noise; the operationally meaningful quantities -- held-out predictable fraction AND absolute predictable power -- both favour quartz strongly"
     }

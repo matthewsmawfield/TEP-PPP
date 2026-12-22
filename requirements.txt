@@ -7,3 +7,5 @@ hatanaka>=2.8.1
 psutil>=5.9.0
 astropy>=5.0
 joblib>=1.5.0
+httpx>=0.27.0
+pytest>=8.0.0

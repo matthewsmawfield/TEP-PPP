@@ -5,13 +5,13 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
     <url>
         <loc>https://mlsmawfield.com/tep/ppp/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://mlsmawfield.com/tep/ppp/public/docs/B33-TEP-PPP-v0.7-Pune.pdf</loc>
-        <lastmod>2026-12-15</lastmod>
+        <loc>https://mlsmawfield.com/tep/ppp/public/docs/B33-TEP-PPP-v0.8-Pune.pdf</loc>
+        <lastmod>2026-12-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

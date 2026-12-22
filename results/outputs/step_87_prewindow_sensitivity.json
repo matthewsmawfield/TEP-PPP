@@ -1,7 +1,7 @@
 {
   "step": 87,
   "title": "Pre-window length sensitivity of TEP outage prediction",
-  "timestamp": "2026-09-03T15:27:38.108644+00:00",
+  "timestamp": "2026-12-22T13:09:43.145624+00:00",
   "design": "Re-runs the Step 55 causal outage prediction at 1 h, 2 h, and 4 h pre-window lengths on a 15-day subset. The TEP covariance remains physics-fixed (lambda = 4,200 km, nugget = 0.35) with no re-tuning. Tests whether the result is sensitive to the pre-window choice.",
   "n_days": 15,
   "prewindow_options_s": [
@@ -16,54 +16,54 @@
   "sweep": {
     "3600": {
       "3600": {
-        "n_eval": 31812,
-        "rms_tep_m": 8.640515158529485,
-        "rms_pers_m": 12.396616186413484,
-        "tep_vs_pers_pct": 30.299405671691538,
+        "n_eval": 31621,
+        "rms_tep_m": 2.5936630154238043,
+        "rms_pers_m": 3.716946660871088,
+        "tep_vs_pers_pct": 30.22060169095986,
         "target_reset_like_events": 0,
         "target_reset_like_examples": []
       },
       "14400": {
-        "n_eval": 27452,
-        "rms_tep_m": 22.32031174591869,
-        "rms_pers_m": 35.20608002322447,
-        "tep_vs_pers_pct": 36.600974231738945,
+        "n_eval": 27005,
+        "rms_tep_m": 6.6838675988195355,
+        "rms_pers_m": 10.588165514849635,
+        "tep_vs_pers_pct": 36.87416777301432,
         "target_reset_like_events": 0,
         "target_reset_like_examples": []
       }
     },
     "7200": {
       "3600": {
-        "n_eval": 30335,
-        "rms_tep_m": 6.609526923163213,
-        "rms_pers_m": 10.62254415075824,
-        "tep_vs_pers_pct": 37.77830593727,
+        "n_eval": 30170,
+        "rms_tep_m": 1.9830870412522401,
+        "rms_pers_m": 3.184122216584878,
+        "tep_vs_pers_pct": 37.71950615076594,
         "target_reset_like_events": 0,
         "target_reset_like_examples": []
       },
       "14400": {
-        "n_eval": 25983,
-        "rms_tep_m": 13.489818800713447,
-        "rms_pers_m": 25.059101689670566,
-        "tep_vs_pers_pct": 46.16798731347186,
+        "n_eval": 25558,
+        "rms_tep_m": 4.040256234957279,
+        "rms_pers_m": 7.544731178396033,
+        "tep_vs_pers_pct": 46.44930164607648,
         "target_reset_like_events": 0,
         "target_reset_like_examples": []
       }
     },
     "14400": {
       "3600": {
-        "n_eval": 27390,
-        "rms_tep_m": 5.98700293466914,
-        "rms_pers_m": 9.446977616224418,
-        "tep_vs_pers_pct": 36.62520249453172,
+        "n_eval": 27276,
+        "rms_tep_m": 1.7987145677171266,
+        "rms_pers_m": 2.832296690077074,
+        "tep_vs_pers_pct": 36.49272076548665,
         "target_reset_like_events": 0,
         "target_reset_like_examples": []
       },
       "14400": {
-        "n_eval": 23143,
-        "rms_tep_m": 10.581107924304245,
-        "rms_pers_m": 17.711234931503327,
-        "tep_vs_pers_pct": 40.257650213405405,
+        "n_eval": 22668,
+        "rms_tep_m": 3.1757960939327665,
+        "rms_pers_m": 5.32809504048768,
+        "tep_vs_pers_pct": 40.39528068099014,
         "target_reset_like_events": 0,
         "target_reset_like_examples": []
       }

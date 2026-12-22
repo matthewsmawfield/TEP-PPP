@@ -131,7 +131,7 @@ def main():
 
         rec_static, rec_vary, rec_raw = [], [], []
         for amp in INJECT_SLOPES:
-            ys = DD + amp * TT                      # static field
+            ys = DD.copy() + amp * TT               # static field
             cs, hs = lodo_template(ys, prn, SID, doy)
             v = slope_of(cs[hs], TT[hs], WW[hs], GN[hs], GE[hs])
             if v is not None:
@@ -140,11 +140,11 @@ def main():
             if vraw is not None:
                 rec_raw.append((vraw - s_base_raw) / amp)
 
-            yv = DD + amp * TT * gday               # day-modulated field (control)
+            yv = DD.copy() + amp * (TT.copy() * gday)  # day-modulated field (control)
             cv, hv = lodo_template(yv, prn, SID, doy)
-            v2 = slope_of(cv[hv] * gday[hv], TT[hv], WW[hv], GN[hv], GE[hv])
+            v2 = slope_of(cv[hv].copy() * gday[hv], TT[hv], WW[hv], GN[hv], GE[hv])
             if v2 is not None:
-                rec_vary.append((v2 - slope_of(base_clean[hv] * gday[hv], TT[hv],
+                rec_vary.append((v2 - slope_of(base_clean[hv].copy() * gday[hv], TT[hv],
                                                WW[hv], GN[hv], GE[hv])) / amp)
 
         rows.append({

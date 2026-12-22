@@ -1,7 +1,7 @@
 {
  "step": "65c",
  "title": "Oscillator-noise null for the quartz/atomic screening claim",
- "timestamp": "2026-11-01T15:52:03.035873+00:00",
+ "timestamp": "2026-12-22T13:09:19.362928+00:00",
  "n_days": 30,
  "units": "metres (resid ns x C_M_PER_NS)",
  "station_mix_by_oscillator_class": {
@@ -9,42 +9,42 @@
    "receiver_quartz": 8
   },
   "atomic": {
-   "passive_maser": 4,
    "active_maser": 5,
+   "passive_maser": 4,
    "bench_ocxo": 1
   }
  },
  "per_band": {
   "LF": {
    "quartz": {
-    "n_station_days": 226,
-    "rms_m": 2.6833075924203094,
-    "rms_m_station_median": 4.086765626797407,
-    "coupling_b": 1.4813814702326478,
-    "coupling_b_station_median": 1.7546209953265222,
-    "coherent_rms_m": 2.12060649046823,
-    "coherent_rms_m_station_median": 3.8727527376097965,
-    "idiosyncratic_rms_m": 0.7185589762187871,
-    "idiosyncratic_rms_m_station_median": 0.8294728533125726
+    "n_station_days": 223,
+    "rms_m": 0.7966533334916512,
+    "rms_m_station_median": 1.2251815132553183,
+    "coupling_b": 1.5191355604287864,
+    "coupling_b_station_median": 1.7649324294683173,
+    "coherent_rms_m": 0.6376564413356933,
+    "coherent_rms_m_station_median": 1.1609303820739267,
+    "idiosyncratic_rms_m": 0.2185571862415659,
+    "idiosyncratic_rms_m_station_median": 0.24866970568657076
    },
    "atomic": {
-    "n_station_days": 286,
-    "rms_m": 1.2075648908668744,
-    "rms_m_station_median": 1.0807055964200196,
-    "coupling_b": 0.31284277928120363,
-    "coupling_b_station_median": 0.2809565391308291,
-    "coherent_rms_m": 0.7045182421842947,
-    "coherent_rms_m_station_median": 0.5256555160002859,
-    "idiosyncratic_rms_m": 0.7281740297622916,
-    "idiosyncratic_rms_m_station_median": 0.7084151605282907
+    "n_station_days": 280,
+    "rms_m": 0.36105521290078857,
+    "rms_m_station_median": 0.32322942413719935,
+    "coupling_b": 0.33148710147127103,
+    "coupling_b_station_median": 0.2949836038270218,
+    "coherent_rms_m": 0.21308960719178022,
+    "coherent_rms_m_station_median": 0.15768977178594387,
+    "idiosyncratic_rms_m": 0.21671085630149456,
+    "idiosyncratic_rms_m_station_median": 0.2123775223854028
    },
-   "ratio_total": 2.2220814903736095,
-   "ratio_total_station_median": 3.7815716327697007,
-   "ratio_coupling": 4.735226664448869,
-   "ratio_coupling_station_median": 6.245168739459282,
-   "ratio_coherent": 3.0100093418354685,
-   "ratio_coherent_station_median": 7.36747284053553,
-   "ratio_idiosyncratic": 0.98679566538971,
+   "ratio_total": 2.2064584723515877,
+   "ratio_total_station_median": 3.7904393033700807,
+   "ratio_coupling": 4.58278935646745,
+   "ratio_coupling_station_median": 5.983154340006207,
+   "ratio_coherent": 2.992433322953211,
+   "ratio_coherent_station_median": 7.362115937676876,
+   "ratio_idiosyncratic": 1.0085197851717345,
    "ratio_idiosyncratic_station_median": 1.1708852372583398,
    "station_level_permutation": {
     "n_stations": 18,
@@ -52,131 +52,131 @@
     "n_atomic": 10,
     "n_exact_combinations": 43758,
     "p_total_ratio": 0.03299968005850359,
-    "p_coherent_ratio": 0.027332144979203804,
-    "p_coupling_ratio": 0.03773024361259655
+    "p_coherent_ratio": 0.027789204259792494,
+    "p_coupling_ratio": 0.04433475021710316
    }
   },
   "MF": {
    "quartz": {
-    "n_station_days": 226,
-    "rms_m": 5.60198800178498,
-    "rms_m_station_median": 5.7688792450262785,
-    "coupling_b": 1.090572052696897,
-    "coupling_b_station_median": 1.1118717231574802,
-    "coherent_rms_m": 4.466901268283074,
-    "coherent_rms_m_station_median": 4.711750864579139,
-    "idiosyncratic_rms_m": 3.085939801290473,
-    "idiosyncratic_rms_m_station_median": 2.929866435541934
+    "n_station_days": 223,
+    "rms_m": 1.6792478583186148,
+    "rms_m_station_median": 1.7294664897989933,
+    "coupling_b": 1.0923693939904469,
+    "coupling_b_station_median": 1.1027244151166866,
+    "coherent_rms_m": 1.339839321905241,
+    "coherent_rms_m_station_median": 1.4125473740149224,
+    "idiosyncratic_rms_m": 0.904544819596778,
+    "idiosyncratic_rms_m_station_median": 0.875811640131237
    },
    "atomic": {
-    "n_station_days": 286,
-    "rms_m": 4.820142329094619,
-    "rms_m_station_median": 4.816422297666332,
-    "coupling_b": 0.9341584518331085,
-    "coupling_b_station_median": 0.9227269679464305,
-    "coherent_rms_m": 3.853188583861584,
-    "coherent_rms_m_station_median": 3.851653965572678,
-    "idiosyncratic_rms_m": 2.8650243335061956,
-    "idiosyncratic_rms_m_station_median": 2.789569149457203
+    "n_station_days": 280,
+    "rms_m": 1.445402141905989,
+    "rms_m_station_median": 1.4434204335747953,
+    "coupling_b": 0.9388600485841694,
+    "coupling_b_station_median": 0.9347604176504641,
+    "coherent_rms_m": 1.1625462834933553,
+    "coherent_rms_m_station_median": 1.1610392797947695,
+    "idiosyncratic_rms_m": 0.8508960211793328,
+    "idiosyncratic_rms_m_station_median": 0.8216395119315717
    },
-   "ratio_total": 1.16220385609178,
-   "ratio_total_station_median": 1.1977519595450412,
-   "ratio_coupling": 1.1674379764555536,
-   "ratio_coupling_station_median": 1.2049845314828065,
-   "ratio_coherent": 1.1592739807732018,
-   "ratio_coherent_station_median": 1.2233058594292956,
-   "ratio_idiosyncratic": 1.0771077108144218,
-   "ratio_idiosyncratic_station_median": 1.0502935322868876,
+   "ratio_total": 1.1617859207709929,
+   "ratio_total_station_median": 1.198172375539795,
+   "ratio_coupling": 1.1635061004435905,
+   "ratio_coupling_station_median": 1.1796866815225262,
+   "ratio_coherent": 1.1525040688093162,
+   "ratio_coherent_station_median": 1.2166232431555724,
+   "ratio_idiosyncratic": 1.0630497699861008,
+   "ratio_idiosyncratic_station_median": 1.065931746724684,
    "station_level_permutation": {
     "n_stations": 18,
     "n_quartz": 8,
     "n_atomic": 10,
     "n_exact_combinations": 43758,
     "p_total_ratio": 0.005256181726769962,
-    "p_coherent_ratio": 0.00904977375565611,
-    "p_coupling_ratio": 0.027926322043969103
+    "p_coherent_ratio": 0.009392568216097628,
+    "p_coupling_ratio": 0.04582019287901641
    }
   },
   "HF": {
    "quartz": {
-    "n_station_days": 226,
-    "rms_m": 2.2466437203085943,
-    "rms_m_station_median": 2.238434373565566,
-    "coupling_b": 0.13422916336517943,
-    "coupling_b_station_median": 0.13411571265152905,
-    "coherent_rms_m": 0.1654064700936907,
-    "coherent_rms_m_station_median": 0.14296559247371432,
-    "idiosyncratic_rms_m": 2.2423551554267434,
-    "idiosyncratic_rms_m_station_median": 2.2327435020163313
+    "n_station_days": 223,
+    "rms_m": 0.6720042188323408,
+    "rms_m_station_median": 0.6708996607303257,
+    "coupling_b": 0.1312783833183559,
+    "coupling_b_station_median": 0.09996074453419665,
+    "coherent_rms_m": 0.05178808484852527,
+    "coherent_rms_m_station_median": 0.046613349347250005,
+    "idiosyncratic_rms_m": 0.6697031111225044,
+    "idiosyncratic_rms_m_station_median": 0.6688073987975316
    },
    "atomic": {
-    "n_station_days": 286,
-    "rms_m": 2.527695621371028,
-    "rms_m_station_median": 2.4613937670783423,
-    "coupling_b": 0.07209874039898159,
-    "coupling_b_station_median": 0.07025871262822575,
-    "coherent_rms_m": 0.14824365510526405,
-    "coherent_rms_m_station_median": 0.1486793352137324,
-    "idiosyncratic_rms_m": 2.516844015935187,
-    "idiosyncratic_rms_m_station_median": 2.4524530347185927
+    "n_station_days": 280,
+    "rms_m": 0.7567867230418583,
+    "rms_m_station_median": 0.7388374902701212,
+    "coupling_b": 0.07190200587464463,
+    "coupling_b_station_median": 0.06436932195446013,
+    "coherent_rms_m": 0.044649819112555486,
+    "coherent_rms_m_station_median": 0.04261081128780295,
+    "idiosyncratic_rms_m": 0.754045233621839,
+    "idiosyncratic_rms_m_station_median": 0.7363893134154569
    },
-   "ratio_total": 0.8888110187452117,
-   "ratio_total_station_median": 0.9094174217490492,
-   "ratio_coupling": 1.8617407547257987,
-   "ratio_coupling_station_median": 1.9088837189659718,
-   "ratio_coherent": 1.115774364685219,
-   "ratio_coherent_station_median": 0.9615700276584884,
-   "ratio_idiosyncratic": 0.8909392641059437,
-   "ratio_idiosyncratic_station_median": 0.9104123383437303,
+   "ratio_total": 0.88797041276208,
+   "ratio_total_station_median": 0.9080476688927124,
+   "ratio_coupling": 1.8257958414571802,
+   "ratio_coupling_station_median": 1.5529252367287116,
+   "ratio_coherent": 1.159872220713264,
+   "ratio_coherent_station_median": 1.0939324537243147,
+   "ratio_idiosyncratic": 0.8881471313143623,
+   "ratio_idiosyncratic_station_median": 0.9082252914501533,
    "station_level_permutation": {
     "n_stations": 18,
     "n_quartz": 8,
     "n_atomic": 10,
     "n_exact_combinations": 43758,
     "p_total_ratio": 0.8683212212623977,
-    "p_coherent_ratio": 0.6237945061474474,
-    "p_coupling_ratio": 0.150646738882033
+    "p_coherent_ratio": 0.41478129713423834,
+    "p_coupling_ratio": 0.27540106951871657
    }
   },
   "FULL": {
    "quartz": {
-    "n_station_days": 226,
-    "rms_m": 6.007745967908479,
-    "rms_m_station_median": 6.069685866697039,
-    "coupling_b": 1.0539566920516832,
-    "coupling_b_station_median": 1.0675430658034892,
-    "coherent_rms_m": 4.349537632384929,
-    "coherent_rms_m_station_median": 4.621029947821132,
-    "idiosyncratic_rms_m": 3.966743428125967,
-    "idiosyncratic_rms_m_station_median": 3.765592670417761
+    "n_station_days": 223,
+    "rms_m": 1.7965101089309092,
+    "rms_m_station_median": 1.819646046345917,
+    "coupling_b": 1.0566908067739653,
+    "coupling_b_station_median": 1.0650680882734815,
+    "coherent_rms_m": 1.3179659214281467,
+    "coherent_rms_m_station_median": 1.3853499273718688,
+    "idiosyncratic_rms_m": 1.1683533720431172,
+    "idiosyncratic_rms_m_station_median": 1.1288962831619398
    },
    "atomic": {
-    "n_station_days": 286,
-    "rms_m": 5.578991628339223,
-    "rms_m_station_median": 5.582116680964551,
-    "coupling_b": 0.8855021580798472,
-    "coupling_b_station_median": 0.8788471112738335,
-    "coherent_rms_m": 3.7656598265953285,
-    "coherent_rms_m_station_median": 3.7884392046741935,
-    "idiosyncratic_rms_m": 4.09542942141995,
-    "idiosyncratic_rms_m_station_median": 3.8770470225364084
+    "n_station_days": 280,
+    "rms_m": 1.671552075292799,
+    "rms_m_station_median": 1.673476481623314,
+    "coupling_b": 0.8916225824419344,
+    "coupling_b_station_median": 0.8814966168953302,
+    "coherent_rms_m": 1.1341213414169857,
+    "coherent_rms_m_station_median": 1.1381078859825942,
+    "idiosyncratic_rms_m": 1.226001020736101,
+    "idiosyncratic_rms_m_station_median": 1.1623094573582353
    },
-   "ratio_total": 1.0768515832487258,
-   "ratio_total_station_median": 1.0873448574436175,
-   "ratio_coupling": 1.1902361642315118,
-   "ratio_coupling_station_median": 1.2147085108536715,
-   "ratio_coherent": 1.1550532529959048,
-   "ratio_coherent_station_median": 1.2197714409986267,
-   "ratio_idiosyncratic": 0.9685781440595879,
-   "ratio_idiosyncratic_station_median": 0.9712527726718846,
+   "ratio_total": 1.0747556929186437,
+   "ratio_total_station_median": 1.0873448574435984,
+   "ratio_coupling": 1.1851323952338104,
+   "ratio_coupling_station_median": 1.208249774145133,
+   "ratio_coherent": 1.1621030954072897,
+   "ratio_coherent_station_median": 1.2172395468254016,
+   "ratio_idiosyncratic": 0.9529791185178853,
+   "ratio_idiosyncratic_station_median": 0.9712527726718847,
    "station_level_permutation": {
     "n_stations": 18,
     "n_quartz": 8,
     "n_atomic": 10,
     "n_exact_combinations": 43758,
     "p_total_ratio": 0.03992412815942228,
-    "p_coherent_ratio": 0.009415421180127063,
-    "p_coupling_ratio": 0.024978289684172036
+    "p_coherent_ratio": 0.010626628273687096,
+    "p_coupling_ratio": 0.028840440605146487
    }
   }
  },
@@ -188,18 +188,18 @@
       0,
       500
      ],
-     "n_pairs": 241,
-     "median_corr": 0.777282542339984,
-     "mean_corr": 0.49034038515156564
+     "n_pairs": 232,
+     "median_corr": 0.7598231931759245,
+     "mean_corr": 0.4848613757856793
     },
     {
      "bin_km": [
       500,
       1000
      ],
-     "n_pairs": 460,
-     "median_corr": 0.796455710090445,
-     "mean_corr": 0.5284119622969792
+     "n_pairs": 452,
+     "median_corr": 0.7979583299989876,
+     "mean_corr": 0.5299934003454819
     },
     {
      "bin_km": [
@@ -207,8 +207,8 @@
       2000
      ],
      "n_pairs": 50,
-     "median_corr": 0.9674152064248592,
-     "mean_corr": 0.7848220437280128
+     "median_corr": 0.9674152064248593,
+     "mean_corr": 0.7848220437280129
     },
     {
      "bin_km": [
@@ -226,18 +226,18 @@
       0,
       500
      ],
-     "n_pairs": 241,
-     "median_corr": 0.7508904865181474,
-     "mean_corr": 0.7270261221546286
+     "n_pairs": 232,
+     "median_corr": 0.7506543152939282,
+     "mean_corr": 0.7264284302744195
     },
     {
      "bin_km": [
       500,
       1000
      ],
-     "n_pairs": 460,
-     "median_corr": 0.5839083566258692,
-     "mean_corr": 0.5798025643286829
+     "n_pairs": 452,
+     "median_corr": 0.5870849147935358,
+     "mean_corr": 0.5812748094521273
     },
     {
      "bin_km": [
@@ -264,18 +264,18 @@
       0,
       500
      ],
-     "n_pairs": 241,
-     "median_corr": 0.0676724943410249,
-     "mean_corr": 0.0742631191755582
+     "n_pairs": 232,
+     "median_corr": 0.06587802227256481,
+     "mean_corr": 0.07372394730305594
     },
     {
      "bin_km": [
       500,
       1000
      ],
-     "n_pairs": 460,
-     "median_corr": 0.0035384358626462725,
-     "mean_corr": 0.009704792223917357
+     "n_pairs": 452,
+     "median_corr": 0.0049815997849868175,
+     "mean_corr": 0.010383773234507182
     },
     {
      "bin_km": [
@@ -283,8 +283,8 @@
       2000
      ],
      "n_pairs": 50,
-     "median_corr": 0.018544554070529632,
-     "mean_corr": 0.032725977527791265
+     "median_corr": 0.018544554070529615,
+     "mean_corr": 0.03272597752779119
     },
     {
      "bin_km": [
@@ -302,18 +302,18 @@
       0,
       500
      ],
-     "n_pairs": 241,
-     "median_corr": 0.6247506375589572,
-     "mean_corr": 0.6264296797295092
+     "n_pairs": 232,
+     "median_corr": 0.624609816811713,
+     "mean_corr": 0.6251211543431856
     },
     {
      "bin_km": [
       500,
       1000
      ],
-     "n_pairs": 460,
-     "median_corr": 0.48659259460682097,
-     "mean_corr": 0.4892661408692542
+     "n_pairs": 452,
+     "median_corr": 0.4883159623627055,
+     "mean_corr": 0.4906492113716354
     },
     {
      "bin_km": [
@@ -321,7 +321,7 @@
       2000
      ],
      "n_pairs": 50,
-     "median_corr": 0.46452274135400495,
+     "median_corr": 0.46452274135400484,
      "mean_corr": 0.47282257385536924
     },
     {
@@ -342,27 +342,27 @@
       0,
       500
      ],
-     "n_pairs": 436,
-     "median_corr": 0.5733619209617087,
-     "mean_corr": 0.37521230227753366
+     "n_pairs": 410,
+     "median_corr": 0.5733619209617091,
+     "mean_corr": 0.38021182618860505
     },
     {
      "bin_km": [
       500,
       1000
      ],
-     "n_pairs": 698,
-     "median_corr": 0.5843309299116246,
-     "mean_corr": 0.3980209887685156
+     "n_pairs": 672,
+     "median_corr": 0.5869042882461362,
+     "mean_corr": 0.40594233031063237
     },
     {
      "bin_km": [
       1000,
       2000
      ],
-     "n_pairs": 112,
-     "median_corr": 0.2326309563474409,
-     "mean_corr": 0.15111254425578574
+     "n_pairs": 111,
+     "median_corr": 0.21535096582286017,
+     "mean_corr": 0.14403510584839163
     },
     {
      "bin_km": [
@@ -380,27 +380,27 @@
       0,
       500
      ],
-     "n_pairs": 436,
-     "median_corr": 0.7102673840416903,
-     "mean_corr": 0.6254653494935195
+     "n_pairs": 410,
+     "median_corr": 0.7111223347254427,
+     "mean_corr": 0.6432688385700314
     },
     {
      "bin_km": [
       500,
       1000
      ],
-     "n_pairs": 698,
-     "median_corr": 0.6212093973877943,
-     "mean_corr": 0.5820005393196223
+     "n_pairs": 672,
+     "median_corr": 0.6222507904999455,
+     "mean_corr": 0.5927933725715697
     },
     {
      "bin_km": [
       1000,
       2000
      ],
-     "n_pairs": 112,
-     "median_corr": 0.5054715333336379,
-     "mean_corr": 0.48991469969685647
+     "n_pairs": 111,
+     "median_corr": 0.505655156929874,
+     "mean_corr": 0.49727168702354413
     },
     {
      "bin_km": [
@@ -418,27 +418,27 @@
       0,
       500
      ],
-     "n_pairs": 436,
-     "median_corr": 0.02039240435085275,
-     "mean_corr": 0.018544724620099966
+     "n_pairs": 410,
+     "median_corr": 0.01908738646178218,
+     "mean_corr": 0.018053421214546037
     },
     {
      "bin_km": [
       500,
       1000
      ],
-     "n_pairs": 698,
-     "median_corr": 0.005535931774340242,
-     "mean_corr": 0.004854087042790976
+     "n_pairs": 672,
+     "median_corr": 0.007977006951362844,
+     "mean_corr": 0.005643280768052655
     },
     {
      "bin_km": [
       1000,
       2000
      ],
-     "n_pairs": 112,
-     "median_corr": 0.0027594742489452243,
-     "mean_corr": -0.0032124954513491786
+     "n_pairs": 111,
+     "median_corr": 0.002861116662725981,
+     "mean_corr": -0.003171299451682753
     },
     {
      "bin_km": [
@@ -456,27 +456,27 @@
       0,
       500
      ],
-     "n_pairs": 436,
-     "median_corr": 0.5181251417268986,
-     "mean_corr": 0.4741695807162009
+     "n_pairs": 410,
+     "median_corr": 0.519641039893666,
+     "mean_corr": 0.48937796700992175
     },
     {
      "bin_km": [
       500,
       1000
      ],
-     "n_pairs": 698,
-     "median_corr": 0.4699814480794767,
-     "mean_corr": 0.44750569729226214
+     "n_pairs": 672,
+     "median_corr": 0.4723646468610458,
+     "mean_corr": 0.45657393639175714
     },
     {
      "bin_km": [
       1000,
       2000
      ],
-     "n_pairs": 112,
-     "median_corr": 0.39922366993876135,
-     "mean_corr": 0.38461028062782304
+     "n_pairs": 111,
+     "median_corr": 0.39932233759562696,
+     "mean_corr": 0.3906782406704498
     },
     {
      "bin_km": [
@@ -687,28 +687,28 @@
  },
  "verdict": {
   "LF": {
-   "observed_total_ratio": 2.2220814903736095,
+   "observed_total_ratio": 2.2064584723515877,
    "expected_null_ratio_typ": 7161.010159298691,
-   "observed_over_expected": 0.00031030279820064207,
-   "coupling_ratio": 4.735226664448869,
-   "coherent_ratio": 3.0100093418354685,
-   "idiosyncratic_ratio": 0.98679566538971
+   "observed_over_expected": 0.00030812112024257703,
+   "coupling_ratio": 4.58278935646745,
+   "coherent_ratio": 2.992433322953211,
+   "idiosyncratic_ratio": 1.0085197851717345
   },
   "MF": {
-   "observed_total_ratio": 1.16220385609178,
+   "observed_total_ratio": 1.1617859207709929,
    "expected_null_ratio_typ": 1034.8141768056055,
-   "observed_over_expected": 0.001123103917728898,
-   "coupling_ratio": 1.1674379764555536,
-   "coherent_ratio": 1.1592739807732018,
-   "idiosyncratic_ratio": 1.0771077108144218
+   "observed_over_expected": 0.0011227000429751936,
+   "coupling_ratio": 1.1635061004435905,
+   "coherent_ratio": 1.1525040688093162,
+   "idiosyncratic_ratio": 1.0630497699861008
   },
   "HF": {
-   "observed_total_ratio": 0.8888110187452117,
+   "observed_total_ratio": 0.88797041276208,
    "expected_null_ratio_typ": 572.9667732675168,
-   "observed_over_expected": 0.0015512435628273822,
-   "coupling_ratio": 1.8617407547257987,
-   "coherent_ratio": 1.115774364685219,
-   "idiosyncratic_ratio": 0.8909392641059437
+   "observed_over_expected": 0.0015497764516049673,
+   "coupling_ratio": 1.8257958414571802,
+   "coherent_ratio": 1.159872220713264,
+   "idiosyncratic_ratio": 0.8881471313143623
   }
  },
  "interpretation_hint": "If observed/expected ~= 1 in all bands the amplitude ratio is datasheet-consistent; the screening axis then lives in ratio_coherent (spatially coherent excess, which station-local noise cannot produce)."

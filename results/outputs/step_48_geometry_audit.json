@@ -1,0 +1,59 @@
+{
+  "arms": [
+    "blind_persistence",
+    "blind_ar1",
+    "tep_blind_phase_s56"
+  ],
+  "old_n": 12730,
+  "new_n": 12853,
+  "common_n": 12703,
+  "common_rms_m_before_after": [
+    [
+      4.095389762320748,
+      3.95495979133328,
+      4.25659262130552
+    ],
+    [
+      4.123756910292348,
+      3.984175668787273,
+      4.286010632007769
+    ]
+  ],
+  "initial_vs_surveyed_top3_different": 387,
+  "different_set_rms_m": [
+    6.150336125518516,
+    5.962215047680066,
+    6.334322608605485
+  ],
+  "same_set_rms_m": [
+    4.037054383784642,
+    3.900578111275437,
+    4.1982134593053475
+  ],
+  "nonlinear_rms_m": [
+    4.116556163110824,
+    3.9782842015268365,
+    4.278133213981069
+  ],
+  "linearized_rms_m": [
+    4.116898451582395,
+    3.9785415566740276,
+    4.2785685079064075
+  ],
+  "linearization_discrepancy_rms_m": [
+    0.0005692789727586541,
+    0.0004486393903936543,
+    0.0006522819189741053
+  ],
+  "clock_to_position_amplification_p50_p95": [
+    1.1286558167983949,
+    1.4577346665341873
+  ],
+  "phase_increment_vs_required_position_adjustment_corr": 0.05877982526257838,
+  "linearized_excess_vs_persistence_m2": {
+    "increment_squared": 1.6414379798598695,
+    "interaction": -0.2841423636528269
+  },
+  "observed_excess_vs_persistence_m2": 1.356389152522199,
+  "scope": "Offline diagnostics only. No surveyed optimal clock enters predictions."
+}

@@ -40,7 +40,7 @@ RNG_SUPP = np.random.default_rng(20260903)
 # from the 0.05 distance-only nugget selected by Step 25 and must remain frozen
 # for an independent-year validation.
 PHASE_NUGGET = 0.35
-KEYS = ("best_temporal", "net_mean", "idw2", "causal_cv_spatial", "tep",
+KEYS = ("pers", "ar1", "best_temporal", "net_mean", "idw2", "causal_cv_spatial", "tep",
         "phase_tep", "coherence_only_tep", "phase_only", "phase_scramble",
         "phase_angle_scramble", "phase_nugget_015", "phase_nugget_070",
         "phase_nugget_127", "phase_1e4348", "phase_1e4200", "distance_scramble")
@@ -261,6 +261,7 @@ def run(days):
                     preds = {name: base + float(w @ rr) for name, w in weights_g.items()}
                     persistence = base + rb[-1]
                     ar1 = base + rb[-1] * phi ** k
+                    preds["pers"], preds["ar1"] = persistence, ar1
                     preds["best_temporal"] = ar1 if _horizon_use_ar1(k) else persistence
                     preds["net_mean"] = base + float(np.mean(rr))
                     # Predictor-independent causal screen from pre-outage target
@@ -394,25 +395,26 @@ def main():
     dates = td.available_dates("precise", 2024)
     available = set(dates)
     candidates = [d for d in dates if _previous_tag(d) in available]
-    days = [candidates[i] for i in np.linspace(0, len(candidates) - 1, N_DAYS).astype(int)]
+    days = td.sample_dates(candidates, N_DAYS)
     by_gap, supplemental_by_gap, priors = run(days)
     payload = {
         "step": 56, "timestamp": datetime.now(timezone.utc).isoformat(),
         "status": "2024_development_benchmark_requires_independent_year",
         "design": "preceding-day frozen 10-500 uHz phase/coherence Gram x fixed TEP distance covariance; current-day causal outages",
         "nugget_provenance": ("phase nugget 0.35 was frozen during 2024 method development; "
-                               "the distance-only Step 25-selected nugget is 0.05. Neither is a "
+                               "the distance-only comparison uses the Step 55 nugget 0.35. Neither is a "
                                "TEP physics prediction. Fixed sensitivity arms 0.15, 0.70 and "
                                "1.27 are scored on identical support."),
         "phase_nugget": PHASE_NUGGET,
         "distance_nugget": DISTANCE_NUGGET,
         "target_history_mode": ("calibrated-client: the preceding-day Gram includes the target "
                                 "receiver; this is not a target-blind predictor"),
+        "clock_units": "RTKLIB ns, legacy export corrected by SHA-256",
         "days_requested": days, "phase_prior_summaries": priors,
         "by_gap": by_gap,
         "supplemental_by_gap": supplemental_by_gap,
         "lambda_convention_sensitivity_rms_m": {
-            "note": "Comparison of exp(-0.5*(d/lambda_op)^2) at lambda_op=4200 km (lambda_1/e=5940 km) vs 1/e-matched lambda_1/e=4348 km (lambda_op=3074 km) and lambda_1/e=4200 km (lambda_op=2970 km) across all 6 horizons on the identical 45-day support.",
+            "note": "Comparison of exp(-0.5*(d/lambda_op)^2) at lambda_op=4200 km (lambda_1/e=5940 km) vs 1/e-matched lambda_1/e=4348 km (lambda_op=3074 km) and lambda_1/e=4200 km (lambda_op=2970 km) across all 6 horizons on the same sampled days.",
             **{k: {"lam_op_4200_1e_5940": round(v["rms_m"]["phase_tep"], 4),
                    "lam_1e_4348_op_3074": round(v["rms_m"]["phase_1e4348"], 4),
                    "lam_1e_4200_op_2970": round(v["rms_m"]["phase_1e4200"], 4)}

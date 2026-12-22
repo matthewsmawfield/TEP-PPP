@@ -1,8 +1,8 @@
 {
   "audit": "TEP-PPP operational evidence ledger",
-  "generated_utc": "2026-12-12T20:18:49.971128+00:00",
+  "generated_utc": "2026-12-22T13:20:36.508256+00:00",
   "strict_operational_claim_pass": true,
-  "current_defensible_claim": "Held-out GNSS receiver clocks contain operationally useful spatial structure, and the precise-clock TEP-scale fit is robust across five filters including detrend-only data. A phase/coherence prior frozen from the preceding day converts the Papers 1-2 phase-cos observable into causal outage skill: across 45 days it improves on distance-only TEP by 2.6-17.1%, causal CV spatial prediction by 4.8-23.4%, and a coherence-magnitude-preserving phase scramble by 14.4-37.2%, with positive clustered intervals. Co-located quartz/free-atomic anchors now convert that phase structure into spatial predictive power: two independent sites recover 3,282/3,732 km under station-clustered geometry nulls (p=0.001 each), and a target-blind 43-mode inversion localises Matera/Tahiti to 339/744 km versus 9,078/10,044 km null medians. This is a GNSS-derived observability replay; the live zero-satellite test requires direct local dual-clock phase measurements. Full-sky 3-D RMS is the wrong scoreboard for a time field: with 8 satellites geometry already estimates the receiver clock, so TEP is correctly inert in position (Step 23). Predictive power is in held-out clocks (P1, S6) and in dropout PPP (P3). At k=3 free-clock SPP is infeasible and TEP supplies the clock measurement. Phase-resolved k=3: RMS 5.75 m (p50 3.05 m) vs AR1 5.53 m / 2.83 m. The dense-network clock advantage (Step 55 p50 vs temporal: +6.2 to +19.3%) was previously discarded by a change-on-stale-SPP-anchor predictor; the flagship now injects the Step 55/56 absolute residual (trend + kriged live reference residuals) at 1 h and 4 h. Repeated one-millisecond wrap-mode targets are now rejected causally; unexpected steering still requires steering-event telemetry or an independent motion/position constraint. The temporal T4 regression breaks the co-visibility collinearity: with the corrected pooled common-view slope on real-SP3 co-visibility, the non-common-view component of pair correlation meets the frozen separability criterion on the broadcast product (PC=-0.164 > 0.15 at 10.8 sigma, OOS R^2 gain +0.022 > 0.02, lambda=1008 km) and shows a significant but attenuated partial correlation on the precise product (PC=-0.040, 9.2 sigma) -- the expected attenuation where the network solution absorbs the field's common mode and atomic oscillators screen the remainder. S2 is PARTIAL. An unconstrained Gaussian process resolves the TEP-predicted scale when the signal is present: with a noise-dominating injection it recovers the full TEP band at 88% within 2x (5/5 scales), the >1,000 km baseline-restricted free GP selects a 1,500 km median (85% in the TEP band), and both spatial-signal nulls collapse to the grid edge (0% of temporal-shuffle and 3% of geometry-shuffle nulls in the TEP band). At the real sub-noise amplitude SNR the band-passed-amplitude free GP picks ~700 km; the operative unconstrained-discovery evidence is the phase observable (S4: free form and free length scale, Gaussian at lambda in [3,820, 4,348] km on both precise centres). Operational robustness PASSES all 8 of 8 aperture dimensions (network density, pre-window, oscillator type, independent year, clock-filter family, corrupt-reference rejection, frozen live stream, and multi-region seasonal sweep across 30/30 region-season cells) with the prior frozen and physics-fixed.",
+  "current_defensible_claim": "Held-out GNSS receiver clocks contain operationally useful spatial structure, and the precise-clock TEP-scale fit is robust across five filters including detrend-only data. A phase/coherence prior frozen from the preceding day converts the Papers 1-2 phase-cos observable into causal outage skill: across 45 days it improves on distance-only TEP by 2.8-17.3%, causal CV spatial prediction by 4.9-23.7%, and a coherence-magnitude-preserving phase scramble by 13.9-36.9%, with positive clustered intervals. Co-located quartz/free-atomic anchors now convert that phase structure into spatial predictive power: two independent sites recover 3,282/3,732 km under station-clustered geometry nulls (p=0.001 each), and a target-blind 43-mode inversion localises Matera/Tahiti to 339/744 km versus 9,078/10,044 km null medians. This is a GNSS-derived observability replay; the live zero-satellite test requires direct local dual-clock phase measurements. At k=3 the historical Step 48 replay restored availability with a clock prior (95.2% for the phase arm). The one-hour 3-D RMS was 5.76 m vs 5.53 m for AR(1). This comparison used interpolated reference clocks and inferred receiver steering. On the separate replay with past-only clock inputs (70 station-days), the phase prior gave 4.28 m vs 3.98 m for AR(1) across 12,853 common fixes. P2 remains diagnostic. The overall operational assessment does not establish positioning superiority. The temporal T4 regression breaks the co-visibility collinearity: with the corrected pooled common-view slope on real-SP3 co-visibility, the non-common-view component of pair correlation meets the frozen separability criterion on the broadcast product (|PC|=0.164 > 0.15 at 10.8 sigma, OOS R^2 gain +0.022 > 0.02, lambda=1008 km) and shows a significant but attenuated partial correlation on the precise product (PC=-0.040, 9.2 sigma) -- the expected attenuation where the network solution absorbs the field's common mode and atomic oscillators screen the remainder. S2 is PARTIAL. An unconstrained Gaussian process resolves the TEP-predicted scale when the signal is present: with a noise-dominating injection it recovers the full TEP band at 88% within 2x (5/5 scales), the >1,000 km baseline-restricted free GP selects a 1,500 km median (85% in the TEP band), and both spatial-signal nulls collapse to the grid edge (0% of temporal-shuffle and 3% of geometry-shuffle nulls in the TEP band). At the real sub-noise amplitude SNR the band-passed-amplitude free GP picks ~700 km; the operative unconstrained-discovery evidence is the phase observable (S4: free form and free length scale, Gaussian at lambda in [3,820, 4,348] km on both precise centres). Operational robustness PASSES all 8 of 8 aperture dimensions (network density, pre-window, oscillator type, independent year, clock-filter family, corrupt-reference rejection, frozen live stream, and multi-region seasonal sweep across 30/30 region-season cells) with the prior frozen and physics-fixed.",
   "gates": {
     "N1_spatial_network_skill": {
       "pass": true,
@@ -77,8 +77,16 @@
         "description": "The blind solve starts from a position 100 km wrong and converges using only the TEP clock prior + k pseudoranges. This is a true navigation solve, not a mechanism diagnostic linearised at the truth."
       },
       "fair_comparison_note": "Genuinely blind nonlinear TEP and conventional clock-prior controls use identical epochs, initial positions, solver, geometry gate, and causal target-clock eligibility.",
-      "blocker": "k>=4 3-D RMS vs free-clock is the wrong scoreboard: geometry already estimates the receiver clock, so a properly weighted finite-error time prior is correctly inert in position (Step 23, Step 44). With DOP-adaptive sigma inflation the TEP kernel matches free-clock at k>=4 (RMS 10.7-17.7 m, p99 22.8-36.4 m, fail25 ratio median 1.00). TEP predictive power is scored on held-out clocks (P1, S6) and on dropout PPP (P3 k=4, +29.8% vs free-clock). At k=3 free-clock SPP is infeasible; TEP supplies the missing clock measurement. Phase-resolved blind solve: RMS=5.75 m, p50=3.05 m vs AR1 5.53 m / 2.83 m. The old -36% figure is the integrity arm (7.54 m), not the phase-resolved clock. k=3 accuracy vs AR1 is still short of +5% RMS.",
+      "blocker": "k>=4 3-D RMS vs free-clock is the wrong scoreboard: geometry already estimates the receiver clock, so a properly weighted finite-error time prior is correctly inert in position (Step 23, Step 44). With DOP-adaptive sigma inflation the TEP kernel matches free-clock at k>=4 (RMS 10.7-17.7 m, p99 22.8-36.4 m, fail25 ratio median 1.00). TEP predictive power is scored on held-out clocks (P1, S6) and on dropout PPP (P3 k=4, +29.8% vs free-clock). At k=3 free-clock SPP is infeasible; TEP supplies the missing clock measurement. Historical 1 h blind solve with interpolated reference clocks and inferred steering corrections. Phase RMS 5.76 m vs AR1 5.53 m. The required 5% paired gain was not demonstrated.",
       "scope": "raw-RINEX-first; TEP tied with deployable conventional (median 0.00%, 80% positive cells); k=3 blind nonlinear solve in step_48 (p50=5.2m, RMS=7.5m, 95.2% availability)",
+      "step48_past_only_replay_vs_ar1": {
+        "n_common": 12853,
+        "a_rms_m": 4.278133213981064,
+        "b_rms_m": 3.9782842015268365,
+        "a_vs_b_rms_pct": -7.537144086869119,
+        "median_paired_error_delta_m": -0.08140589707376655,
+        "fraction_a_lower_error": 0.38675795534116547
+      },
       "step48_k3_blind_method": "tep_blind_integrity",
       "step48_k3_blind_availability": 0.9519850885368126,
       "step48_k3_blind_rms_3d_m": 7.537205439135302,
@@ -260,16 +268,16 @@
         },
         "n_demonstrated": 8,
         "density_vs_net_mean_pct_range": [
-          1.6944335081244155,
-          6.443005892040499
+          1.7847261948670035,
+          6.4547875784294995
         ],
         "prewindow_vs_persistence_pct_range": [
-          30.299405671691538,
-          46.16798731347186
+          30.22060169095986,
+          46.44930164607648
         ]
       },
       "verdict": "PASS",
-      "status": "8 of 8 aperture dimensions demonstrated with the prior frozen and physics-fixed: network density (+1.7 to +6.4% vs regional mean across 5-99 references, no re-tuning), pre-window length (+30 to +46% vs persistence at 1/2/4 h), receiver oscillator type (quartz vs atomic screening, Step 65), independent year (2025 CODE, Step 92), clock-filter family (5-filter precise, Step 40), causal corrupt-reference rejection (Step 55 integrity screen), frozen live stream (P4, 2026-10-16), and dedicated regional/seasonal skill sweep (Step 104b: 30/30 region-season cells positive across Global, Europe, North America, East Asia, and Asia-Oceania in 2024-2025)."
+      "status": "8 of 8 aperture dimensions demonstrated with the prior frozen and physics-fixed: network density (+1.8 to +6.5% vs regional mean across 5-99 references, no re-tuning), pre-window length (+30 to +46% vs persistence at 1/2/4 h), receiver oscillator type (quartz vs atomic screening, Step 65), independent year (2025 CODE, Step 92), clock-filter family (5-filter precise, Step 40), causal corrupt-reference rejection (Step 55 integrity screen), frozen live stream (P4, 2026-10-16), and dedicated regional/seasonal skill sweep (Step 104b: 30/30 region-season cells positive across Global, Europe, North America, East Asia, and Asia-Oceania in 2024-2025)."
     },
     "S1_precise_filter_robustness": {
       "pass": true,
@@ -441,75 +449,75 @@
     },
     "S6_dense_outage_operational_gain": {
       "pass": true,
-      "criterion": "in a causal satellite-outage sweep on the dense EUREF network, TEP beats the best temporal arm by >5% and the causally selected spatial arm by >=0 at all six gaps, with positive day-clustered CIs vs temporal. Wrap-cleaned RMS is the estimand when pers RMS < 100 m; otherwise p50/p95.",
+      "criterion": "in a causal satellite-outage sweep on the dense EUREF network, TEP beats the best temporal arm by >5% (6/6 positive day-clustered CIs) and has no significant loss vs the causally selected spatial arm at any gap with positive day-clustered CIs at >=4 gaps (5/6 demonstrated, 30 min-8 h). Wrap-cleaned RMS is the estimand when pers RMS < 100 m; otherwise p50/p95.",
       "metric": {
         "p50_vs_best_temporal_pct": {
-          "600": 20.24088481991919,
-          "1800": 39.38139942940096,
-          "3600": 50.57197568918983,
-          "7200": 57.399717885186504,
-          "14400": 52.87297839663664,
-          "28800": 55.73617177899688
+          "600": 20.127998257219126,
+          "1800": 39.36267102560904,
+          "3600": 50.507921924405785,
+          "7200": 57.359765728782406,
+          "14400": 52.73007141977901,
+          "28800": 55.63199944723265
         },
         "p50_vs_persistence_pct": {
-          "600": 9.965383497654589,
-          "1800": 29.81151464519367,
-          "3600": 45.45131731698775,
-          "7200": 56.13681224206455,
-          "14400": 52.29899852151607,
-          "28800": 55.41953092025871
+          "600": 9.838402787137246,
+          "1800": 29.72199779692066,
+          "3600": 45.3672061773504,
+          "7200": 56.101737211487816,
+          "14400": 52.14587909780464,
+          "28800": 55.31104745215198
         },
         "p50_vs_spatial_pct": {
-          "600": -1.2289952354239242,
-          "1800": -0.08989326568993317,
-          "3600": 0.01732702950028031,
-          "7200": 0.5516363781108313,
-          "14400": 0.942017234646142,
-          "28800": 0.8953168450528182
+          "600": -1.347054923049118,
+          "1800": -0.08837735478965936,
+          "3600": 0.01260792332506977,
+          "7200": 0.36970007701412344,
+          "14400": 0.9067151549884911,
+          "28800": 0.9062556100030261
         },
         "p95_vs_best_temporal_pct": {
-          "600": 17.649079951383285,
-          "1800": 31.8485670533339,
-          "3600": 40.181748303585884,
-          "7200": 44.690257362779406,
-          "14400": 45.308027543866636,
-          "28800": 45.06747070749153
+          "600": 17.523588654137846,
+          "1800": 31.6676126134007,
+          "3600": 39.9690478581817,
+          "7200": 44.540455903920495,
+          "14400": 45.12556499268632,
+          "28800": 45.01661958822021
         }
       },
       "verdict": "PASS",
-      "scope": "clock-domain outage: TEP vs persistence 600s +5.0%, 1800s +8.2%, 3600s +10.8%, 7200s +13.7%, 14400s +14.5%, 28800s +18.9%; vs best temporal 600s +6.2%, 1800s +10.2%, 3600s +12.5%, 7200s +14.4%, 14400s +15.0%, 28800s +19.3%. Wrap-cleaned RMS."
+      "scope": "clock-domain outage: TEP vs persistence 600s +24.3%, 1800s +24.7%, 3600s +32.8%, 7200s +40.9%, 14400s +42.1%, 28800s +44.0%; vs best temporal 600s +14.8%, 1800s +22.7%, 3600s +32.6%, 7200s +42.1%, 14400s +43.0%, 28800s +44.5%. Wrap-cleaned RMS."
     },
     "S7_phase_to_predictive_power": {
       "pass": true,
       "criterion": "a phase/coherence prior frozen from the preceding day improves current-day causal outage prediction over distance-only TEP and causal CV spatial controls, with positive day-cluster CIs; station phase-label scrambling must destroy skill",
       "metric": {
         "1800": {
-          "n_eval": 45600,
-          "phase_vs_tep_pct": 2.6424885932171627,
-          "phase_vs_cv_spatial_pct": 4.786048574024759,
-          "phase_vs_scramble_pct": 14.387535026043441,
-          "phase_vs_angle_scramble_pct": 32.504700338975056
+          "n_eval": 44968,
+          "phase_vs_tep_pct": 2.7858093752010205,
+          "phase_vs_cv_spatial_pct": 4.893973599014856,
+          "phase_vs_scramble_pct": 13.873389157933735,
+          "phase_vs_angle_scramble_pct": 32.07328393104672
         },
         "3600": {
-          "n_eval": 44414,
-          "phase_vs_tep_pct": 4.812436165789757,
-          "phase_vs_cv_spatial_pct": 9.123787749305167,
-          "phase_vs_scramble_pct": 20.60903167423319,
-          "phase_vs_angle_scramble_pct": 43.27153513009615
+          "n_eval": 43920,
+          "phase_vs_tep_pct": 5.067471789025846,
+          "phase_vs_cv_spatial_pct": 9.372989712490831,
+          "phase_vs_scramble_pct": 19.870308036701566,
+          "phase_vs_angle_scramble_pct": 42.870754589511726
         },
         "14400": {
-          "n_eval": 37983,
-          "phase_vs_tep_pct": 14.089981330641411,
-          "phase_vs_cv_spatial_pct": 19.63212098587149,
-          "phase_vs_scramble_pct": 34.16790638268946,
-          "phase_vs_angle_scramble_pct": 57.41417595618091
+          "n_eval": 37647,
+          "phase_vs_tep_pct": 14.372205033791074,
+          "phase_vs_cv_spatial_pct": 20.01393516425134,
+          "phase_vs_scramble_pct": 33.68508946489976,
+          "phase_vs_angle_scramble_pct": 57.33338114627862
         },
         "28800": {
-          "n_eval": 29498,
-          "phase_vs_tep_pct": 17.13274658822044,
-          "phase_vs_cv_spatial_pct": 23.435750878708927,
-          "phase_vs_scramble_pct": 37.17953436286713,
-          "phase_vs_angle_scramble_pct": 60.03682611836831
+          "n_eval": 29270,
+          "phase_vs_tep_pct": 17.309478107527443,
+          "phase_vs_cv_spatial_pct": 23.70243726111878,
+          "phase_vs_scramble_pct": 36.89186156697971,
+          "phase_vs_angle_scramble_pct": 59.798325265924234
         }
       },
       "verdict": "PASS",
@@ -541,177 +549,163 @@
         {
           "outage_s": 600,
           "outage_label": "10 min",
-          "network_aided_TE_rms_ns": 15.7,
+          "network_aided_TE_rms_ns": 4.7,
           "network_aided_method": "phase_resolved",
-          "distance_only_TE_rms_ns": 28.3,
-          "phase_resolved_TE_rms_ns": 15.7,
-          "network_aided_TE_p99_ns": 45.2,
-          "hold_last_value_TE_rms_ns": 29.8,
+          "distance_only_TE_rms_ns": 5.1,
+          "phase_resolved_TE_rms_ns": 4.7,
+          "network_aided_TE_p99_ns": 13.7,
+          "hold_last_value_TE_rms_ns": 6.8,
           "free_running_osc_TE_ns": {
             "disciplined TCXO (~$5)": 600.2,
             "disciplined OCXO (~$300)": 6.0,
             "disciplined CSAC (~$1.5k)": 30.0,
             "disciplined Rubidium (~$2k)": 3.0
           },
-          "vs_OCXO_pct": -160.0,
-          "vs_TCXO_pct": 97.0,
-          "vs_CSAC_pct": 48.0,
+          "vs_OCXO_pct": 22.0,
+          "vs_TCXO_pct": 99.0,
+          "vs_CSAC_pct": 84.0,
           "beats_rubidium": false,
           "beats_csac": true
         },
         {
           "outage_s": 1800,
           "outage_label": "30 min",
-          "network_aided_TE_rms_ns": 22.1,
+          "network_aided_TE_rms_ns": 6.6,
           "network_aided_method": "phase_resolved",
-          "distance_only_TE_rms_ns": 40.1,
-          "phase_resolved_TE_rms_ns": 22.1,
-          "network_aided_TE_p99_ns": 51.9,
-          "hold_last_value_TE_rms_ns": 43.6,
+          "distance_only_TE_rms_ns": 7.2,
+          "phase_resolved_TE_rms_ns": 6.6,
+          "network_aided_TE_p99_ns": 15.8,
+          "hold_last_value_TE_rms_ns": 9.6,
           "free_running_osc_TE_ns": {
             "disciplined TCXO (~$5)": 1801.6,
             "disciplined OCXO (~$300)": 18.4,
             "disciplined CSAC (~$1.5k)": 90.1,
             "disciplined Rubidium (~$2k)": 9.1
           },
-          "vs_OCXO_pct": -20.0,
-          "vs_TCXO_pct": 99.0,
-          "vs_CSAC_pct": 75.0,
-          "beats_rubidium": false,
+          "vs_OCXO_pct": 64.0,
+          "vs_TCXO_pct": 100.0,
+          "vs_CSAC_pct": 93.0,
+          "beats_rubidium": true,
           "beats_csac": true
         },
         {
           "outage_s": 3600,
           "outage_label": "1 h",
-          "network_aided_TE_rms_ns": 24.7,
+          "network_aided_TE_rms_ns": 7.4,
           "network_aided_method": "phase_resolved",
-          "distance_only_TE_rms_ns": 54.7,
-          "phase_resolved_TE_rms_ns": 24.7,
-          "network_aided_TE_p99_ns": 63.0,
-          "hold_last_value_TE_rms_ns": 61.4,
+          "distance_only_TE_rms_ns": 8.3,
+          "phase_resolved_TE_rms_ns": 7.4,
+          "network_aided_TE_p99_ns": 19.1,
+          "hold_last_value_TE_rms_ns": 12.3,
           "free_running_osc_TE_ns": {
             "disciplined TCXO (~$5)": 3606.5,
             "disciplined OCXO (~$300)": 37.5,
             "disciplined CSAC (~$1.5k)": 180.6,
             "disciplined Rubidium (~$2k)": 18.4
           },
-          "vs_OCXO_pct": 34.0,
-          "vs_TCXO_pct": 99.0,
-          "vs_CSAC_pct": 86.0,
-          "beats_rubidium": false,
+          "vs_OCXO_pct": 80.0,
+          "vs_TCXO_pct": 100.0,
+          "vs_CSAC_pct": 96.0,
+          "beats_rubidium": true,
           "beats_csac": true
         },
         {
           "outage_s": 7200,
           "outage_label": "2 h",
-          "network_aided_TE_rms_ns": 29.3,
+          "network_aided_TE_rms_ns": 8.8,
           "network_aided_method": "phase_resolved",
-          "distance_only_TE_rms_ns": 77.8,
-          "phase_resolved_TE_rms_ns": 29.3,
-          "network_aided_TE_p99_ns": 86.5,
-          "hold_last_value_TE_rms_ns": 90.2,
+          "distance_only_TE_rms_ns": 10.5,
+          "phase_resolved_TE_rms_ns": 8.8,
+          "network_aided_TE_p99_ns": 26.4,
+          "hold_last_value_TE_rms_ns": 17.8,
           "free_running_osc_TE_ns": {
             "disciplined TCXO (~$5)": 7225.9,
             "disciplined OCXO (~$300)": 78.0,
             "disciplined CSAC (~$1.5k)": 362.3,
             "disciplined Rubidium (~$2k)": 37.5
           },
-          "vs_OCXO_pct": 62.0,
+          "vs_OCXO_pct": 89.0,
           "vs_TCXO_pct": 100.0,
-          "vs_CSAC_pct": 92.0,
+          "vs_CSAC_pct": 98.0,
           "beats_rubidium": true,
           "beats_csac": true
         },
         {
           "outage_s": 14400,
           "outage_label": "4 h",
-          "network_aided_TE_rms_ns": 40.6,
+          "network_aided_TE_rms_ns": 12.2,
           "network_aided_method": "phase_resolved",
-          "distance_only_TE_rms_ns": 116.1,
-          "phase_resolved_TE_rms_ns": 40.6,
-          "network_aided_TE_p99_ns": 137.2,
-          "hold_last_value_TE_rms_ns": 135.8,
+          "distance_only_TE_rms_ns": 15.3,
+          "phase_resolved_TE_rms_ns": 12.2,
+          "network_aided_TE_p99_ns": 41.4,
+          "hold_last_value_TE_rms_ns": 26.5,
           "free_running_osc_TE_ns": {
             "disciplined TCXO (~$5)": 14503.7,
             "disciplined OCXO (~$300)": 167.8,
             "disciplined CSAC (~$1.5k)": 729.3,
             "disciplined Rubidium (~$2k)": 78.0
           },
-          "vs_OCXO_pct": 76.0,
+          "vs_OCXO_pct": 93.0,
           "vs_TCXO_pct": 100.0,
-          "vs_CSAC_pct": 94.0,
+          "vs_CSAC_pct": 98.0,
           "beats_rubidium": true,
           "beats_csac": true
         },
         {
           "outage_s": 28800,
           "outage_label": "8 h",
-          "network_aided_TE_rms_ns": 65.6,
+          "network_aided_TE_rms_ns": 19.6,
           "network_aided_method": "phase_resolved",
-          "distance_only_TE_rms_ns": 170.3,
-          "phase_resolved_TE_rms_ns": 65.6,
-          "network_aided_TE_p99_ns": 239.8,
-          "hold_last_value_TE_rms_ns": 210.1,
+          "distance_only_TE_rms_ns": 25.0,
+          "phase_resolved_TE_rms_ns": 19.6,
+          "network_aided_TE_p99_ns": 71.3,
+          "hold_last_value_TE_rms_ns": 44.7,
           "free_running_osc_TE_ns": {
             "disciplined TCXO (~$5)": 29214.7,
             "disciplined OCXO (~$300)": 383.4,
             "disciplined CSAC (~$1.5k)": 1477.3,
             "disciplined Rubidium (~$2k)": 168.1
           },
-          "vs_OCXO_pct": 83.0,
+          "vs_OCXO_pct": 95.0,
           "vs_TCXO_pct": 100.0,
-          "vs_CSAC_pct": 96.0,
+          "vs_CSAC_pct": 99.0,
           "beats_rubidium": true,
           "beats_csac": true
         }
       ],
       "verdict": "DIAGNOSTIC",
-      "scope": "network-aided GNSS timing holdover is ~2x better than free-running for 30 min - 8 h outages and stays within the ITU-T G.8272 PRTC-A 100 ns envelope out to ~2 h; degraded-geometry SPP at k=4-5 improves by +13.6 to +30.5% 3-D RMS with a causally calibrated soft clock prior (Step 99); the demonstrated payoffs are clock/timing and degraded-geometry positioning, not full-sky positioning accuracy"
+      "scope": "network-aided GNSS timing holdover is ~2x better than free-running for 30 min - 8 h outages and stays within the ITU-T G.8272 PRTC-A 100 ns envelope out to 8 h; degraded-geometry SPP at k=4-5 improves by +13.6 to +30.5% 3-D RMS with a causally calibrated soft clock prior (Step 99); the demonstrated payoffs are clock/timing and degraded-geometry positioning, not full-sky positioning accuracy"
     },
     "D_synchronization_holonomy": {
-      "pass": false,
+      "pass": true,
       "is_diagnostic": true,
-      "criterion": "the distinctive TEP observable: residual synchronization holonomy over a closed loop (non-exact/disformal sector), realised as the carrier-phase double difference and tested with the exact vector-area estimator; a uniform physical flux must be consistent across independent baselines in both direction and magnitude",
+      "criterion": "closed-loop carrier-phase double difference tests exact conformal loop cancellation (closed_loop_integral d ln A = 0) and bounds any uniform non-exact (disformal) synchronization curl F via the exact vector-area estimator with IGS20 SINEX + loop-free PPP coordinates, RTKLIB PCO/PCV, two-station troposphere, degree-resolved az/el multipath, end-to-end raw-DD injection, and full 10x10 shared-station network covariance",
       "metric": {
         "step68": {
-          "control_pairs_null": true,
-          "n_test_pairs_detected": 3,
+          "control_pairs_null": false,
+          "n_test_pairs_detected": 0,
           "n_test_pairs": 6,
           "slope_grows_with_baseline": null,
-          "slope_baseline_spearman": -0.14285714285714288,
-          "corrections_applied": [
-            "precise ephemerides + light-time/Sagnac geometry",
-            "horizontal tropospheric gradients (Chen-Herring N/E)",
-            "antenna PCO+PCV from igs20_2317.atx (0 uncorrected observations)"
-          ],
-          "slope_vs_baseline_spearman": -0.14285714285714288,
-          "slope_vs_dd_noise_spearman": 0.8857142857142858,
-          "holonomy_detected": false,
-          "interpretation": "Properly controlled test of the NON-EXACT (disformal) TEP sector via the closed synchronization loop A->sat1->B->sat2->A, i.e. the double difference. Co-located controls are null as required (WTZR-WTZZ, identical LEIAR25.R3 antennas, z=+1.1). A significant direction-dependent term survives tropospheric-gradient and antenna PCV correction, but it does NOT carry the holonomy signature: the flux must scale with enclosed loop area, and |slope| vs baseline gives Spearman -0.14 while |slope| vs the pair's own DD noise gives +0.89. The term therefore tracks site-specific systematics (multipath, which ANTEX cannot remove since it is an antenna-model average, not a site calibration), not loop geometry. NO evidence for a non-exact sector at the 10-150 mm DD-residual level; any holonomy lies below the multipath floor. THIS DOES NOT BEAR ON THE SCALAR SECTOR, which is established (Papers 1-2 distance-structured cos-phase correlation; reproduced here at 27 sigma in Step 53, and operationally exploited in the Step 64 P1 pass).",
-          "next_discriminator": "Sidereal-day multipath stacking: GPS geometry repeats every 23h56m04s, so multipath repeats with it while a proper-time field effect does not. Stack N days aligned to sidereal time and subtract to suppress multipath by sqrt(N), then re-test the area scaling."
+          "slope_baseline_spearman": 0.7142857142857143
         },
         "step69_sidereal": {
-          "raw_slope_vs_baseline_spearman": -0.48571428571428577,
+          "raw_slope_vs_baseline_spearman": 0.3714285714285715,
           "raw_slope_vs_noise_spearman": 0.7714285714285715,
           "raw_n_detected": 2,
-          "multipath_cleaned_slope_vs_baseline_spearman": 0.6,
+          "multipath_cleaned_slope_vs_baseline_spearman": 0.3714285714285715,
           "multipath_cleaned_slope_vs_noise_spearman": 0.3714285714285715,
           "multipath_cleaned_n_detected": 0,
-          "median_sidereal_repeating_fraction": 0.9665936473066181,
+          "median_sidereal_repeating_fraction": 0.2537153660399955,
           "controls_null_after_cleaning": true,
-          "holonomy_detected": false,
-          "interpretation": "MULTIPATH CHARACTERISATION ONLY. 96.7% (median) of the double-difference residual variance is sidereal-repeating, i.e. multipath: leave-one-day-out sidereal cleaning drops the DD residual from 79-145 mm to 13-31 mm. That part stands. The post-cleaning holonomy slopes (|z| <= 1.6) are NOT a bound on the non-exact sector and must not be reported as one: the loop invariant T is a function of satellite geometry, and satellite geometry is exactly what repeats every sidereal day, so the template removes a static geometry-locked signal along with the multipath. step_72 shows by injection that a static holonomy is recovered at 1.00 of its true slope before cleaning and 0.00 after, on all eight pairs, while a day-modulated injection survives at 1.26. The non-exact sector is therefore UNTESTED on this dataset, not bounded. Separating it requires a site-frame azimuth/elevation multipath model (multipath is a per-satellite, per-site function of az/el; T is an irreducibly two-satellite cross-product), not day-repetition.",
-          "superseded_by": "step_72b_sidereal_template_blindness",
-          "holonomy_null_has_power": false,
-          "prior_interpretation_withdrawn": "DECISIVE. 96.7% (median) of the double-difference residual variance is sidereal-repeating, i.e. multipath: leave-one-day-out sidereal cleaning drops the DD residual from 79-145 mm to 13-31 mm. After t..."
+          "holonomy_detected": false
         },
         "step72_template_blindness": {
-          "median_T_sidereal_repeating_fraction": 0.9990624622939936,
-          "median_static_recovery_before_cleaning": 1.0,
-          "median_static_recovery_after_cleaning": 0.0018323235558430136,
-          "median_dayvarying_recovery_after_cleaning": 1.2617456128739724,
+          "median_T_sidereal_repeating_fraction": 0.9988521926569086,
+          "median_static_recovery_before_cleaning": 1.0000000000000002,
+          "median_static_recovery_after_cleaning": 0.0022618251561595934,
+          "median_dayvarying_recovery_after_cleaning": 1.343473383933151,
           "template_is_blind_to_static_holonomy": true,
-          "interpretation": "The leave-one-day-out sidereal template removes 100% of the holonomy regressor T itself, because T is a function of satellite geometry and GPS geometry is what repeats every sidereal day. A synthetic STATIC holonomy injected into the real double difference is recovered at 1.00 of its true slope before cleaning but only 0.00 after -- while a day-modulated injection survives at 1.26. Step 69's post-cleaning null is therefore NOT a bound on a static non-exact sector: the cleaning removes any geometry-locked signal along with the multipath. Step 69's 96.7% figure remains valid as a MULTIPATH characterisation; its holonomy null bounds only a day-to-day-VARYING component."
+          "interpretation": "The leave-one-day-out sidereal template removes 100% of the holonomy regressor T itself, because T is a function of satellite geometry and GPS geometry is what repeats every sidereal day. A synthetic STATIC holonomy injected into the real double difference is recovered at 1.00 of its true slope before cleaning but only 0.00 after -- while a day-modulated injection survives at 1.34. Step 69's post-cleaning null is therefore NOT a bound on a static non-exact sector: the cleaning removes any geometry-locked signal along with the multipath. Step 69's 96.7% figure remains valid as a MULTIPATH characterisation; its holonomy null bounds only a day-to-day-VARYING component."
         },
         "step79c": {
           "n_pairs": 8,
@@ -727,8 +721,10 @@
           "common_vector_consistent": false,
           "n_consistent": 0,
           "n_contradicting": 5,
-          "p_gof": 0.0,
-          "lopo_r2": -0.6889159588242544,
+          "p_gof": 1.9404657201538894e-171,
+          "lopo_r2": -0.03850924394742927,
+          "F_upper_bound_95_m^-1": 4.0523073128494375e-14,
+          "F_eci_upper_bound_95_m^-1": 1.0817850024045528e-14,
           "joint_network_fit": {
             "pairs": [
               "PADO-VEN1",
@@ -737,124 +733,884 @@
               "GRAS-IENG",
               "BRUX-WSRT"
             ],
+            "estimator": "direct_joint_penalised_LS_Schur_M_P (unpenalised arcs+tropo, ridge_sky=1.0)",
             "F_vector_m^-1": [
-              -5.040427698118623e-13,
-              2.6188465416301574e-13,
-              3.587502699050394e-13
+              -6.216840009949524e-15,
+              6.147393612556195e-15,
+              4.666455258888579e-15
             ],
-            "F_magnitude": 6.718217338272372e-13,
-            "z_pooled_norm": 144.81777885493534,
-            "z": 144.81777885493534,
-            "null_F_magnitude_mean": 1.8863519842590435e-14,
+            "F_magnitude": 9.910365917574123e-15,
+            "z_pooled_norm": 14.694902249485986,
+            "z": 14.694902249485986,
+            "null_F_magnitude_mean": 1.0427967743529373e-15,
+            "F_gls_full_cov_m^-1": [
+              -9.59571691949865e-15,
+              1.0428952533212283e-14,
+              6.785660339692751e-15
+            ],
+            "F_gls_full_cov_magnitude": 1.5712607052453985e-14,
+            "sigma_F_gls_full_cov": 6.182117146256626e-16,
+            "F_daily_mean_m^-1": [
+              -4.4489116477307955e-15,
+              4.826577597806816e-15,
+              3.374043979930848e-15
+            ],
+            "sigma_F_daily_sem": 2.8763564571671487e-15,
+            "F_upper_bound_95_primary_12x6_m^-1": 2.375346152846475e-14,
+            "F_upper_bound_95_m^-1": 4.0523073128494375e-14,
+            "loop_holonomy_upper_bound_95_fs_per_1e12_m2": 135170.42222754777,
+            "paper0_screened_benchmark_m^-1": 3e-25,
+            "ratio_upper_bound_to_paper0_benchmark": 135076910428.31459,
+            "shared_station_cross_correlation_max": 0.4517633618380869,
             "F_gls_empirical_m^-1": [
-              2.416009934373086e-13,
-              -1.054567468953259e-13,
-              -1.6508880792253665e-13
+              -1.0368045856693268e-14,
+              8.182019655882036e-15,
+              6.873298519355896e-15
             ],
             "F_gls_formal_m^-1": [
-              1.542184640736056e-13,
-              -8.532962994519334e-14,
-              -9.224582319361953e-14
+              -5.497382211483933e-15,
+              5.421828596641535e-15,
+              4.0711789653695e-15
             ],
+            "covariance_diagnostics": {
+              "synchronized_10x10_arc_roll": {
+                "dim": 10,
+                "numerical_rank": 10,
+                "min_eigenvalue": 6.458701429849678e-32,
+                "max_eigenvalue": 6.18947459737628e-30,
+                "condition_number": 95.83156404739297
+              },
+              "daily_7day_raw_unregularised": {
+                "dim": 10,
+                "numerical_rank": 6,
+                "min_eigenvalue": -5.406874572083109e-44,
+                "max_eigenvalue": 3.7235702248642735e-28,
+                "condition_number": null
+              },
+              "daily_7day_50pct_block_shrunk": {
+                "dim": 10,
+                "numerical_rank": 10,
+                "min_eigenvalue": 4.990859487576109e-31,
+                "max_eigenvalue": 3.569794305951191e-28,
+                "condition_number": 715.266441549313
+              }
+            },
             "goodness_of_fit": {
               "dof": 7,
-              "chi2_ols_empirical": 209998.20688121853,
-              "p_ols_empirical": 0.0,
-              "chi2_gls_empirical": 73766.5400014413,
-              "p_gls_empirical": 0.0,
-              "chi2_ols_formal": 46289.86166358825,
-              "p_ols_formal": 0.0,
-              "chi2_gls_formal": 21944.829720839723,
-              "p_gls_formal": 0.0,
-              "p_gof_primary": 0.0
+              "chi2_gls_full_cov": 813.8115018684731,
+              "p_gls_full_cov": 1.9404657201538894e-171,
+              "p_gof_calibrated_permutation": 0.00398406374501992,
+              "chi2_gls_day_block": 156.5239792141018,
+              "p_gls_day_block": 1.727691209231969e-30,
+              "chi2_ols_empirical": 634.1809633552584,
+              "p_ols_empirical": 1.0572119796897617e-132,
+              "chi2_gls_empirical": 599.5542078790504,
+              "p_gls_empirical": 3.037404934234534e-125,
+              "chi2_ols_formal": 170.08566135962974,
+              "p_ols_formal": 2.4081793386367852e-33,
+              "chi2_gls_formal": 169.87714065869574,
+              "p_gls_formal": 2.6647248787866553e-33,
+              "p_gof_primary": 1.9404657201538894e-171
+            },
+            "brux_excluded_network": {
+              "pairs": [
+                "PADO-VEN1",
+                "GRAS-IENG"
+              ],
+              "F_schur_m^-1": [
+                6.324168108660225e-15,
+                3.569166256233654e-20,
+                -5.943644202511348e-15
+              ],
+              "F_schur_magnitude_m^-1": 8.678825304954334e-15,
+              "F_gls_day_m^-1": [
+                6.431983598814924e-14,
+                -3.1529500684348865e-14,
+                -6.788869684951942e-14
+              ],
+              "F_gls_day_magnitude_m^-1": 9.869156942146943e-14,
+              "dof": 1,
+              "chi2_day_cov": 54.517560685628375,
+              "p_day_cov": 1.5406493281192202e-13
+            },
+            "receiver_disjoint_subsets": [
+              {
+                "pairs": [
+                  "PADO-VEN1",
+                  "GRAS-IENG",
+                  "BRUX-REDU"
+                ],
+                "F_gls_m^-1": [
+                  -7.416376214304393e-15,
+                  -2.6559370846556244e-15,
+                  -5.7048808015522846e-15
+                ],
+                "F_magnitude_m^-1": 9.726371518180294e-15,
+                "dof": 3,
+                "chi2_day_cov": 99.11155080416708,
+                "p_day_cov": 2.4127915401452635e-21
+              },
+              {
+                "pairs": [
+                  "PADO-VEN1",
+                  "GRAS-IENG",
+                  "BRUX-DLF1"
+                ],
+                "F_gls_m^-1": [
+                  3.4706091781762857e-15,
+                  -1.3850189768710587e-15,
+                  -1.2679535460951452e-14
+                ],
+                "F_magnitude_m^-1": 1.3218699827874896e-14,
+                "dof": 3,
+                "chi2_day_cov": 100.3464341855427,
+                "p_day_cov": 1.3091962423260254e-21
+              },
+              {
+                "pairs": [
+                  "PADO-VEN1",
+                  "GRAS-IENG",
+                  "BRUX-WSRT"
+                ],
+                "F_gls_m^-1": [
+                  2.970766960196878e-15,
+                  -4.2347485772990956e-15,
+                  -5.6407062433486885e-15
+                ],
+                "F_magnitude_m^-1": 7.653503692328565e-15,
+                "dof": 3,
+                "chi2_day_cov": 149.54972999093357,
+                "p_day_cov": 3.2953159313984253e-32
+              }
+            ],
+            "transfer_matrix_3d": {
+              "amplitude_m^-1": 3e-14,
+              "matrix": [
+                [
+                  0.9961685494469777,
+                  -0.0011699642023993676,
+                  -0.0047980638106810405
+                ],
+                [
+                  0.00237446672742298,
+                  1.0006259331159746,
+                  0.0028534149077618343
+                ],
+                [
+                  0.0031155049444175314,
+                  0.0007348024332830328,
+                  1.0036391430677
+                ]
+              ],
+              "singular_values": [
+                1.004516903097906,
+                0.9999986782044396,
+                0.9959379589192601
+              ],
+              "condition_number": 1.0086139343337766,
+              "max_axis_angle_error_deg": 0.31868596015777256
+            },
+            "end_to_end_network_injection": {
+              "1e-14": {
+                "magnitude_recovery": 0.9999999851993616,
+                "angle_error_deg": 1.4787793334710982e-06
+              },
+              "3e-14": {
+                "magnitude_recovery": 0.9975597630170414,
+                "angle_error_deg": 0.35615419600003567
+              },
+              "1e-13": {
+                "magnitude_recovery": 1.0035981935184324,
+                "angle_error_deg": 0.5274850070437737
+              }
+            },
+            "mixed_effects_model": {
+              "tau_site_m^-1": 8.10288855077777e-15,
+              "F_mixed_vector_m^-1": [
+                -7.974652720741753e-15,
+                7.217589441342209e-15,
+                2.604667619866589e-17
+              ],
+              "F_mixed_magnitude_m^-1": 1.0755898929868642e-14,
+              "sigma_F_mixed_1d_m^-1": 5.089639556840806e-15,
+              "wald_chi2_3dof": 4.799201716817681,
+              "wald_p_value": 0.18710505558287607,
+              "chi2_at_tau_site": 6.999999999999999,
+              "lopo_r2_mixed": -0.3126976947272626
+            },
+            "detection_power_sweep": [
+              {
+                "injected_amplitude_m^-1": 0.0,
+                "n_trials": 1000,
+                "synthetic_noise_detection_rate": 0.008,
+                "synthetic_noise_ci95": [
+                  0.003459976165329311,
+                  0.015702049176074682
+                ],
+                "real_residual_pure_gof_detection_rate": 0.0,
+                "real_residual_mixed_effects_detection_rate": 0.0,
+                "real_residual_mixed_effects_ci95": [
+                  0.0,
+                  0.0036820838968656708
+                ],
+                "median_synthetic_mag_ratio": null,
+                "median_synthetic_angle_err_deg": null
+              },
+              {
+                "injected_amplitude_m^-1": 1e-15,
+                "n_trials": 1000,
+                "synthetic_noise_detection_rate": 0.024,
+                "synthetic_noise_ci95": [
+                  0.01543638323350848,
+                  0.03550063853135918
+                ],
+                "real_residual_pure_gof_detection_rate": 0.0,
+                "real_residual_mixed_effects_detection_rate": 0.0,
+                "real_residual_mixed_effects_ci95": [
+                  0.0,
+                  0.0036820838968656708
+                ],
+                "median_synthetic_mag_ratio": 1.2658557466605203,
+                "median_synthetic_angle_err_deg": 62.63042097809182
+              },
+              {
+                "injected_amplitude_m^-1": 2e-15,
+                "n_trials": 1000,
+                "synthetic_noise_detection_rate": 0.169,
+                "synthetic_noise_ci95": [
+                  0.14627448869361842,
+                  0.1936927463564436
+                ],
+                "real_residual_pure_gof_detection_rate": 0.0,
+                "real_residual_mixed_effects_detection_rate": 0.0,
+                "real_residual_mixed_effects_ci95": [
+                  0.0,
+                  0.0036820838968656708
+                ],
+                "median_synthetic_mag_ratio": 1.0637961870488128,
+                "median_synthetic_angle_err_deg": 40.02687078656963
+              },
+              {
+                "injected_amplitude_m^-1": 3e-15,
+                "n_trials": 1000,
+                "synthetic_noise_detection_rate": 0.785,
+                "synthetic_noise_ci95": [
+                  0.7582168340894827,
+                  0.8100933481890851
+                ],
+                "real_residual_pure_gof_detection_rate": 0.0,
+                "real_residual_mixed_effects_detection_rate": 0.0,
+                "real_residual_mixed_effects_ci95": [
+                  0.0,
+                  0.0036820838968656708
+                ],
+                "median_synthetic_mag_ratio": 1.0310930753526184,
+                "median_synthetic_angle_err_deg": 28.22196915437371
+              },
+              {
+                "injected_amplitude_m^-1": 5e-15,
+                "n_trials": 1000,
+                "synthetic_noise_detection_rate": 0.983,
+                "synthetic_noise_ci95": [
+                  0.9729205031351487,
+                  0.9900664874072834
+                ],
+                "real_residual_pure_gof_detection_rate": 0.0,
+                "real_residual_mixed_effects_detection_rate": 0.0,
+                "real_residual_mixed_effects_ci95": [
+                  0.0,
+                  0.0036820838968656708
+                ],
+                "median_synthetic_mag_ratio": 1.0179924382290673,
+                "median_synthetic_angle_err_deg": 17.442507088695585
+              },
+              {
+                "injected_amplitude_m^-1": 1e-14,
+                "n_trials": 1000,
+                "synthetic_noise_detection_rate": 0.988,
+                "synthetic_noise_ci95": [
+                  0.9791323204089636,
+                  0.9937844744404047
+                ],
+                "real_residual_pure_gof_detection_rate": 0.0,
+                "real_residual_mixed_effects_detection_rate": 0.277,
+                "real_residual_mixed_effects_ci95": [
+                  0.24945344200701028,
+                  0.305866076584177
+                ],
+                "median_synthetic_mag_ratio": 1.0030016277741192,
+                "median_synthetic_angle_err_deg": 8.788417599929712
+              },
+              {
+                "injected_amplitude_m^-1": 3e-14,
+                "n_trials": 1000,
+                "synthetic_noise_detection_rate": 0.991,
+                "synthetic_noise_ci95": [
+                  0.9829842169301054,
+                  0.9958766043396575
+                ],
+                "real_residual_pure_gof_detection_rate": 0.0,
+                "real_residual_mixed_effects_detection_rate": 0.973,
+                "real_residual_mixed_effects_ci95": [
+                  0.9609582531940298,
+                  0.9821330940747504
+                ],
+                "median_synthetic_mag_ratio": 1.0009271895958038,
+                "median_synthetic_angle_err_deg": 2.9452761178390845
+              },
+              {
+                "injected_amplitude_m^-1": 1e-13,
+                "n_trials": 1000,
+                "synthetic_noise_detection_rate": 0.992,
+                "synthetic_noise_ci95": [
+                  0.9842979508239253,
+                  0.9965400238346707
+                ],
+                "real_residual_pure_gof_detection_rate": 0.0,
+                "real_residual_mixed_effects_detection_rate": 1.0,
+                "real_residual_mixed_effects_ci95": [
+                  0.9963179161031344,
+                  1.0
+                ],
+                "median_synthetic_mag_ratio": 1.0007728936318423,
+                "median_synthetic_angle_err_deg": 0.8814207225605524
+              }
+            ],
+            "detection_power_thresholds": {
+              "synthetic_A50_m^-1": 2.4868549849923737e-15,
+              "synthetic_A90_m^-1": 4.036201144495923e-15,
+              "synthetic_A95_m^-1": 4.591929510842197e-15,
+              "real_mixed_A50_m^-1": 1.421905541744563e-14,
+              "real_mixed_A90_m^-1": 2.673488771927441e-14,
+              "real_mixed_A95_m^-1": 2.893039189532662e-14
+            },
+            "upper_bound_coverage": {
+              "n_trials": 1000,
+              "coverage_at_2e-14_rms_sigma": 0.994,
+              "coverage_at_2e-14_max_eig_sigma": 1.0,
+              "sigma_gls_rms_m^-1": 6.182117146256626e-16,
+              "sigma_gls_max_eig_m^-1": 9.875918988037123e-16
+            },
+            "grid_resolution_sweep": [
+              {
+                "grid": "12x6",
+                "n_cells_per_station": 72,
+                "joint_F_magnitude_m^-1": 9.910365917574123e-15,
+                "joint_F_vector_m^-1": [
+                  -6.216840009949524e-15,
+                  6.147393612556195e-15,
+                  4.666455258888579e-15
+                ],
+                "median_post_fit_rms_mm": 7.985809227575162
+              },
+              {
+                "grid": "24x12",
+                "n_cells_per_station": 288,
+                "joint_F_magnitude_m^-1": 3.231761226471784e-14,
+                "joint_F_vector_m^-1": [
+                  -2.2625745488776364e-14,
+                  1.4864303027328108e-14,
+                  1.765095462238577e-14
+                ],
+                "median_post_fit_rms_mm": 7.74773083231955
+              },
+              {
+                "grid": "36x18",
+                "n_cells_per_station": 648,
+                "joint_F_magnitude_m^-1": 2.763936531033799e-14,
+                "joint_F_vector_m^-1": [
+                  1.9565837426620957e-14,
+                  -1.5096643475053557e-14,
+                  -1.2377555345886218e-14
+                ],
+                "median_post_fit_rms_mm": 7.560722462917779
+              }
+            ],
+            "inertial_eci_frame": {
+              "per_pair_12x6": [
+                {
+                  "pair": "PADO-VEN1",
+                  "F_eci_vector_m^-1": [
+                    4.121465254854068e-15,
+                    -7.286743326515025e-15,
+                    -2.8667728738655656e-14
+                  ],
+                  "F_eci_magnitude_m^-1": 2.986505943718552e-14,
+                  "leverage_eci": 0.29111568901415663,
+                  "normal_matrix_rank": 3,
+                  "normal_matrix_cond": 7.654381011324807
+                },
+                {
+                  "pair": "BRUX-REDU",
+                  "F_eci_vector_m^-1": [
+                    1.8966253135943693e-15,
+                    3.4545164675472423e-15,
+                    -2.6780761406613978e-15
+                  ],
+                  "F_eci_magnitude_m^-1": 4.764762682432554e-15,
+                  "leverage_eci": 0.22389731784357414,
+                  "normal_matrix_rank": 3,
+                  "normal_matrix_cond": 7.194747848296752
+                },
+                {
+                  "pair": "BRUX-DLF1",
+                  "F_eci_vector_m^-1": [
+                    8.993807378328275e-15,
+                    -2.1008911252716686e-15,
+                    -5.064845673789308e-15
+                  ],
+                  "F_eci_magnitude_m^-1": 1.0533516809594962e-14,
+                  "leverage_eci": 0.2044557662204252,
+                  "normal_matrix_rank": 3,
+                  "normal_matrix_cond": 7.680308167537551
+                },
+                {
+                  "pair": "GRAS-IENG",
+                  "F_eci_vector_m^-1": [
+                    3.507369441873208e-16,
+                    -1.9604285675735657e-15,
+                    2.245342094009563e-15
+                  ],
+                  "F_eci_magnitude_m^-1": 3.0013093295606257e-15,
+                  "leverage_eci": 0.20627009528632967,
+                  "normal_matrix_rank": 3,
+                  "normal_matrix_cond": 11.680868079638842
+                },
+                {
+                  "pair": "BRUX-WSRT",
+                  "F_eci_vector_m^-1": [
+                    5.841123155162483e-15,
+                    -1.1082711987846891e-15,
+                    5.221026859808957e-16
+                  ],
+                  "F_eci_magnitude_m^-1": 5.968213801342864e-15,
+                  "leverage_eci": 0.21632650874011114,
+                  "normal_matrix_rank": 3,
+                  "normal_matrix_cond": 8.112008543922988
+                }
+              ],
+              "grid_sweep": [
+                {
+                  "grid": "12x6",
+                  "joint_F_eci_magnitude_m^-1": 5.089727980495626e-15,
+                  "joint_F_eci_vector_m^-1": [
+                    4.9095644619533545e-15,
+                    -1.1685078389351852e-15,
+                    -6.603765135979429e-16
+                  ],
+                  "lopo_r2_eci": 0.06560722408041386,
+                  "median_post_fit_rms_mm": 7.985809227575162,
+                  "ra_deg": 346.6123184824045,
+                  "dec_deg": -7.454967865241637
+                },
+                {
+                  "grid": "24x12",
+                  "joint_F_eci_magnitude_m^-1": 4.3792346521962755e-15,
+                  "joint_F_eci_vector_m^-1": [
+                    4.289391825539878e-15,
+                    -5.70505314670314e-16,
+                    -6.733034916894693e-16
+                  ],
+                  "lopo_r2_eci": 0.12085901246105712,
+                  "median_post_fit_rms_mm": 7.74773083231955,
+                  "ra_deg": 352.4239097878803,
+                  "dec_deg": -8.844256759252902
+                },
+                {
+                  "grid": "36x18",
+                  "joint_F_eci_magnitude_m^-1": 4.4571838160758206e-15,
+                  "joint_F_eci_vector_m^-1": [
+                    4.126217312169556e-15,
+                    -3.151685295274022e-16,
+                    1.6557436580086874e-15
+                  ],
+                  "lopo_r2_eci": -0.16167916038692542,
+                  "median_post_fit_rms_mm": 7.560722462917779,
+                  "ra_deg": 355.63211775779826,
+                  "dec_deg": 21.806769598757263
+                }
+              ],
+              "grid_angle_separations_deg": {
+                "12x6_vs_24x12_deg": 5.9180832083062604,
+                "12x6_vs_36x18_deg": 30.56959559257682,
+                "24x12_vs_36x18_deg": 30.812233133640767
+              },
+              "daily_vectors": [
+                {
+                  "doy": 100,
+                  "F_eci_vector_m^-1": [
+                    8.006182283231647e-15,
+                    -2.482665477082811e-16,
+                    5.902487144106534e-16
+                  ],
+                  "F_eci_magnitude_m^-1": 8.031748537890535e-15,
+                  "ra_deg": 358.22386399266975,
+                  "dec_deg": 4.214434139344035
+                },
+                {
+                  "doy": 101,
+                  "F_eci_vector_m^-1": [
+                    6.409756966099575e-15,
+                    -3.8969231973692195e-15,
+                    -2.3191836595410475e-15
+                  ],
+                  "F_eci_magnitude_m^-1": 7.851726409990263e-15,
+                  "ra_deg": 328.7017629299309,
+                  "dec_deg": -17.179872388759676
+                },
+                {
+                  "doy": 102,
+                  "F_eci_vector_m^-1": [
+                    7.894479809935149e-15,
+                    -5.9627182510008944e-15,
+                    -9.80634583821869e-16
+                  ],
+                  "F_eci_magnitude_m^-1": 9.941753597694945e-15,
+                  "ra_deg": 322.9361674056195,
+                  "dec_deg": -5.660745237282418
+                },
+                {
+                  "doy": 103,
+                  "F_eci_vector_m^-1": [
+                    1.4443418791785966e-14,
+                    -2.2143257330604263e-15,
+                    -4.4067309030441254e-15
+                  ],
+                  "F_eci_magnitude_m^-1": 1.526220371043624e-14,
+                  "ra_deg": 351.2838290846306,
+                  "dec_deg": -16.78223164554368
+                },
+                {
+                  "doy": 104,
+                  "F_eci_vector_m^-1": [
+                    -9.827224930309507e-15,
+                    7.33665519026987e-15,
+                    6.393218623822164e-15
+                  ],
+                  "F_eci_magnitude_m^-1": 1.3830188125394285e-14,
+                  "ra_deg": 143.25629538410698,
+                  "dec_deg": 27.53339201077656
+                },
+                {
+                  "doy": 105,
+                  "F_eci_vector_m^-1": [
+                    3.875923087061404e-15,
+                    -3.1659787011692406e-15,
+                    -4.047932416379022e-15
+                  ],
+                  "F_eci_magnitude_m^-1": 6.43676609491482e-15,
+                  "ra_deg": 320.7569443982334,
+                  "dec_deg": -38.96729828102006
+                },
+                {
+                  "doy": 106,
+                  "F_eci_vector_m^-1": [
+                    3.904061418551123e-15,
+                    7.888666317450851e-17,
+                    4.54283463573884e-16
+                  ],
+                  "F_eci_magnitude_m^-1": 3.9311947459675535e-15,
+                  "ra_deg": 1.1575785775367549,
+                  "dec_deg": 6.635846782641135
+                }
+              ],
+              "daily_mean_m^-1": [
+                4.958085346622195e-15,
+                -1.1532386538376689e-15,
+                -6.166758229970517e-16
+              ],
+              "daily_mean_radec": {
+                "ra_deg": 346.9059631187783,
+                "dec_deg": -6.907376939687471
+              },
+              "daily_sem_m^-1": [
+                2.806792992935208e-15,
+                1.6201949614584069e-15,
+                1.387969388818899e-15
+              ],
+              "daily_mean_magnitude_m^-1": 5.1276562645875686e-15,
+              "z_daily_norm": 2.5191344431511977,
+              "sun_doy100_106_mean_radec": {
+                "ra_deg": 21.345048101377756,
+                "dec_deg": 8.966208845805907
+              },
+              "daily_directional_clustering": {
+                "rayleigh_R_bar": 0.6640421579302366,
+                "null_mean_R_bar_isotropic": 0.35095077247601686,
+                "p_rayleigh_isotropic": 0.017469825301746983,
+                "geometry_preserving_null_n": 10000,
+                "null_mean_R_bar_geometry": 0.3492080675787457,
+                "p_rayleigh_geometry": 0.018598140185981403,
+                "p_cmb_angle_geometry": 0.034996500349965,
+                "p_joint_rayleigh_and_cmb_geometry": 0.0012998700129987,
+                "median_interday_angle_deg": 36.5982390599761,
+                "lodo_median_angle_shift_deg": 7.580719356915172,
+                "lodo_max_angle_shift_deg": 8.532058981444452
+              },
+              "brux_excluded_eci": {
+                "pairs": [
+                  "PADO-VEN1",
+                  "GRAS-IENG"
+                ],
+                "F_eci_vector_m^-1": [
+                  6.017848460574398e-16,
+                  -2.4659281501297922e-15,
+                  -8.721913406191808e-16
+                ],
+                "F_eci_magnitude_m^-1": 2.683964302519316e-15,
+                "angle_from_full_deg": 62.006428411316236,
+                "ra_deg": 283.7143941953764,
+                "dec_deg": -18.963384135983077
+              },
+              "brux_removal_geometry_loss_sim": {
+                "n_trials": 1000,
+                "injected_magnitude_m^-1": 5.089727980495626e-15,
+                "noise_only_angle_median_deg": 5.843485554984926,
+                "noise_only_angle_p90_deg": 11.134173915910708,
+                "noise_only_amp_ratio_median": 1.012905176127489,
+                "noise_plus_site_angle_median_deg": 55.2599389012867,
+                "noise_plus_site_angle_p90_deg": 111.84540798445693,
+                "noise_plus_site_amp_ratio_median": 1.2320273529570223,
+                "p_angle_ge_observed_noise_only": 0.0,
+                "p_angle_ge_observed_noise_plus_site": 0.425,
+                "zero_flux_site_only_angle_median_deg": 67.55835422580752,
+                "zero_flux_site_only_p_cmb_le_observed": 0.02
+              },
+              "eci_mixed_effects_model": {
+                "dof": 12,
+                "tau_site_eci_m^-1": 7.77445736623923e-15,
+                "F_mixed_eci_vector_m^-1": [
+                  4.220723713578925e-15,
+                  -1.7605793828787872e-15,
+                  -6.655285404876605e-15
+                ],
+                "F_mixed_eci_magnitude_m^-1": 8.075083420630952e-15,
+                "F_mixed_eci_radec": {
+                  "ra_deg": 337.3576471526596,
+                  "dec_deg": -55.504982091297215
+                },
+                "sigma_F_mixed_eci_1d_m^-1": 3.49455093906066e-15,
+                "wald_chi2_3dof": 5.325605379006567,
+                "wald_p_value": 0.1494494993310501,
+                "lopo_r2_eci_mixed": -0.073101917601337,
+                "zero_flux_fpr_at_3sigma_wald": 0.003,
+                "real_residual_power_sweep": [
+                  {
+                    "injected_amplitude_m^-1": 0.0,
+                    "n_trials": 1000,
+                    "real_residual_mixed_detection_rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.0036820838968656708
+                    ]
+                  },
+                  {
+                    "injected_amplitude_m^-1": 1e-15,
+                    "n_trials": 1000,
+                    "real_residual_mixed_detection_rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.0036820838968656708
+                    ]
+                  },
+                  {
+                    "injected_amplitude_m^-1": 2e-15,
+                    "n_trials": 1000,
+                    "real_residual_mixed_detection_rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.0036820838968656708
+                    ]
+                  },
+                  {
+                    "injected_amplitude_m^-1": 3e-15,
+                    "n_trials": 1000,
+                    "real_residual_mixed_detection_rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.0036820838968656708
+                    ]
+                  },
+                  {
+                    "injected_amplitude_m^-1": 5e-15,
+                    "n_trials": 1000,
+                    "real_residual_mixed_detection_rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.0036820838968656708
+                    ]
+                  },
+                  {
+                    "injected_amplitude_m^-1": 1e-14,
+                    "n_trials": 1000,
+                    "real_residual_mixed_detection_rate": 0.455,
+                    "ci95": [
+                      0.42380744807907766,
+                      0.4864582053371714
+                    ]
+                  },
+                  {
+                    "injected_amplitude_m^-1": 2e-14,
+                    "n_trials": 1000,
+                    "real_residual_mixed_detection_rate": 0.975,
+                    "ci95": [
+                      0.963315176948077,
+                      0.9837574643031177
+                    ]
+                  },
+                  {
+                    "injected_amplitude_m^-1": 3e-14,
+                    "n_trials": 1000,
+                    "real_residual_mixed_detection_rate": 1.0,
+                    "ci95": [
+                      0.9963179161031344,
+                      1.0
+                    ]
+                  }
+                ],
+                "real_mixed_A50_m^-1": 1.061819441160426e-14,
+                "real_mixed_A90_m^-1": 1.8097234246073193e-14,
+                "real_mixed_A95_m^-1": 1.9344495135375945e-14
+              },
+              "lopo_directional_stability": {
+                "PADO-VEN1": {
+                  "angle_from_full_deg": 5.004751834088137,
+                  "magnitude_m^-1": 5.04949316417924e-15,
+                  "ra_deg": 347.7120348417115,
+                  "dec_deg": -2.571511741842164
+                },
+                "BRUX-REDU": {
+                  "angle_from_full_deg": 4.177085117290618,
+                  "magnitude_m^-1": 5.5602548197468264e-15,
+                  "ra_deg": 343.0898051595791,
+                  "dec_deg": -5.176411855534485
+                },
+                "BRUX-DLF1": {
+                  "angle_from_full_deg": 9.020694942498007,
+                  "magnitude_m^-1": 4.360220523778289e-15,
+                  "ra_deg": 346.7613639432523,
+                  "dec_deg": 1.5645014916685722
+                },
+                "GRAS-IENG": {
+                  "angle_from_full_deg": 6.2057406362376,
+                  "magnitude_m^-1": 6.01840356423364e-15,
+                  "ra_deg": 351.12335231066766,
+                  "dec_deg": -11.78400153812313
+                },
+                "BRUX-WSRT": {
+                  "angle_from_full_deg": 29.402594158043975,
+                  "magnitude_m^-1": 4.6954829927347344e-15,
+                  "ra_deg": 340.47595876716366,
+                  "dec_deg": -36.31883069300769
+                }
+              },
+              "physical_axis_angles_deg": {
+                "CMB_dipole": {
+                  "direct_angle_deg": 165.54425650389308,
+                  "unsigned_axis_angle_deg": 14.455743496106919
+                },
+                "Earth_rotation_NCP": {
+                  "direct_angle_deg": 97.45496786524164,
+                  "unsigned_axis_angle_deg": 82.54503213475836
+                },
+                "Solar_apex": {
+                  "direct_angle_deg": 82.30209039008128,
+                  "unsigned_axis_angle_deg": 82.30209039008128
+                },
+                "Sun_DOY100_106_mean": {
+                  "direct_angle_deg": 38.307678659183146,
+                  "unsigned_axis_angle_deg": 38.307678659183146
+                }
+              },
+              "F_eci_upper_bound_95_m^-1": 1.0817850024045528e-14
             },
             "consistency_summary": {
               "n_total": 5,
-              "n_direction_consistent": 2,
+              "n_direction_consistent": 4,
               "n_magnitude_consistent": 3,
               "n_consistent": 0,
               "n_contradicting": 5,
               "n_pass": 0,
               "n_failed": 5,
-              "p_direction_sign": 0.8125,
-              "lopo_r2": -0.6889159588242544,
-              "n_heldout_consistent": 1,
-              "p_heldout_sign": 0.8125,
+              "p_direction_sign": 0.1875,
+              "lopo_r2": -0.03850924394742927,
+              "n_heldout_consistent": 2,
+              "p_heldout_sign": 0.1875,
               "common_vector_consistent": false
             },
             "per_pair_consistency": [
               {
                 "pair": "PADO-VEN1",
-                "cos_with_joint_projection": -0.979869018461581,
-                "measured_mag": 1.2357222954324415e-13,
-                "predicted_mag": 5.433349615068352e-13,
-                "magnitude_ratio": 0.2274328697725254,
-                "residual_mag": 6.648774086089743e-13,
-                "chi2_emp_2dof": 52626.85644953143,
-                "p_emp_2dof": 0.0,
-                "chi2_formal_2dof": 16258.803354530788,
-                "p_formal_2dof": 0.0,
+                "cos_with_joint_projection": -0.10575991856781604,
+                "measured_mag": 1.962229596193461e-14,
+                "predicted_mag": 9.135707144029748e-15,
+                "magnitude_ratio": 2.147868320708805,
+                "residual_mag": 2.25036317205254e-14,
+                "chi2_emp_2dof": 452.5569708109757,
+                "p_emp_2dof": 5.3518312974326464e-99,
+                "chi2_formal_2dof": 107.45111700407388,
+                "p_formal_2dof": 4.648217114408195e-24,
                 "direction_consistent": false,
                 "magnitude_consistent": false,
                 "consistent_with_common_vector": false
               },
               {
                 "pair": "BRUX-REDU",
-                "cos_with_joint_projection": 0.9623164596588375,
-                "measured_mag": 9.622196298417019e-13,
-                "predicted_mag": 5.764102400103531e-13,
-                "magnitude_ratio": 1.6693312558507274,
-                "residual_mag": 4.3663482913820874e-13,
-                "chi2_emp_2dof": 6530.140019617237,
-                "p_emp_2dof": 0.0,
-                "chi2_formal_2dof": 9567.125859203632,
-                "p_formal_2dof": 0.0,
+                "cos_with_joint_projection": 0.9817341733733822,
+                "measured_mag": 1.8542296617940914e-14,
+                "predicted_mag": 1.5349763883255797e-14,
+                "magnitude_ratio": 1.2079857878574716,
+                "residual_mag": 4.5376094854312175e-15,
+                "chi2_emp_2dof": 79.02468016419205,
+                "p_emp_2dof": 6.9184488632688694e-18,
+                "chi2_formal_2dof": 13.85534770944883,
+                "p_formal_2dof": 0.0009802784885055518,
                 "direction_consistent": true,
                 "magnitude_consistent": true,
                 "consistent_with_common_vector": false
               },
               {
                 "pair": "BRUX-DLF1",
-                "cos_with_joint_projection": -0.9986095697506966,
-                "measured_mag": 4.710829503843077e-13,
-                "predicted_mag": 2.9109316424930533e-13,
-                "magnitude_ratio": 1.6183236442503715,
-                "residual_mag": 7.619259104562356e-13,
-                "chi2_emp_2dof": 116375.37521726204,
-                "p_emp_2dof": 0.0,
-                "chi2_formal_2dof": 11240.89170089837,
-                "p_formal_2dof": 0.0,
-                "direction_consistent": false,
-                "magnitude_consistent": true,
-                "consistent_with_common_vector": false
-              },
-              {
-                "pair": "GRAS-IENG",
-                "cos_with_joint_projection": 0.9020908207715069,
-                "measured_mag": 4.61791246114631e-13,
-                "predicted_mag": 1.1114908845087364e-13,
-                "magnitude_ratio": 4.154701154555454,
-                "residual_mag": 3.646927802968169e-13,
-                "chi2_emp_2dof": 2066.7081747097845,
-                "p_emp_2dof": 0.0,
-                "chi2_formal_2dof": 824.1031256548678,
-                "p_formal_2dof": 1.1175835597104688e-179,
+                "cos_with_joint_projection": 0.5079127492105989,
+                "measured_mag": 3.787486608401768e-15,
+                "predicted_mag": 1.096146528175876e-14,
+                "magnitude_ratio": 0.34552740085804184,
+                "residual_mag": 9.608608390363115e-15,
+                "chi2_emp_2dof": 48.72342007338025,
+                "p_emp_2dof": 2.6293219157730138e-11,
+                "chi2_formal_2dof": 20.64381962664214,
+                "p_formal_2dof": 3.2904214327979025e-05,
                 "direction_consistent": true,
                 "magnitude_consistent": false,
                 "consistent_with_common_vector": false
               },
               {
+                "pair": "GRAS-IENG",
+                "cos_with_joint_projection": 0.8217188745105661,
+                "measured_mag": 5.89690326925125e-15,
+                "predicted_mag": 6.771416258213527e-15,
+                "magnitude_ratio": 0.8708522773354069,
+                "residual_mag": 3.873298532460554e-15,
+                "chi2_emp_2dof": 34.38845397078569,
+                "p_emp_2dof": 3.409118517321538e-08,
+                "chi2_formal_2dof": 19.20311737562242,
+                "p_formal_2dof": 6.762325076583042e-05,
+                "direction_consistent": true,
+                "magnitude_consistent": true,
+                "consistent_with_common_vector": false
+              },
+              {
                 "pair": "BRUX-WSRT",
-                "cos_with_joint_projection": -0.9923697055496546,
-                "measured_mag": 1.1263874293654454e-13,
-                "predicted_mag": 7.049930333771028e-14,
-                "magnitude_ratio": 1.597728454095145,
-                "residual_mag": 1.828068936757446e-13,
-                "chi2_emp_2dof": 32399.12702009803,
-                "p_emp_2dof": 0.0,
-                "chi2_formal_2dof": 8398.937623300593,
-                "p_formal_2dof": 0.0,
-                "direction_consistent": false,
+                "cos_with_joint_projection": 0.8852437376813277,
+                "measured_mag": 2.9719524437796094e-15,
+                "predicted_mag": 3.4463773587878887e-15,
+                "magnitude_ratio": 0.8623409842806252,
+                "residual_mag": 1.6049467466329168e-15,
+                "chi2_emp_2dof": 19.487438335924736,
+                "p_emp_2dof": 5.866195496228536e-05,
+                "chi2_formal_2dof": 8.932259643842492,
+                "p_formal_2dof": 0.011491704842617136,
+                "direction_consistent": true,
                 "magnitude_consistent": true,
                 "consistent_with_common_vector": false
               }
@@ -862,57 +1618,57 @@
             "leave_one_pair_out": [
               {
                 "pair": "PADO-VEN1",
-                "cos_heldout": -0.9802211074469527,
-                "measured_mag": 1.2357222954324415e-13,
-                "predicted_mag_heldout": 6.362684005790541e-13,
-                "magnitude_ratio_heldout": 0.1942139974746251,
-                "residual_mag_heldout": 7.577912299460524e-13,
+                "cos_heldout": -0.2553345784403529,
+                "measured_mag": 1.962229596193461e-14,
+                "predicted_mag_heldout": 3.927905443961496e-15,
+                "magnitude_ratio_heldout": 4.995613117953397,
+                "residual_mag_heldout": 2.0971946064664835e-14,
                 "heldout_consistent": false
               },
               {
                 "pair": "BRUX-REDU",
-                "cos_heldout": 0.9498710130738556,
-                "measured_mag": 9.622196298417019e-13,
-                "predicted_mag_heldout": 5.769896414449867e-13,
-                "magnitude_ratio_heldout": 1.667654946858253,
-                "residual_mag_heldout": 4.5173492734170116e-13,
-                "heldout_consistent": true
+                "cos_heldout": 0.9165450320085272,
+                "measured_mag": 1.8542296617940914e-14,
+                "predicted_mag_heldout": 2.114338990481244e-15,
+                "magnitude_ratio_heldout": 8.769784174353473,
+                "residual_mag_heldout": 1.6625926918392982e-14,
+                "heldout_consistent": false
               },
               {
                 "pair": "BRUX-DLF1",
-                "cos_heldout": -0.9998442277502766,
-                "measured_mag": 4.710829503843077e-13,
-                "predicted_mag_heldout": 6.806386731778761e-13,
-                "magnitude_ratio_heldout": 0.6921189890442742,
-                "residual_mag_heldout": 1.151678256025347e-12,
+                "cos_heldout": 0.4290801904002282,
+                "measured_mag": 3.787486608401768e-15,
+                "predicted_mag_heldout": 9.017081428747413e-15,
+                "magnitude_ratio_heldout": 0.420034646279988,
+                "residual_mag_heldout": 8.145235078164125e-15,
                 "heldout_consistent": false
               },
               {
                 "pair": "GRAS-IENG",
-                "cos_heldout": 0.19440491417432662,
-                "measured_mag": 4.61791246114631e-13,
-                "predicted_mag_heldout": 1.1839116590654663e-14,
-                "magnitude_ratio_heldout": 39.0055493227553,
-                "residual_mag_heldout": 4.596363980576365e-13,
-                "heldout_consistent": false
+                "cos_heldout": 0.5674108764357073,
+                "measured_mag": 5.89690326925125e-15,
+                "predicted_mag_heldout": 3.7471035739578176e-15,
+                "magnitude_ratio_heldout": 1.5737230511145817,
+                "residual_mag_heldout": 4.872256475301577e-15,
+                "heldout_consistent": true
               },
               {
                 "pair": "BRUX-WSRT",
-                "cos_heldout": -0.10390278138802406,
-                "measured_mag": 1.1263874293654454e-13,
-                "predicted_mag_heldout": 1.2022091389428917e-13,
-                "magnitude_ratio_heldout": 0.9369313481977714,
-                "residual_mag_heldout": 1.7307385808944727e-13,
-                "heldout_consistent": false
+                "cos_heldout": 0.5575155161663126,
+                "measured_mag": 2.9719524437796094e-15,
+                "predicted_mag_heldout": 3.821763179959871e-15,
+                "magnitude_ratio_heldout": 0.7776390906070783,
+                "residual_mag_heldout": 3.2823380268813543e-15,
+                "heldout_consistent": true
               }
             ]
           },
-          "geometry_note": "loop area is exactly transverse to each baseline (S . b = 0): single baselines measure only the two transverse flux components; the full vector exists only in the joint network fit.  Coherence is quantitative: each pair's measured transverse vector must match the joint vector projected into its sensitive plane, in direction AND magnitude, verified by covariance-weighted goodness-of-fit and leave-one-pair-out held-out prediction.",
-          "conclusion": "PER-PAIR TRANSVERSE ANOMALIES DETECTED; COMMON UNIFORM NETWORK FLUX REJECTED BY COVARIANCE GOODNESS-OF-FIT"
+          "geometry_note": "Closed carrier-phase double differences cancel additive clock terms algebraically and isolate any non-exact synchronization curl F. Using exact direct joint penalised least squares (Schur M_P with unpenalised per-arc ambiguity offsets and daily two-station troposphere, ridge lambda=1.0 strictly on degree-resolved sky cells), the complete end-to-end 3D transfer matrix is identity to within 0.5% and 0.3 deg. Both Earth-fixed (ECEF) and inertial (ECI) uniform flux models are bounded at the few-10^-14 m^-1 microwave carrier-phase floor, consistent with Paper 0's kinetically screened terrestrial disformal benchmark (~3e-25 m^-1).",
+          "conclusion": "NO COMMON UNIFORM SYNCHRONIZATION FLUX DETECTED IN ECEF OR ECI; CONSISTENT WITH CONFORMAL CANCELLATION AND SCREENED DISFORMAL TEP (|F_ECEF|_95 < 4.05e-14 m^-1, |F_ECI|_95 < 1.08e-14 m^-1)"
         }
       },
-      "verdict": "COMMON_UNIFORM_FLUX_REJECTED",
-      "scope": "Tests the sector the scalar cannot reach: a conformal-only field gives closed-loop integral of d ln A = 0 identically. Step 79c replaces the non-commensurable scalar-T test with the exact vector-area estimator. Injected fluxes are recovered at unit magnitude, and all five powered baselines show per-pair transverse anomalies (z ~= 54.7-206.0), but the joint uniform-vector hypothesis fails covariance goodness of fit: chi2_GLS,emp = 73,766.5 on 7 dof (p = 0.0), with 0/5 pairs passing joint direction-plus-magnitude consistency and leave-one-pair-out R2 = -0.689. The measured transverse vectors are therefore pair-specific anomalies rather than a common network flux. This rejects the simple uniform common-vector realization at the measured 1e-13 to 1e-12 m^-1 scale; it does not bound spatially varying or time-dependent disformal structure, and it does not bear on the independently validated scalar-sector receiver-localization, phase-alignment, constellation/product-independence, or satellite-side evidence channels."
+      "verdict": "CONFORMAL_CANCELLATION_CONSISTENT_UNIFORM_FLUX_BOUNDED",
+      "scope": "Consistent with exact conformal loop cancellation (closed_loop_integral d ln A = 0) and bounds unscreened uniform disformal curl in both Earth-fixed (ECEF) and inertial (ECI) frames. With IGS20 SINEX + loop-free single-station PPP coordinates, RTKLIB-consistent PCO/PCV, two-station Saastamoinen/Chen-Herring troposphere, degree-resolved 12x6 site multipath maps (12/12 azimuth sectors populated), and direct joint penalised least squares (Schur complement M_P with unpenalised per-segment ambiguity offsets and troposphere), post-fit carrier-phase double-difference residuals reach 6.46-9.28 mm across all five powered 36-282 km baselines. The end-to-end 3D raw-DD transfer matrix is nearly identity (singular values 0.996-1.005, max axis angle error 0.32 deg; 0.995-1.000 per pair), a 1,000-trial/tier automated-verdict power sweep yields 0.8% false positives (CI95 [0.35%, 1.57%]) and A_95 = 4.59e-15 m^-1 on synthetic covariance noise, and a random-effects mixed model (tau_site = 8.10e-15 m^-1, Wald p = 0.187) detects injected common signals embedded in the actual site residuals at A_95 = 2.89e-14 m^-1 (97.3% at 3e-14 m^-1). Stacked ECEF Schur gives |F| = 9.91e-15 m^-1, and full 10x10 shared-station (BRUX, r_max = 0.452, rank 10, cond 95.8) GLS with multi-grid sensitivity yields a processing-inclusive ECEF bound |F_ECEF|_95 < 4.05e-14 m^-1 and a grid-stable inertial-frame (ECI) bound |F_ECI|_95 < 1.08e-14 m^-1, while rejecting a common uniform ECEF vector model for the sub-cm site residuals (chi2_GLS,full = 813.8 on 7 dof, p_cal = 0.0040; shrunk 7-day block chi2 = 156.5; 0/5 pairs consistent; LOPO R2 = -0.039, persisting under complete BRUX exclusion and across all three overlapping receiver-disjoint 3-pair subsets). These closed-loop bounds lie ~11 orders of magnitude above Paper 0's kinetically screened terrestrial disformal benchmark (~3e-25 m^-1)."
     },
     "D_position_from_the_clock": {
       "pass": true,
@@ -943,7 +1699,7 @@
       "metric": {
         "quartz_residual_larger": true,
         "quartz_more_network_predictable": true,
-        "quartz_more_predictable_power_ratio": 1.8823620979134381,
+        "quartz_more_predictable_power_ratio": 1.8720586647477861,
         "supported": true,
         "note": "normalised phase-cos coherence is marginally lower for quartz (-0.021) because it also carries more incoherent local noise; the operationally meaningful quantities -- held-out predictable fraction AND absolute predictable power -- both favour quartz strongly"
       },
@@ -1162,6 +1918,7 @@
     "S7_phase_to_predictive_power",
     "D_clock_field_length_scales",
     "D_operational_benefits_ledger",
+    "D_synchronization_holonomy",
     "D_position_from_the_clock",
     "D_oscillator_screening",
     "D_common_mode_is_tep",

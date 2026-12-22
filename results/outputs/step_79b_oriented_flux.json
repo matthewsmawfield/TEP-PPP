@@ -2,8 +2,73 @@
  "step": "79b",
  "test": "oriented_signed_flux_consistency",
  "audit_finding": "Step 79's rho(baseline,slope) > 0.6 criterion is not a derived TEP prediction: oriented loop flux is not monotone in baseline length and its sign flips with loop orientation; the non-exact sector is untested, not bounded",
- "zero_area_floor": 0.3840270297492245,
- "pairs": [],
+ "zero_area_floor": 0.00765676638607169,
+ "pairs": [
+  {
+   "pair": "WTZR-WTZZ",
+   "baseline_km": 0.001596619617116836,
+   "slope": -0.002415129149898249,
+   "mean_T": 0.012007895734936014,
+   "above_zero_area_floor": false,
+   "sign_matches_oriented_loop": false
+  },
+  {
+   "pair": "ZIM2-ZIMM",
+   "baseline_km": 0.018768738982228812,
+   "slope": -0.00765676638607169,
+   "mean_T": -0.06511454744890025,
+   "above_zero_area_floor": false,
+   "sign_matches_oriented_loop": true
+  },
+  {
+   "pair": "WAB2-ZIMM",
+   "baseline_km": 5.198673664697571,
+   "slope": 0.002862884638565397,
+   "mean_T": -0.01250516439217564,
+   "above_zero_area_floor": false,
+   "sign_matches_oriented_loop": false
+  },
+  {
+   "pair": "PADO-VEN1",
+   "baseline_km": 35.91289277343765,
+   "slope": -0.004721710932258045,
+   "mean_T": -0.06837754269734851,
+   "above_zero_area_floor": false,
+   "sign_matches_oriented_loop": true
+  },
+  {
+   "pair": "BRUX-REDU",
+   "baseline_km": 104.77192540048887,
+   "slope": -0.006748263803608176,
+   "mean_T": -0.032880574380208215,
+   "above_zero_area_floor": false,
+   "sign_matches_oriented_loop": true
+  },
+  {
+   "pair": "BRUX-DLF1",
+   "baseline_km": 132.18239120622727,
+   "slope": -0.0006294673063601413,
+   "mean_T": 0.007875254672160078,
+   "above_zero_area_floor": false,
+   "sign_matches_oriented_loop": false
+  },
+  {
+   "pair": "GRAS-IENG",
+   "baseline_km": 151.33300694803137,
+   "slope": 0.008441536135305967,
+   "mean_T": -0.010482359222448567,
+   "above_zero_area_floor": true,
+   "sign_matches_oriented_loop": false
+  },
+  {
+   "pair": "BRUX-WSRT",
+   "baseline_km": 281.7366075562683,
+   "slope": 0.007527058244241149,
+   "mean_T": -0.021659391396889268,
+   "above_zero_area_floor": false,
+   "sign_matches_oriented_loop": false
+  }
+ ],
  "n_above_floor_sign_consistent": 0,
  "verdict": "corrected criterion applied: sign-of-slope vs sign-of-loop-orientation reported per pair; definitive test requires model-generated signed-flux injection under a specified field geometry"
 }

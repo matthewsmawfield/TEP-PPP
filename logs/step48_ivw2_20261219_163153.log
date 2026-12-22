@@ -1,0 +1,57 @@
+  running 7 day(s) across 7 workers
+  DOY 100: phase Gram from DOY 99: 11/13 stations, mean_phase_cos=0.831
+  DOY 105: phase Gram from DOY 104: 11/13 stations, mean_phase_cos=0.896
+  DOY 100: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 100: precise kriging: 10/10 stations with precise clocks
+  DOY 100: 10 stations with full-sky clocks (event_days=3.0)
+  DOY 105: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 105: precise kriging: 10/10 stations with precise clocks
+  DOY 106: phase Gram from DOY 105: 11/13 stations, mean_phase_cos=0.884
+  DOY 104: phase Gram from DOY 103: 11/13 stations, mean_phase_cos=0.961
+  DOY 105: 10 stations with full-sky clocks (event_days=-2.0)
+  DOY 103: phase Gram from DOY 102: 11/13 stations, mean_phase_cos=0.912
+  DOY 104: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 106: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 101: phase Gram from DOY 100: 11/13 stations, mean_phase_cos=0.930
+  DOY 104: precise kriging: 10/10 stations with precise clocks
+  DOY 106: precise kriging: 10/10 stations with precise clocks
+  DOY 104: 10 stations with full-sky clocks (event_days=-1.0)
+  DOY 106: 10 stations with full-sky clocks (event_days=-3.0)
+  DOY 103: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 103: precise kriging: 10/10 stations with precise clocks
+  DOY 103: 10 stations with full-sky clocks (event_days=0.0)
+  DOY 102: phase Gram from DOY 101: 11/13 stations, mean_phase_cos=0.864
+  DOY 101: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 101: precise kriging: 10/10 stations with precise clocks
+  DOY 101: 10 stations with full-sky clocks (event_days=2.0)
+  DOY 102: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 102: precise kriging: 10/10 stations with precise clocks
+  DOY 102: 10 stations with full-sky clocks (event_days=1.0)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 2930, in _accumulate_day
+    return _day_partial(doy, acc, clock_acc, gate_counts, basin_acc, n_station_days)
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 1382, in _day_partial
+    "ivw_debug": IVW_DEBUG,
+                 ^^^^^^^^^
+NameError: name 'IVW_DEBUG' is not defined
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 3675, in <module>
+    main()
+    ~~~~^^
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 2983, in main
+    partials[d] = fut.result()
+                  ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+NameError: name 'IVW_DEBUG' is not defined

@@ -60,9 +60,9 @@ _CMB = np.array([np.cos(np.radians(168.0)) * np.cos(np.radians(-7.0)),
                  np.sin(np.radians(-7.0))])
 
 
-def _uvec(az_deg, el_deg):
-    """Topocentric az/el -> ENU unit vector."""
-    az, el = np.radians(az_deg), np.radians(el_deg)
+def _uvec(az_rad, el_deg):
+    """Topocentric az (rad) / el (deg) from sat_geom -> ENU unit vector."""
+    az, el = float(az_rad), float(np.radians(el_deg))
     return np.array([np.cos(el) * np.sin(az), np.cos(el) * np.cos(az), np.sin(el)])
 
 

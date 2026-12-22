@@ -1,0 +1,72 @@
+{
+  "days": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "horizon_s": 3600,
+  "sampling_s": 300,
+  "origin_stride_s": 1800,
+  "by_history_and_target": {
+    "30min_archive": {
+      "n": 2870,
+      "rms_m": {
+        "persistence": 8.645300381252472,
+        "ar1": 8.258902821454992,
+        "local_trend": 8.259370138860346,
+        "absolute_archive": 7.893453823724518,
+        "absolute_spp": 8.427175384472642,
+        "change_archive": 8.538549104584504,
+        "change_spp": 8.691835112190558
+      },
+      "absolute_archive_vs_target_residual_correlation": 0.2960342678177117,
+      "archive_change_vs_needed_correction_correlation": 0.15657588311181858
+    },
+    "30min_spp": {
+      "n": 2870,
+      "rms_m": {
+        "persistence": 4.10440612513307,
+        "ar1": 3.9290994685906595,
+        "local_trend": 3.9294101362521543,
+        "absolute_archive": 4.9947166746198235,
+        "absolute_spp": 3.915160143513965,
+        "change_archive": 4.387781120639571,
+        "change_spp": 4.111897092990451
+      },
+      "absolute_archive_vs_target_residual_correlation": -0.10146194425523301,
+      "archive_change_vs_needed_correction_correlation": -0.05020006322955795
+    },
+    "120min_archive": {
+      "n": 2870,
+      "rms_m": {
+        "persistence": 5.021691258687671,
+        "ar1": 4.935460214759305,
+        "local_trend": 4.75018853771244,
+        "absolute_archive": 4.049798005860333,
+        "absolute_spp": 5.120921890253569,
+        "change_archive": 4.733487971064949,
+        "change_spp": 5.1553346614004845
+      },
+      "absolute_archive_vs_target_residual_correlation": 0.5274793029199771,
+      "archive_change_vs_needed_correction_correlation": 0.34108416460304947
+    },
+    "120min_spp": {
+      "n": 2870,
+      "rms_m": {
+        "persistence": 2.7103220189189057,
+        "ar1": 2.863612303413105,
+        "local_trend": 2.647970592287791,
+        "absolute_archive": 3.8779461409710336,
+        "absolute_spp": 2.462966676261823,
+        "change_archive": 3.2516447348922823,
+        "change_spp": 2.658345516970235
+      },
+      "absolute_archive_vs_target_residual_correlation": -0.29518740918925723,
+      "archive_change_vs_needed_correction_correlation": -0.1876010658183095
+    }
+  }
+}

@@ -34,13 +34,14 @@ Predictors of the receiver clock at t0+G:
 Strictly causal: no target data at or after t0 enters any network predictor,
 and the TEP covariance is fixed by the physics (Step 53), zero tuning.
 
-Output: results/outputs/step_55_dense_outage_prediction.json
+Output: results/outputs/step_55_dense_outage_prediction_corrected.json
 """
 from __future__ import annotations
 
 import sys
 import json
 import os
+from functools import lru_cache
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -64,10 +65,9 @@ RNG = np.random.default_rng(20260902)
 # np.errstate contexts where they occur.
 
 C_M_PER_NS = 0.299792458
-# The ppp_dense estimator stores its clock state modulo 1,000,000 metres
-# (visible directly as a ±500 km sawtooth).  Steered receivers also wrap at
-# 1 ms = 299,792.458 m.  Both periods are unwrapped causally.
-CLOCK_WRAP_M = PRODUCT_WRAP_M
+# The historical 1,000,000 "metre" wrap was a millisecond in
+# mislabelled RTKLIB units. Normalised inputs have only the 1 ms period.
+CLOCK_WRAP_M = MS_WRAP_M
 MS_CLOCK_WRAP_M = MS_WRAP_M
 # A steered GNSS receiver clock stays within ~1 ms (300 km) of GPS time.  The
 # `precise` product carries a handful of German stations (LEIJ, BRMG, FFMJ,
@@ -106,32 +106,24 @@ def _rho(d):
 
 
 def _unwrap_clock_m(x):
-    """Causally unwrap ppp_dense 1,000 km and 1 ms receiver-clock branches."""
-    return unwrap_series(x, periods=(CLOCK_WRAP_M, MS_CLOCK_WRAP_M))
+    """Causally unwrap normalised 1 ms receiver-clock branches."""
+    return unwrap_series(x, periods=(MS_CLOCK_WRAP_M,))
 
 
 def load_day(dt):
     # Do not reject a station because of an event later in the day.  Availability
     # and finite-value checks are applied at each causal anchor below.
-    s = td.load_series("precise", dt, min_valid_frac=0.0, max_jumps=10_000)
+    s = td.load_series("precise", dt, min_valid_frac=0.0, max_jumps=10_000, causal_precise=True)
     if not s or len(s) < 12:
         return None
-    names = list(s)
+    names = sorted(s)
     raw = np.column_stack([s[n]["raw"] for n in names]).astype(float) * C_M_PER_NS
     raw = np.column_stack([_unwrap_clock_m(raw[:, i]) for i in range(raw.shape[1])])
-    # Stations that start on different 1 ms branches stay offset after a
-    # per-series unwrap.  Align each epoch onto the network median so a
-    # live-reference kriging solve and the target truth share a branch.
-    raw = align_network_epochs(raw, periods=(CLOCK_WRAP_M, MS_CLOCK_WRAP_M))
-    resid = np.column_stack([s[n]["resid"] for n in names]).astype(float) * C_M_PER_NS
+    # Each receiver is detrended independently. Network-median alignment
+    # here would let the hidden target affect the live references.
     t = s[names[0]]["t"].astype(float)
     # Only static/non-target-dependent screening here.  Full-day variance and
     # jump cuts would let future target data decide whether an outage is scored.
-    keep = [i for i in range(len(names)) if np.isfinite(raw[:, i]).any()]
-    if len(keep) < 10:
-        return None
-    names = [names[i] for i in keep]
-    raw = raw[:, keep]
     D = np.zeros((len(names), len(names)))
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
@@ -186,16 +178,22 @@ def _causal_spatial_weights(ref_resid, target_resid, d_rr, d_t):
     from its pre-outage residual is deployable.  The fixed TEP model must be
     compared with this flexible, causally trained spatial competitor.
     """
-    best = (np.inf, None, None)
-    for form, lam, nug in CV_KERNELS:
-        try:
-            w = _solve_weights(d_rr, d_t, form, lam, nug)
-        except np.linalg.LinAlgError:
-            continue
-        score = float(np.sqrt(np.mean((target_resid - ref_resid @ w) ** 2)))
-        if np.isfinite(score) and score < best[0]:
-            best = (score, w, (form, lam, nug))
-    return best[1], best[2]
+    weights = _cv_bank(np.asarray(d_rr, dtype=float).tobytes(),
+                       np.asarray(d_t, dtype=float).tobytes())
+    errors = target_resid[:, None] - ref_resid @ weights.T
+    scores = np.mean(errors ** 2, axis=0)
+    if not np.any(np.isfinite(scores)):
+        return None, None
+    idx = int(np.argmin(np.where(np.isfinite(scores), scores, np.inf)))
+    return weights[idx], CV_KERNELS[idx]
+
+
+@lru_cache(maxsize=512)
+def _cv_bank(rr_bytes, t_bytes):
+    """Only geometry is shared between origins. Refit scores each time."""
+    d_t = np.frombuffer(t_bytes, dtype=float)
+    d_rr = np.frombuffer(rr_bytes, dtype=float).reshape(len(d_t), len(d_t))
+    return np.stack([_solve_weights(d_rr, d_t, *param) for param in CV_KERNELS])
 
 
 def run(days):
@@ -573,7 +571,7 @@ def run(days):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     dates = td.available_dates("precise", 2024)
-    days = [dates[i] for i in np.linspace(0, len(dates) - 1, N_DAYS).astype(int)]
+    days = td.sample_dates(dates, N_DAYS)
 
     arms, cv_selections = run(days)
     out = {
@@ -591,7 +589,8 @@ def main():
                    "spatial covariance controls. Day membership is sampled in advance; "
                    "per-anchor station availability uses only the causal window and "
                    "reference values available at the prediction epoch."),
-        "n_days": N_DAYS,
+        "n_days": len(days), "days_requested": days,
+        "clock_units": "RTKLIB ns, legacy export corrected by SHA-256",
         "tep_kernel_form": TEP_FORM,
         "causal_cv_spatial_selections": cv_selections,
         "by_gap": arms,

@@ -1,7 +1,7 @@
 {
   "step": 79,
   "title": "Non-exact sector via a site-frame az/el multipath model",
-  "timestamp": "2026-09-02T21:37:04.878678+00:00",
+  "timestamp": "2026-12-22T10:37:51.773850+00:00",
   "grid": {
     "n_az": 12,
     "n_el": 6
@@ -9,84 +9,212 @@
   "pairs": [
     {
       "pair": "WTZR-WTZZ",
-      "baseline_km": 0.0033023053674794203,
-      "n_obs": 11465,
-      "slope": 0.3840270297492245,
-      "z": 9.382441590921017,
-      "injection_recovery": 1.000000000000012
+      "baseline_km": 0.0015962821654661688,
+      "n_obs": 22521,
+      "slope": -0.002415129149898249,
+      "z": -10.682926701350898,
+      "injection_recovery": 1.0000000000000817,
+      "slopes_by_grid": {
+        "12x6": -0.002415129149898249,
+        "24x12": 0.006228672579141692
+      },
+      "grid_instability": 1.3877437960033294,
+      "stable_under_refinement": false
     },
     {
       "pair": "ZIM2-ZIMM",
-      "baseline_km": 0.018771100979916886,
+      "baseline_km": 0.018768478229310718,
       "n_obs": 21696,
-      "slope": -0.005354706663163251,
-      "z": -14.354615031233676,
-      "injection_recovery": 1.0000000000000022
+      "slope": -0.00765676638607169,
+      "z": -25.068812157090985,
+      "injection_recovery": 0.9999999999994282,
+      "slopes_by_grid": {
+        "12x6": -0.00765676638607169,
+        "24x12": -0.0037433831044816302
+      },
+      "grid_instability": 0.5111013036402465,
+      "stable_under_refinement": false
     },
     {
       "pair": "WAB2-ZIMM",
-      "baseline_km": 5.199186024511033,
-      "n_obs": 12805,
-      "slope": 0.28541249692607334,
-      "z": 10.70171683551477,
-      "injection_recovery": 1.0000000000000064
+      "baseline_km": 5.1986761090165095,
+      "n_obs": 21455,
+      "slope": 0.002862884638565397,
+      "z": 4.836344431318956,
+      "injection_recovery": 0.9999999999993859,
+      "slopes_by_grid": {
+        "12x6": 0.002862884638565397,
+        "24x12": 0.00035366548149583075
+      },
+      "grid_instability": 0.8764653396327371,
+      "stable_under_refinement": false
     },
     {
       "pair": "PADO-VEN1",
-      "baseline_km": 35.91289102394428,
+      "baseline_km": 35.91289360457049,
       "n_obs": 22386,
-      "slope": 0.015897581971865284,
-      "z": 30.434225220947397,
-      "injection_recovery": 0.9999999999999984
+      "slope": -0.004721710932258045,
+      "z": -14.368803156357643,
+      "injection_recovery": 1.000000000000108,
+      "slopes_by_grid": {
+        "12x6": -0.004721710932258045,
+        "24x12": -0.0001457346986462852
+      },
+      "grid_instability": 0.969135192573809,
+      "stable_under_refinement": false
     },
     {
       "pair": "BRUX-REDU",
-      "baseline_km": 104.77193734153582,
-      "n_obs": 19354,
-      "slope": -0.382169772468996,
-      "z": -53.21057130687555,
-      "injection_recovery": 0.9999999999999998
+      "baseline_km": 104.77192559792447,
+      "n_obs": 21212,
+      "slope": -0.006748263803608176,
+      "z": -7.188643287552254,
+      "injection_recovery": 1.000000000000083,
+      "slopes_by_grid": {
+        "12x6": -0.006748263803608176,
+        "24x12": -0.008578066440643226
+      },
+      "grid_instability": 0.2133117818212938,
+      "stable_under_refinement": true
     },
     {
       "pair": "BRUX-DLF1",
-      "baseline_km": 132.18239375898176,
-      "n_obs": 21709,
-      "slope": 0.005636353167685573,
-      "z": 2.1236464174442538,
-      "injection_recovery": 0.9999999999999992
+      "baseline_km": 132.18239224412136,
+      "n_obs": 21837,
+      "slope": -0.0006294673063601413,
+      "z": -0.35583998745604195,
+      "injection_recovery": 0.99999999999946,
+      "slopes_by_grid": {
+        "12x6": -0.0006294673063601413,
+        "24x12": 0.0013715536294705592
+      },
+      "grid_instability": 1.4589447272310636,
+      "stable_under_refinement": false
     },
     {
       "pair": "GRAS-IENG",
-      "baseline_km": 151.33314385641043,
-      "n_obs": 20306,
-      "slope": -0.382805802326823,
-      "z": -27.561287142708522,
-      "injection_recovery": 1.0000000000000036
+      "baseline_km": 151.3330119460307,
+      "n_obs": 21740,
+      "slope": 0.008441536135305967,
+      "z": 12.73090531561594,
+      "injection_recovery": 0.9999999999997708,
+      "slopes_by_grid": {
+        "12x6": 0.008441536135305967,
+        "24x12": 0.0035215571448007684
+      },
+      "grid_instability": 0.5828298205024354,
+      "stable_under_refinement": false
     },
     {
       "pair": "BRUX-WSRT",
-      "baseline_km": 281.7366138430005,
-      "n_obs": 21095,
-      "slope": 0.10917560086421634,
-      "z": 31.974941531950723,
-      "injection_recovery": 0.9999999999999988
+      "baseline_km": 281.7366086290713,
+      "n_obs": 21654,
+      "slope": 0.007527058244241149,
+      "z": 6.987360908165676,
+      "injection_recovery": 1.000000000000806,
+      "slopes_by_grid": {
+        "12x6": 0.007527058244241149,
+        "24x12": 0.0036963851118763987
+      },
+      "grid_instability": 0.5089203521569062,
+      "stable_under_refinement": false
     }
   ],
   "verdict": {
-    "median_injection_recovery": 1.0000000000000009,
+    "grid_sweep": [
+      {
+        "pair": "WTZR-WTZZ",
+        "n_az": 12,
+        "n_el": 6,
+        "n_cells": 72,
+        "slope": -0.002415129149898249,
+        "z": -12.208310182608532,
+        "injection_recovery": 1.0000000000000817,
+        "is_zero_area_control": true
+      },
+      {
+        "pair": "WTZR-WTZZ",
+        "n_az": 24,
+        "n_el": 12,
+        "n_cells": 288,
+        "slope": 0.006228672579141692,
+        "z": 1.6333647360690804,
+        "injection_recovery": 1.0000000000002822,
+        "is_zero_area_control": true
+      },
+      {
+        "pair": "WTZR-WTZZ",
+        "n_az": 36,
+        "n_el": 18,
+        "n_cells": 648,
+        "slope": 0.0005886871984085064,
+        "z": -4.905543991023992,
+        "injection_recovery": 1.000000000000328,
+        "is_zero_area_control": true
+      },
+      {
+        "pair": "BRUX-WSRT",
+        "n_az": 12,
+        "n_el": 6,
+        "n_cells": 72,
+        "slope": 0.007527058244241149,
+        "z": 6.173789920098994,
+        "injection_recovery": 1.000000000000806,
+        "is_zero_area_control": false
+      },
+      {
+        "pair": "BRUX-WSRT",
+        "n_az": 24,
+        "n_el": 12,
+        "n_cells": 288,
+        "slope": 0.0036963851118763987,
+        "z": 3.3787066847151195,
+        "injection_recovery": 1.0000000000020048,
+        "is_zero_area_control": false
+      },
+      {
+        "pair": "BRUX-WSRT",
+        "n_az": 36,
+        "n_el": 18,
+        "n_cells": 648,
+        "slope": 0.0016757293827081201,
+        "z": 2.228997887413218,
+        "injection_recovery": 1.0000000000024185,
+        "is_zero_area_control": false
+      }
+    ],
+    "control_slope_shrinks_with_resolution": true,
+    "test_slope_stable_with_resolution": false,
+    "floor_is_model_not_physics": false,
+    "grid_note": "a zero-area control whose slope falls as the az/el grid is refined was never a holonomy floor -- it was unmodelled multipath; a test slope that holds while the control falls is not multipath",
+    "median_injection_recovery": 0.9999999999999263,
     "estimator_has_power": true,
     "comparison": "sidereal template recovered 0.00 (Step 72); this must be near 1.0 for the measured slope to mean anything",
-    "n_pairs_detected_z_gt_5": 7,
+    "n_pairs_detected_z_gt_5": 6,
     "pairs_detected": [
       "WTZR-WTZZ",
       "ZIM2-ZIMM",
-      "WAB2-ZIMM",
       "PADO-VEN1",
       "BRUX-REDU",
       "GRAS-IENG",
       "BRUX-WSRT"
     ],
-    "slope_vs_baseline_spearman": -0.04761904761904763,
+    "slope_vs_baseline_spearman": 0.3333333333333334,
+    "n_stable_under_refinement": 1,
+    "stable_pairs": [
+      "BRUX-REDU"
+    ],
+    "unstable_pairs": [
+      "WTZR-WTZZ",
+      "ZIM2-ZIMM",
+      "WAB2-ZIMM",
+      "PADO-VEN1",
+      "BRUX-DLF1",
+      "GRAS-IENG",
+      "BRUX-WSRT"
+    ],
+    "slope_vs_baseline_spearman_stable_only": null,
+    "stability_note": "a coefficient that moves with the resolution of the nuisance model is a leak from that nuisance, not a measurement; only stable pairs are interpretable",
     "holonomy_signature": "flux scales with enclosed loop area, so |slope| must grow with baseline; rho > 0.6 with detections is the signature",
     "conclusion": "estimator has power; no holonomy above the multipath-modelled floor"
   }

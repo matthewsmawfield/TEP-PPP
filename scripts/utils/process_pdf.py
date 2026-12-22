@@ -244,6 +244,27 @@ def build_metadata_dict(meta):
     # Format creation date for PDF
     date_parts = meta['date'].split('-')
     creation_date = f"{date_parts[0]}:{date_parts[1]}:{date_parts[2]} 00:00:00" if len(date_parts) == 3 else meta['date']
+
+    # The modify date must not duplicate the frozen first-release date: for a
+    # versioned series that misrepresents every revision after v0.1.  Read the
+    # current version's last-updated date from VERSION.json when present,
+    # searching upward because the citation metadata can resolve to site/
+    # while VERSION.json lives at the project root.
+    modify_date = creation_date
+    try:
+        import json as _json
+        pd = meta.get('project_dir')
+        if pd:
+            for cand in [pd, *pd.parents]:
+                vj = cand / 'VERSION.json'
+                if vj.exists():
+                    lu = str(_json.loads(vj.read_text()).get('last_updated', ''))
+                    lp = lu.split('-')
+                    if len(lp) == 3:
+                        modify_date = f"{lp[0]}:{lp[1]}:{lp[2]} 00:00:00"
+                    break
+    except Exception:
+        pass
     
     # Build subject/abstract
     subject = meta['abstract'][:2000] if meta['abstract'] else f"TEP manuscript: {meta['title']}"
@@ -274,7 +295,7 @@ def build_metadata_dict(meta):
         
         # Dates
         'CreationDate': creation_date,
-        'ModifyDate': creation_date,
+        'ModifyDate': modify_date,
     }
     
     # XMP Dublin Core

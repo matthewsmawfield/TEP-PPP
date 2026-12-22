@@ -1,0 +1,38 @@
+  running 7 day(s) across 7 workers
+  DOY 100: phase Gram from DOY 99: 11/13 stations, mean_phase_cos=0.831
+  DOY 106: phase Gram from DOY 105: 11/13 stations, mean_phase_cos=0.884
+  DOY 105: phase Gram from DOY 104: 11/13 stations, mean_phase_cos=0.896
+  DOY 103: phase Gram from DOY 102: 11/13 stations, mean_phase_cos=0.912
+  DOY 106: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 100: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 106: precise kriging: 10/10 stations with precise clocks
+  DOY 100: precise kriging: 10/10 stations with precise clocks
+  DOY 105: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 106: 10 stations with full-sky clocks (event_days=-3.0)
+  DOY 100: 10 stations with full-sky clocks (event_days=3.0)
+  DOY 105: precise kriging: 10/10 stations with precise clocks
+  DOY 105: 10 stations with full-sky clocks (event_days=-2.0)
+  DOY 101: phase Gram from DOY 100: 11/13 stations, mean_phase_cos=0.930
+  DOY 104: phase Gram from DOY 103: 11/13 stations, mean_phase_cos=0.961
+  DOY 102: phase Gram from DOY 101: 11/13 stations, mean_phase_cos=0.864
+  DOY 103: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 103: precise kriging: 10/10 stations with precise clocks
+  DOY 103: 10 stations with full-sky clocks (event_days=0.0)
+  DOY 101: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 101: precise kriging: 10/10 stations with precise clocks
+  DOY 104: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 101: 10 stations with full-sky clocks (event_days=2.0)
+  DOY 104: precise kriging: 10/10 stations with precise clocks
+  DOY 104: 10 stations with full-sky clocks (event_days=-1.0)
+  DOY 102: dense-only mode: 10 phase Gram stations (median nearest ref ~130 km)
+  DOY 102: precise kriging: 10/10 stations with precise clocks
+  DOY 102: 10 stations with full-sky clocks (event_days=1.0)
+  DOY 101: complete, checkpoint saved
+  DOY 100: complete, checkpoint saved
+  DOY 102: complete, checkpoint saved
+  DOY 105: complete, checkpoint saved
+  DOY 106: complete, checkpoint saved
+  DOY 104: complete, checkpoint saved
+  DOY 103: complete, checkpoint saved
+Summary: TEP vs best conventional (k=4/5/6): median n/a, n/a positive cells, k=3 TEP availability n/a (conventional n/a)
+saved /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/results/outputs/step_48_stress_clocks.json

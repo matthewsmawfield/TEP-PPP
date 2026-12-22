@@ -1,0 +1,107 @@
+{
+  "status": "exploratory, same 2024 DOY 100-106 development days (5-min grid sampling)",
+  "n_active_gps_sat_pco": 31,
+  "gps_sat_if_pco_z_range_m": [
+    0.5755900000000002,
+    1.9650132030914556
+  ],
+  "no_antex_1h": {
+    "use_antex_pco_pcv": false,
+    "horizon_s": 3600,
+    "n_common_all": 1279,
+    "n_common_quartz": 396,
+    "arms": {
+      "pers": {
+        "clock_rms_m": 0.8031361011848507,
+        "pos_3d_rms_m": 3.9355557481465766,
+        "quartz_pos_3d_rms_m": 4.072809505916221
+      },
+      "ar1": {
+        "clock_rms_m": 0.802855254589757,
+        "pos_3d_rms_m": 3.93688497461954,
+        "quartz_pos_3d_rms_m": 4.119555755309103
+      },
+      "phase_level": {
+        "clock_rms_m": 0.8454283117280027,
+        "pos_3d_rms_m": 3.96741951144854,
+        "quartz_pos_3d_rms_m": 4.178127413604927
+      },
+      "phase_ar1_innov": {
+        "clock_rms_m": 0.8278375422395645,
+        "pos_3d_rms_m": 3.9558519639660408,
+        "quartz_pos_3d_rms_m": 4.148432906161243
+      },
+      "phase_ar1_gated": {
+        "clock_rms_m": 0.8067299412380436,
+        "pos_3d_rms_m": 3.9417633622732344,
+        "quartz_pos_3d_rms_m": 4.128912498947125
+      }
+    }
+  },
+  "antex_1h": {
+    "use_antex_pco_pcv": true,
+    "horizon_s": 3600,
+    "n_common_all": 1279,
+    "n_common_quartz": 396,
+    "arms": {
+      "pers": {
+        "clock_rms_m": 0.7902815303547505,
+        "pos_3d_rms_m": 3.353067875140587,
+        "quartz_pos_3d_rms_m": 3.518946806392538
+      },
+      "ar1": {
+        "clock_rms_m": 0.7894476055775602,
+        "pos_3d_rms_m": 3.3528393156675795,
+        "quartz_pos_3d_rms_m": 3.553618401417627
+      },
+      "phase_level": {
+        "clock_rms_m": 0.8405374483474446,
+        "pos_3d_rms_m": 3.3782009559631287,
+        "quartz_pos_3d_rms_m": 3.5995553826762965
+      },
+      "phase_ar1_innov": {
+        "clock_rms_m": 0.8229463627960664,
+        "pos_3d_rms_m": 3.367753464019067,
+        "quartz_pos_3d_rms_m": 3.578023486080392
+      },
+      "phase_ar1_gated": {
+        "clock_rms_m": 0.7954370264743926,
+        "pos_3d_rms_m": 3.356897092764973,
+        "quartz_pos_3d_rms_m": 3.5620055803454327
+      }
+    }
+  },
+  "antex_4h": {
+    "use_antex_pco_pcv": true,
+    "horizon_s": 14400,
+    "n_common_all": 5504,
+    "n_common_quartz": 1653,
+    "arms": {
+      "pers": {
+        "clock_rms_m": 2.4102363116796175,
+        "pos_3d_rms_m": 4.53531216428924,
+        "quartz_pos_3d_rms_m": 4.625269503837151
+      },
+      "ar1": {
+        "clock_rms_m": 2.4138173443497073,
+        "pos_3d_rms_m": 4.5353280603806105,
+        "quartz_pos_3d_rms_m": 4.672939436656174
+      },
+      "phase_level": {
+        "clock_rms_m": 2.4528650491762414,
+        "pos_3d_rms_m": 4.551678117465379,
+        "quartz_pos_3d_rms_m": 4.655423069333407
+      },
+      "phase_ar1_innov": {
+        "clock_rms_m": 2.439828368514793,
+        "pos_3d_rms_m": 4.53982020908731,
+        "quartz_pos_3d_rms_m": 4.640479094528659
+      },
+      "phase_ar1_gated": {
+        "clock_rms_m": 2.402498789809778,
+        "pos_3d_rms_m": 4.521941839435719,
+        "quartz_pos_3d_rms_m": 4.660428984632103
+      }
+    }
+  }
+}

@@ -65,6 +65,7 @@ from __future__ import annotations
 import sys
 import json
 import glob
+import gzip
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -159,12 +160,15 @@ def antenna_info(rnx):
 
 
 def pcv_correction(atx, typ, dneu, e_neu, zen_deg):
-    """Ionosphere-free antenna phase-centre correction (metres).
+    """Ionosphere-free antenna phase-centre range offset dant_if (metres),
+    following RTKLIB rtkcmn.c:antmodel / rtkpos.c:zdres_sat:
 
-    The measurement refers to the frequency-dependent phase centre; the
-    coordinates refer to the marker.  Without this, the residual carries an
-    elevation/azimuth-dependent, ANTENNA-MODEL-specific term -- exactly the
-    signature that would otherwise be mistaken for synchronization curvature.
+        dant_f = -(dneu + pco_f) . e_neu + pcv_f(zen)
+        L_marker = L_IF - dant_if
+
+    Because e_neu points from receiver marker toward satellite, displacing the
+    phase centre by +off shortens the geometric range by off . e_neu, so
+    dant_if must carry -off . e_neu + pcv(zen) when subtracted from L_IF.
     """
     tot = 0.0
     for freq, w in (("G01", A_IF), ("G02", B_IF)):
@@ -173,7 +177,7 @@ def pcv_correction(atx, typ, dneu, e_neu, zen_deg):
             return None
         pco, zen, pcv = ent
         off = dneu + pco
-        d = float(np.dot(off, e_neu)) - float(np.interp(zen_deg, zen, pcv))
+        d = -float(np.dot(off, e_neu)) + float(np.interp(zen_deg, zen, pcv))
         tot += w * d
     return tot
 
@@ -270,18 +274,229 @@ def sat_geom(dense, prn, sod, rx):
     return rng, e, el, wm, az, gfac, e_neu, 90.0 - el
 
 
-def load_station(site, doy):
+_SINEX_CACHE = {}
+_RAW_STATION_CACHE = {}
+_ANCHORED_PPP_CACHE = {}
+_ALL_HOLONOMY_DOYS = (100, 101, 102, 103, 104, 105, 106)
+
+
+def ecef_to_llh(xyz):
+    """WGS-84 / GRS-80 ECEF (m) -> (lat_rad, lon_rad, h_ellip_m)."""
+    x, y, z = float(xyz[0]), float(xyz[1]), float(xyz[2])
+    a = 6378137.0
+    f = 1.0 / 298.257223563
+    e2 = f * (2.0 - f)
+    lon = float(np.arctan2(y, x))
+    p = float(np.hypot(x, y))
+    lat = float(np.arctan2(z, p * (1.0 - e2)))
+    h = 0.0
+    for _ in range(5):
+        N = a / np.sqrt(1.0 - e2 * np.sin(lat) ** 2)
+        h = p / max(np.cos(lat), 1e-12) - N
+        lat = float(np.arctan2(z, p * (1.0 - e2 * N / (N + h))))
+    N = a / np.sqrt(1.0 - e2 * np.sin(lat) ** 2)
+    h = p / max(np.cos(lat), 1e-12) - N
+    return lat, lon, float(h)
+
+
+def saastamoinen_zhd(xyz):
+    """A-priori Saastamoinen zenith hydrostatic delay (metres) from station ECEF."""
+    lat, _, h_m = ecef_to_llh(xyz)
+    p_hpa = 1013.25 * (1.0 - 2.2557e-5 * max(min(h_m, 10000.0), -200.0)) ** 5.2568
+    f_lat = 1.0 - 0.00266 * np.cos(2.0 * lat) - 0.00028e-3 * h_m
+    return float(0.0022768 * p_hpa / f_lat)
+
+
+def load_sinex_coords(doy):
+    """Daily IGS20 SINEX station marker coordinates {SITE: np.ndarray([X, Y, Z])}."""
+    if doy in _SINEX_CACHE:
+        return _SINEX_CACHE[doy]
+    snx = ROOT / f"data/rinex/snx/IGS0OPSSNX_{YEAR}{doy:03d}0000_01D_01D_SOL.SNX.gz"
+    coords = {}
+    if snx.exists():
+        in_est = False
+        with gzip.open(snx, "rt", errors="replace") as fh:
+            for ln in fh:
+                if ln.startswith("+SOLUTION/ESTIMATE"):
+                    in_est = True
+                    continue
+                if ln.startswith("-SOLUTION/ESTIMATE"):
+                    break
+                if in_est and not ln.startswith("*"):
+                    parts = ln.split()
+                    if len(parts) >= 9 and parts[1] in ("STAX", "STAY", "STAZ"):
+                        coords.setdefault(parts[2].upper(), {})[parts[1]] = float(parts[8])
+    out = {k: np.array([v["STAX"], v["STAY"], v["STAZ"]], dtype=float)
+           for k, v in coords.items() if len(v) == 3}
+    _SINEX_CACHE[doy] = out
+    return out
+
+
+def _load_raw_station(site, doy):
+    k = (site, doy)
+    if k in _RAW_STATION_CACHE:
+        return _RAW_STATION_CACHE[k]
     f = glob.glob(str(ROOT / f"data/rinex/obs/{YEAR}/{doy:03d}/{site}*.crx.gz"))
     if not f:
+        _RAW_STATION_CACHE[k] = None
         return None
     rnx = dyn._decompress_crx(Path(f[0]), WORK / f"{site}_{doy}")
     if rnx is None:
+        _RAW_STATION_CACHE[k] = None
         return None
     xyz = dyn._rinex_header_xyz(rnx)
     if xyz is None:
+        _RAW_STATION_CACHE[k] = None
         return None
     typ, dneu = antenna_info(rnx)
-    return read_phase(rnx), xyz, typ, dneu
+    res = (read_phase(rnx), xyz, typ, dneu)
+    _RAW_STATION_CACHE[k] = res
+    return res
+
+
+def _solve_single_station_ppp_sd(site):
+    """Single-station between-satellite single-difference static carrier-phase
+    PPP coordinate solve across DOY 100-106.  Uses ONLY one station's
+    observations (b = 0 identically, so zero enclosed loop area S enters the
+    coordinate estimate)."""
+    d0 = None
+    for d in _ALL_HOLONOMY_DOYS:
+        d0 = _load_raw_station(site, d)
+        if d0 is not None:
+            break
+    if d0 is None:
+        return None
+    x = d0[1].copy()
+    atx = load_atx()
+    for _ in range(2):
+        zhd = saastamoinen_zhd(x)
+        rows_y, rows_e, rows_w, rows_arc = [], [], [], []
+        for d in _ALL_HOLONOMY_DOYS:
+            da = _load_raw_station(site, d)
+            dense = grid_for(d)
+            if da is None or dense is None:
+                continue
+            oa, _, ta_, na_ = da
+            t0, dt, G = dense
+            by_pair = {}
+            for s in sorted(oa)[::EPOCH_STRIDE]:
+                geo = {}
+                for p in sorted(oa[s]):
+                    if p not in G:
+                        continue
+                    ga = sat_geom(dense, p, s, x)
+                    if ga is None or ga[2] < ELEV_MIN:
+                        continue
+                    P, V, CLK = G[p]
+                    tau = ga[0] / C
+                    kf = (s - tau - t0) / dt
+                    ki = int(kf)
+                    fr = kf - ki
+                    if ki < 0 or ki + 1 >= len(CLK):
+                        continue
+                    dts = float(CLK[ki] * (1.0 - fr) + CLK[ki + 1] * fr)
+                    ps = P[ki] * (1.0 - fr) + P[ki + 1] * fr
+                    vs = V[ki] * (1.0 - fr) + V[ki + 1] * fr
+                    drel = -2.0 * float(np.dot(ps, vs)) / C
+                    geo[p] = (ga, dts * C + drel)
+                if len(geo) < 4:
+                    continue
+                ref = max(geo, key=lambda p_: geo[p_][0][2])
+                gar, clkr = geo[ref]
+                car = pcv_correction(atx, ta_, na_, gar[6], gar[7]) or 0.0
+                lr = oa[s][ref] - car - zhd * gar[3] + clkr - gar[0]
+                for p, (ga, clkp) in geo.items():
+                    if p == ref:
+                        continue
+                    ca = pcv_correction(atx, ta_, na_, ga[6], ga[7]) or 0.0
+                    lp = oa[s][p] - ca - zhd * ga[3] + clkp - ga[0]
+                    by_pair.setdefault((d, p, ref), []).append((
+                        s, lp - lr, -(ga[1] - gar[1]), ga[3] - gar[3],
+                        ga[5] * np.cos(ga[4]) - gar[5] * np.cos(gar[4]),
+                        ga[5] * np.sin(ga[4]) - gar[5] * np.sin(gar[4]),
+                    ))
+            for (d_k, p, ref), v in by_pair.items():
+                v.sort(key=lambda r: r[0])
+                sod = np.array([r[0] for r in v], float)
+                sd = np.array([r[1] for r in v], float)
+                brk = (set(np.where(np.diff(sod) > 400)[0])
+                       | set(np.where(np.abs(np.diff(sd)) > 0.08)[0]))
+                for k_seg, sg in enumerate(np.split(np.arange(len(v)), sorted(q + 1 for q in brk))):
+                    if len(sg) < MIN_ARC:
+                        continue
+                    seg = sd[sg]
+                    if not np.isfinite(seg).all() or np.std(seg - np.median(seg)) > 0.5:
+                        continue
+                    aid = f"{d_k}_{p}_{ref}_{k_seg}"
+                    for idx in sg:
+                        r = v[idx]
+                        rows_y.append(r[1])
+                        rows_e.append(r[2])
+                        rows_w.append((d_k, r[3], r[4], r[5]))
+                        rows_arc.append(aid)
+        if len(rows_y) < 200:
+            break
+        y = np.array(rows_y, float)
+        E = np.array(rows_e, float)
+        days = sorted({w[0] for w in rows_w})
+        didx = {d: i for i, d in enumerate(days)}
+        T = np.zeros((len(y), 3 * len(days)), float)
+        for i, (dk, wm, gn, ge) in enumerate(rows_w):
+            j = 3 * didx[dk]
+            T[i, j:j + 3] = [wm, gn, ge]
+        arcs = np.array(rows_arc)
+        for aid in np.unique(arcs):
+            sel = arcs == aid
+            y[sel] -= y[sel].mean()
+            E[sel] -= E[sel].mean(axis=0)
+            T[sel] -= T[sel].mean(axis=0)
+        sol, _, _, _ = np.linalg.lstsq(np.hstack([E, T]), y, rcond=None)
+        x = x + sol[:3]
+    return x
+
+
+def resolve_precise_xyz(site, doy, hdr_xyz):
+    """Return mm-accurate IGS20 marker ECEF coordinates for `site` on `doy`.
+    Uses daily IGS0OPSSNX SINEX directly where present (11 of 12 stations), and
+    for regional EUREF stations absent from global IGS SINEX (e.g. VEN1) anchors
+    the loop-free single-station PPP static coordinate difference to the nearest
+    IGS20 SINEX reference station (PADO) so common satellite-CoM offsets cancel
+    without using any two-station double-difference loop observable."""
+    snx = load_sinex_coords(doy)
+    if site in snx:
+        return snx[site].copy()
+    for d_alt in _ALL_HOLONOMY_DOYS:
+        snx_alt = load_sinex_coords(d_alt)
+        if site in snx_alt:
+            return snx_alt[site].copy()
+    if site in _ANCHORED_PPP_CACHE:
+        return _ANCHORED_PPP_CACHE[site].copy()
+    anchor = "PADO"
+    snx_ref = None
+    for d_alt in (doy,) + _ALL_HOLONOMY_DOYS:
+        c = load_sinex_coords(d_alt)
+        if anchor in c:
+            snx_ref = c[anchor]
+            break
+    xp_site = _solve_single_station_ppp_sd(site)
+    xp_ref = _solve_single_station_ppp_sd(anchor) if snx_ref is not None else None
+    if snx_ref is not None and xp_site is not None and xp_ref is not None:
+        xyz = snx_ref + (xp_site - xp_ref)
+    elif xp_site is not None:
+        xyz = xp_site
+    else:
+        xyz = hdr_xyz.copy()
+    _ANCHORED_PPP_CACHE[site] = xyz
+    return xyz.copy()
+
+
+def load_station(site, doy):
+    raw = _load_raw_station(site, doy)
+    if raw is None:
+        return None
+    obs, hdr_xyz, typ, dneu = raw
+    xyz = resolve_precise_xyz(site, doy, hdr_xyz)
+    return obs, xyz, typ, dneu
 
 
 def grid_for(doy):
@@ -312,6 +527,7 @@ def pair_holonomy(a, b, doy, dense):
         return None
     oa, xa, ta_, na_ = da
     ob, xb, tb_, nb_ = db
+    zhda, zhdb = saastamoinen_zhd(xa), saastamoinen_zhd(xb)
     bvec = xb - xa
     blen = float(np.linalg.norm(bvec)) / 1000.0
     sods = sorted(set(oa) & set(ob))[::EPOCH_STRIDE]
@@ -342,7 +558,7 @@ def pair_holonomy(a, b, doy, dense):
         cbr = pcv_correction(ATX, tb_, nb_, gb_r[6], gb_r[7])
         if car is None or cbr is None:
             car = cbr = 0.0
-        sd_ref = ((oa[s][ref] - car) - (ob[s][ref] - cbr)) - (ga_r[0] - gb_r[0])
+        sd_ref = ((oa[s][ref] - car - zhda * ga_r[3]) - (ob[s][ref] - cbr - zhdb * gb_r[3])) - (ga_r[0] - gb_r[0])
         for p, (ga, gb) in geo.items():
             if p == ref:
                 continue
@@ -351,7 +567,7 @@ def pair_holonomy(a, b, doy, dense):
             if ca is None or cb is None:
                 n_nopcv[0] += 1
                 ca = cb = 0.0
-            sd = ((oa[s][p] - ca) - (ob[s][p] - cb)) - (ga[0] - gb[0])
+            sd = ((oa[s][p] - ca - zhda * ga[3]) - (ob[s][p] - cb - zhdb * gb[3])) - (ga[0] - gb[0])
             dd = sd - sd_ref
             # signed loop invariant: (e_k x e_ref) . baseline_unit
             T = float(np.dot(np.cross(ga[1], ga_r[1]), bvec / max(np.linalg.norm(bvec), 1e-9)))

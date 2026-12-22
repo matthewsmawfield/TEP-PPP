@@ -23,6 +23,7 @@ answer to first order (sub-mm for a metre-level residual).
 from __future__ import annotations
 
 import gzip
+import math
 import subprocess
 from pathlib import Path
 
@@ -240,6 +241,28 @@ def sat_clock(clk, prn, t):
 
 
 # --------------------------------------------------------------- geometry
+def receiver_frame(ecef):
+    """WGS84 latitude (rad), ellipsoid height (m) and local up vector.
+
+    Use ellipsoid height as the pressure-model proxy in the absence of
+    meteorological or geoid data. A spherical radius gives kilometre-scale
+    errors even for a receiver near sea level.
+    """
+    x, y, z = ecef
+    a = 6378137.
+    f = 1. / 298.257223563
+    b = a * (1. - f)
+    e2 = f * (2. - f)
+    rho = math.hypot(x, y)
+    theta = math.atan2(z*a, rho*b)
+    lat = math.atan2(z + b * e2/(1.-e2) * math.sin(theta)**3,
+                     rho - a * e2 * math.cos(theta)**3)
+    sn, cs = math.sin(lat), math.cos(lat)
+    h = rho*cs + z*sn - a*math.sqrt(1.-e2*sn*sn)
+    lon = math.atan2(y, x)
+    return lat, h, np.array([cs*math.cos(lon), cs*math.sin(lon), sn])
+
+
 def _tropo_dry(el_rad, lat_rad, h_m):
     """Saastamoinen dry delay with a simple mapping (good to ~cm at el>10 deg)."""
     # Keep failed/nonlinear trial iterates outside the standard-atmosphere
@@ -256,9 +279,7 @@ def prefit(obs_epoch, sp3, clk, truth_ecef, sod):
     """Return list of (prn, los_unit(3), elev_deg, residual_m) for GPS sats
     with a valid dual-frequency code and orbit at this epoch."""
     r_rx = np.asarray(truth_ecef, float)
-    lon = np.arctan2(r_rx[1], r_rx[0])
-    lat = np.arctan2(r_rx[2], np.hypot(r_rx[0], r_rx[1]))
-    h = np.linalg.norm(r_rx) - 6371000.0
+    lat, h, up = receiver_frame(r_rx)
     out = []
     for prn, (c1, c2) in obs_epoch.items():
         p_if = IF_A * c1 + IF_B * c2
@@ -284,7 +305,6 @@ def prefit(obs_epoch, sp3, clk, truth_ecef, sod):
         if dts is None:
             continue
         los = (ps_rx - r_rx) / rng
-        up = r_rx / np.linalg.norm(r_rx)
         el = np.arcsin(np.clip(np.dot(los, up), -1.0, 1.0))
         if el < np.radians(5.0):
             continue
@@ -329,16 +349,19 @@ def _lagrange_vec(t, tt, yy, order=10):
     res = np.empty_like(t)
     n = len(tt)
     eff_order = min(order, n)  # handle satellites with few epochs
-    for m in range(len(t)):
-        j = np.searchsorted(tt, t[m])
-        lo = max(0, min(j - eff_order // 2, n - eff_order))
-        xs, ys = tt[lo:lo + eff_order], yy[lo:lo + eff_order]
-        L = np.ones(eff_order)
-        for i in range(eff_order):
-            for k in range(eff_order):
-                if k != i:
-                    L[i] *= (t[m] - xs[k]) / (xs[i] - xs[k])
-        res[m] = ys @ L
+    starts = np.clip(np.searchsorted(tt, t) - eff_order//2, 0, n-eff_order)
+    for lo in np.unique(starts):
+        mask = starts == lo
+        xs, ys = tt[lo:lo+eff_order], yy[lo:lo+eff_order]
+        values = t[mask, None]
+        weights = np.ones((len(values), eff_order))
+        for k in range(eff_order):
+            denom = xs - xs[k]
+            denom[k] = 1.
+            factor = (values - xs[k]) / denom
+            factor[:, k] = 1.
+            weights *= factor
+        res[mask] = weights @ ys
     return res
 
 
@@ -346,9 +369,7 @@ def prefit_fast(obs_epoch, grid, truth_ecef, sod):
     """Same output as prefit() but using the dense pre-interpolated grid."""
     t0, dt, G = grid
     r_rx = np.asarray(truth_ecef, float)
-    lon = np.arctan2(r_rx[1], r_rx[0])
-    lat = np.arctan2(r_rx[2], np.hypot(r_rx[0], r_rx[1]))
-    h = np.linalg.norm(r_rx) - 6371000.0
+    lat, h, up = receiver_frame(r_rx)
     out = []
     for prn, (c1, c2) in obs_epoch.items():
         if prn not in G:
@@ -361,7 +382,7 @@ def prefit_fast(obs_epoch, grid, truth_ecef, sod):
         ps_rx = None
         for _ in range(3):
             k = (sod - tau - t0) / dt
-            ki = int(k)
+            ki = math.floor(k)
             if ki < 0 or ki + 1 >= len(P):
                 ps_rx = None
                 break
@@ -378,12 +399,11 @@ def prefit_fast(obs_epoch, grid, truth_ecef, sod):
         if ps_rx is None:
             continue
         kk = (sod - tau - t0) / dt
-        ki = int(kk); fr = kk - ki
+        ki = math.floor(kk); fr = kk - ki
         if ki < 0 or ki + 1 >= len(D):
             continue
         dts = D[ki] * (1 - fr) + D[ki + 1] * fr
         los = (ps_rx - r_rx) / rng
-        up = r_rx / np.linalg.norm(r_rx)
         el = np.arcsin(np.clip(np.dot(los, up), -1.0, 1.0))
         if el < np.radians(5.0):
             continue
@@ -408,9 +428,7 @@ def prefit_fast_if(obs_epoch: dict, grid: tuple, truth_ecef: np.ndarray,
     """
     t0, dt, G = grid
     r_rx = np.asarray(truth_ecef, float)
-    lon = np.arctan2(r_rx[1], r_rx[0])
-    lat = np.arctan2(r_rx[2], np.hypot(r_rx[0], r_rx[1]))
-    h = np.linalg.norm(r_rx) - 6371000.0
+    lat, h, up = receiver_frame(r_rx)
     out = []
     for prn, p_if in obs_epoch.items():
         if prn not in G:
@@ -422,7 +440,7 @@ def prefit_fast_if(obs_epoch: dict, grid: tuple, truth_ecef: np.ndarray,
         ps_rx = None
         for _ in range(3):
             k = (sod - tau - t0) / dt
-            ki = int(k)
+            ki = math.floor(k)
             if ki < 0 or ki + 1 >= len(P):
                 ps_rx = None
                 break
@@ -439,12 +457,11 @@ def prefit_fast_if(obs_epoch: dict, grid: tuple, truth_ecef: np.ndarray,
         if ps_rx is None:
             continue
         kk = (sod - tau - t0) / dt
-        ki = int(kk); fr = kk - ki
+        ki = math.floor(kk); fr = kk - ki
         if ki < 0 or ki + 1 >= len(D):
             continue
         dts = D[ki] * (1 - fr) + D[ki + 1] * fr
         los = (ps_rx - r_rx) / rng
-        up = r_rx / np.linalg.norm(r_rx)
         el = np.arcsin(np.clip(np.dot(los, up), -1.0, 1.0))
         if el < np.radians(elev_mask_deg):
             continue
@@ -470,9 +487,7 @@ def pseudorange_model(rx_ecef, prn, grid, sod):
     rnorm = float(np.linalg.norm(r_rx))
     if not np.all(np.isfinite(r_rx)) or not (5.5e6 <= rnorm <= 7.5e6):
         return None, None, None, None, False
-    lon = np.arctan2(r_rx[1], r_rx[0])
-    lat = np.arctan2(r_rx[2], np.hypot(r_rx[0], r_rx[1]))
-    h = rnorm - 6371000.0
+    lat, h, up = receiver_frame(r_rx)
     t0, dt, G = grid
     if prn not in G:
         return None, None, None, None, False
@@ -483,7 +498,7 @@ def pseudorange_model(rx_ecef, prn, grid, sod):
         k = (sod - tau - t0) / dt
         if not np.isfinite(k):
             return None, None, None, None, False
-        ki = int(k)
+        ki = math.floor(k)
         if ki < 0 or ki + 1 >= len(P):
             ps_rx = None
             break
@@ -500,12 +515,11 @@ def pseudorange_model(rx_ecef, prn, grid, sod):
     if ps_rx is None:
         return None, None, None, None, False
     kk = (sod - tau - t0) / dt
-    ki = int(kk); fr = kk - ki
+    ki = math.floor(kk); fr = kk - ki
     if ki < 0 or ki + 1 >= len(D):
         return None, None, None, None, False
     dts = D[ki] * (1 - fr) + D[ki + 1] * fr
     los = (ps_rx - r_rx) / rng
-    up = r_rx / (np.linalg.norm(r_rx) + 1e-9)
     el = np.arcsin(np.clip(np.dot(los, up), -1.0, 1.0))
     if el < np.radians(5.0):
         return None, None, None, None, False
@@ -598,20 +612,27 @@ def solve_spp_nonlinear(obs, grid, sod, init_pos, clock=None, zwd=None,
     soft_clk = clock is not None and clock_sigma is not None
     est_zwd = zwd is None
 
-    def _build(only_select=False):
+    active_obs = list(obs)
+
+    def _build():
+        nonlocal active_obs
         recs = []
-        for prn, p_if in obs:
+        for prn, p_if in active_obs:
             p_pred, los, wet_map, el, ok = pseudorange_model(rx, prn, grid, sod)
             if not ok or el < elev_mask or not np.isfinite(p_if):
                 continue
-            recs.append((prn, p_if, los, wet_map, el))
+            recs.append((prn, p_if, los, wet_map, el, p_pred))
         if not recs:
             return None
         recs.sort(key=lambda r: -r[4])
         if k is not None and k < len(recs):
             recs = recs[:k]
-        if only_select:
-            return recs
+        if k is not None:
+            if len(recs) < k:
+                return None
+            # A change in the estimated elevation ordering cannot introduce
+            # an extra range into a k-satellite outage.
+            active_obs = [(r[0], r[1]) for r in recs]
         # form design and residual
         n_obs = len(recs)
         # columns: [dx, dy, dz, dclk?, dzwd?]
@@ -622,8 +643,7 @@ def solve_spp_nonlinear(obs, grid, sod, init_pos, clock=None, zwd=None,
             col_names.append("dzwd")
         n_state = len(col_names)
         A_rows, b_rows, w_rows = [], [], []
-        for prn, p_if, los, wet_map, el in recs:
-            p_pred, _, _, _, _ = pseudorange_model(rx, prn, grid, sod)
+        for prn, p_if, los, wet_map, el, p_pred in recs:
             # residual: observation - prediction - current clock - current zwd*wet
             row = np.zeros(n_state)
             # f(x+dx,clk+dclk,zwd+dzwd) ~= f(x,clk,zwd) + (-los).dx + dclk + wet_map dzwd

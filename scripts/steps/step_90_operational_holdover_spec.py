@@ -279,8 +279,8 @@ def main():
             f"(vs {tcxo_1h:.0f} ns free-running, {ocxo_1h:.0f} ns for a $300 OCXO) "
             f"and {h8['network_aided_TE_rms_ns']:.0f} ns at 8 h "
             f"(vs {tcxo_8h:.0f} ns free-running, {rb_8h:.0f} ns for a $2,000 Rubidium). "
-            f"The TEP-aided TCXO outperforms the $300 OCXO at every duration beyond 30 min "
-            f"and approaches the $2,000 Rubidium beyond 2 h, at marginal cost zero."
+            f"The TEP-aided TCXO falls below nominal datasheet drift of the $300 OCXO from 10 min onward "
+            f"and the $2,000 Rubidium standard from 30 min onward, at marginal cost zero."
         )
 
     # ── Assemble output ──────────────────────────────────────────────────

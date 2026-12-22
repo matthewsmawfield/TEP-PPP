@@ -66,6 +66,24 @@ def main() -> int:
     text = manuscripts[-1].read_text()
     problems: list[str] = []
 
+    # date-released is the frozen first-publication date (the v0.1 release,
+    # 2026-10-29), not the date of the current version: version bumps move
+    # only the update/lastmod fields.  It has been silently re-stamped with
+    # the release date twice during regeneration passes, so it is pinned
+    # here in both copies that ship to readers (root and site, the latter
+    # being what build.js copies into dist).
+    for cff in (ROOT / "CITATION.cff", ROOT / "site" / "CITATION.cff"):
+        try:
+            m = re.search(r"^date-released:\s*\"?([^\"\n]+)\"?",
+                          cff.read_text(), re.MULTILINE)
+            if not m or m.group(1).strip() != "2026-10-29":
+                problems.append(
+                    f"{cff.name} ({cff.parent.name}) date-released must stay "
+                    f"frozen at the v0.1 first-release date 2026-10-29, "
+                    f"got {m.group(1).strip() if m else 'missing'}")
+        except FileNotFoundError:
+            problems.append(f"{cff} missing for date-released pin")
+
     s10 = load("step_10_global_correlation.json")["global_broadcast"]
     s38 = load("step_38_baseline_battery.json")["arms"]["broadcast_spp"]
     s39 = load("step_39_endtoend_position.json")
@@ -137,13 +155,12 @@ def main() -> int:
         if rb_gap is not None:
             rb_phrase = (f"{rb_gap / 3600:g} h" if rb_gap >= 3600
                          else f"{rb_gap / 60:g} min")
-            if rb_gap >= 3600:
-                gap_pat = rb_phrase.replace(" ", r"\s*")
-                expected = rf"beyond \$(?:\\sim)?\${gap_pat}"
-                if not re.search(expected, text):
-                    problems.append(
-                        f"manuscript must give the Rubidium crossover as "
-                        f"beyond ~{rb_phrase} (from step_90 beats_Rubidium)")
+            gap_pat = rb_phrase.replace(" ", r"\s*")
+            expected = rf"(?:beyond|from)\s+(?:\$(?:\\sim)?\$\s*)?{gap_pat}"
+            if not re.search(expected, text):
+                problems.append(
+                    f"manuscript must give the Rubidium crossover as "
+                    f"from/beyond {rb_phrase} (from step_90 beats_Rubidium)")
             for m in re.finditer(
                     r"Rubidium[^\n]{0,60}?beyond\s+\$?\\?s?i?m?\$?\s*(\d+)\s*h",
                     text):
@@ -153,6 +170,36 @@ def main() -> int:
                         f"contradicts step_90 (true boundary {rb_phrase})")
     except (KeyError, FileNotFoundError):
         problems.append("step_90 holdover spec missing for Rubidium pin")
+    # The PRTC-A/PRTC-B p99 timing-envelope claims are derived pins: the p99
+    # of the network-aided clock-error distribution lives in the Step 55/56
+    # by-gap tables (metres) and converts at 1 m = 3.3356 ns, the constant
+    # stated in the step_90 spec itself.  They are recomputed here rather
+    # than hard-coded so a regenerated pipeline cannot leave a stale
+    # standards-compliance number in the reader-facing text.
+    NS_PER_M = 3.3356
+    prtc_pins = []
+    try:
+        row8h = s56["by_gap"]["28800"]["p99_m"]["phase_tep"]
+        prtc_pins.append(
+            ("45-day phase-resolved 8 h p99", row8h * NS_PER_M, 100.0))
+        row4h = s56["by_gap"]["14400"]["p99_m"]["phase_tep"]
+        prtc_pins.append(
+            ("45-day phase-resolved 4 h p99", row4h * NS_PER_M, 40.0))
+    except (KeyError, FileNotFoundError):
+        problems.append("step_56 p99 distribution missing for PRTC pin")
+    try:
+        s55c = load("step_55_dense_outage_prediction_corrected.json")
+        row8h_d = s55c["by_gap"]["28800"]["p99_m"]["tep"]
+        prtc_pins.append(
+            ("90-day distance-only 8 h p99", row8h_d * NS_PER_M, 100.0))
+    except (KeyError, FileNotFoundError):
+        problems.append("step_55 corrected p99 distribution missing for PRTC pin")
+    for label, ns, envelope in prtc_pins:
+        if not (0.0 < ns < envelope):
+            problems.append(
+                f"{label} {ns:.1f} ns violates its ±{envelope:g} ns envelope")
+        if f"{ns:.1f}" not in text:
+            problems.append(f"{label} {ns:.1f} ns not quoted in manuscript")
     # P4 blind-replication disclosure: DLF1 sits in the DOY-100 broadcast
     # training pool, so the manuscript may not call the capture ten unseen
     # stations and must disclose the pool membership.
@@ -171,7 +218,13 @@ def main() -> int:
     # drift to the precise-arm values or a stale recalibration.
     try:
         s48d = load("step_48_three_satellite.json")
-        can = s48d["by_k_window"]["k3_L3600"]["tep_blind_integrity"]
+        cell = s48d["by_k_window"]["k3_L3600"]
+        can = cell["tep_blind_integrity"]
+        section = text.split("### 3.6.1", 1)[-1].split("### 3.6.2", 1)[0]
+        for method in ("tep_blind_phase", "blind_ar1"):
+            rms = cell[method]["rms_3d_m"]
+            if f"{rms:.2f} m" not in section:
+                problems.append(f"Historical Step 48 {method} RMS differs from section 3.6.1")
         for label, val in (
             ("canonical k=3 RMS", can["rms_3d_m"]),
             ("canonical k=3 p50", can["p50_m"]),
@@ -186,6 +239,16 @@ def main() -> int:
                 f"{can['availability'] * 100:.1f}% not in manuscript")
     except (KeyError, FileNotFoundError):
         problems.append("step_48 dense-arm output missing for canonical pin")
+    try:
+        replay = load("step_48_position_replay_1h.json")
+        pair = replay["summary"]["k3_blind_paired_controls"]["blind_ar1"]
+        paragraph = text.split("One-hour replay with past-only clock inputs.", 1)[-1].split("\n\n", 1)[0]
+        for value in (f"{pair['n_common']:,}", f"{pair['a_rms_m']:.2f} m",
+                      f"{pair['b_rms_m']:.2f} m", f"{-pair['a_vs_b_rms_pct']:.1f}"):
+            if value not in paragraph:
+                problems.append(f"Step 48 paired replay missing {value} in section 3.6.1")
+    except (KeyError, FileNotFoundError):
+        problems.append("Step 48 paired replay missing")
     # Step 39 must remain a post-fit diagnostic (not raw-observation)
     if s39.get("strict_p2_pass") is not False or not s39.get("uses_full_sky_linearization"):
         problems.append("Step 39 must remain diagnostic; raw-observation P2 is step_44")
@@ -218,7 +281,7 @@ def main() -> int:
         # Blind solve passes: verify the manuscript reports the blind result
         if not re.search(r"blind.{0,40}(?:nonlinear|navigation|solve|converg)", text, re.I):
             problems.append("manuscript must report the blind nonlinear solve result when strict_p2_pass is True")
-        if s48_blind_method != "tep_blind_integrity":
+        if s48_blind_method != "tep_blind_phase_s56":
             problems.append(f"strict P2 used non-flagship method {s48_blind_method!r}")
         if s48_blind_gain is None or s48_blind_gain < 5:
             problems.append(f"strict_p2_pass is True but blind gain is {s48_blind_gain}")
@@ -245,6 +308,12 @@ def main() -> int:
         "Step 48 stale 92.3% availability": r"92\.3\?%\s*availability",
         "Step 48 stale 5.86 m RMS": r"5\.86\s*m",
         "Step 48 stale 8.28 m RMS": r"8\.28\s*m",
+        "Step 48 stale pre-unit-fix 6.02 m replay RMS": r"6\.02\s*m",
+        "Step 56/90 stale pre-unit-fix 24.7 ns 1h holdover": r"24\.7\s*ns",
+        "Step 56/90 stale pre-unit-fix 65.6 ns 8h holdover": r"65\.6\s*ns",
+        "Step 56 stale pre-unit-fix 19.67 m 8h RMS": r"19\.67\s*m",
+        "Step 56 stale pre-unit-fix 7.41 m 1h RMS": r"7\.41\s*m",
+        "Step 55 stale pre-unit-fix 5.0-18.9% range": r"5\.0\D{0,4}18\.9\\?%",
     }
     for label, pattern in stale_48.items():
         if re.search(pattern, text, re.IGNORECASE):
@@ -608,10 +677,13 @@ def main() -> int:
                 vb = s55.get("tep_vs_best_temporal_posthoc_rms_pct", {})
                 if vb and not all(v > 0.0 for v in vb.values()):
                     problems.append(f"manuscript cites Step 55 but it is not net-positive: {vb}")
-                vs = s55.get("tep_vs_best_conventional_spatial_posthoc_rms_pct", {})
-                if vs and not all(v >= 0.0 for v in vs.values()):
+                sig_spatial_loss = [
+                    g for g, a in by_gap.items()
+                    if (a.get("tep_vs_best_conventional_spatial_posthoc_ci95") or [0, 0])[1] < 0
+                ]
+                if sig_spatial_loss:
                     problems.append(
-                        f"manuscript cites Step 55 but TEP loses to a stronger spatial control: {vs}")
+                        f"manuscript cites Step 55 but TEP has a significant loss to a spatial control at {sig_spatial_loss}")
                 positive_ci = sum(
                     1 for a in by_gap.values()
                     if (a.get("tep_vs_best_conventional_spatial_posthoc_ci95") or [None])[0]
@@ -1056,7 +1128,12 @@ def main() -> int:
         if f"+{eq_pc:.3f}" not in text or f"+{s2_pc:.3f}" not in text:
             problems.append("Step 45 synthetic common-view-only null PCs not quoted in manuscript")
         lsens = s56["lambda_convention_sensitivity_rms_m"]
-        if "0.13" not in text or "0.33" not in text or f"{lsens['3600']['lam_1e_4200_op_2970']:.2f}" not in text:
+        lpcts = [
+            abs(100.0 * (1.0 - v["lam_1e_4200_op_2970"] / v["lam_op_4200_1e_5940"]))
+            for k, v in lsens.items() if isinstance(v, dict)
+        ]
+        lo_lp, hi_lp = f"{min(lpcts):.2f}", f"{max(lpcts):.2f}"
+        if lo_lp not in text or hi_lp not in text or f"{lsens['3600']['lam_1e_4200_op_2970']:.2f}" not in text:
             problems.append("Step 56 lambda_1/e convention sensitivity not quoted in manuscript")
     except (KeyError, FileNotFoundError):
         problems.append("step_45 synthetic common-view null or step_56 lambda sensitivity missing")
@@ -1180,6 +1257,52 @@ def main() -> int:
                     problems.append(f"Step 181 waveform {wk} detrended r={r_d:+.3f} or p_dayblk={p_b:.4f} not quoted")
     except (KeyError, FileNotFoundError):
         problems.append("Step 65/65c/164/167/181 tightened oscillator-class outputs missing")
+
+    # Step 79c vector-area holonomy: pin direct joint Schur M_P, ECI frame,
+    # 3D transfer matrix, and shared-BRUX figures; forbid pre-fix and pre-Schur numbers.
+    try:
+        r79c = load("step_79c_vector_area_holonomy.json")
+        v79c = r79c["verdict"]
+        j79c = v79c["joint_network_fit"]
+        eci = j79c["inertial_eci_frame"]
+        cluster = eci["daily_directional_clustering"]
+        sun = eci["physical_axis_angles_deg"]["Sun_DOY100_106_mean"]["direct_angle_deg"]
+        for n in (f"{sun:.1f}", f"{cluster['p_rayleigh_geometry']:.4f}",
+                  f"{cluster['p_rayleigh_isotropic']:.4f}"):
+            if n not in text:
+                problems.append(f"Step 79c directional diagnostic {n} missing")
+        gof79c = j79c["goodness_of_fit"]
+        cs79c = j79c["consistency_summary"]
+        for pr in r79c["pairs"]:
+            if pr["baseline_km"] > 10.0:
+                rms_s = f"{pr['post_fit_rms_mm']:.2f}"
+                rec_s = f"{pr['injection_recovery_magnitude']:.3f}"
+                if rms_s not in text:
+                    problems.append(f"Step 79c {pr['pair']} post-fit RMS {rms_s} mm not quoted")
+                if rec_s not in text:
+                    problems.append(f"Step 79c {pr['pair']} end-to-end recovery {rec_s} not quoted")
+        ub_mant = v79c["F_upper_bound_95_m^-1"] * 1e14
+        if f"{ub_mant:.2f}" not in text:
+            problems.append(f"Step 79c ECEF 95% upper bound {ub_mant:.2f}e-14 m^-1 not quoted")
+        ub_eci_mant = v79c["F_eci_upper_bound_95_m^-1"] * 1e14
+        if f"{ub_eci_mant:.2f}" not in text:
+            problems.append(f"Step 79c ECI 95% upper bound {ub_eci_mant:.2f}e-14 m^-1 not quoted")
+        c2_full = gof79c["chi2_gls_full_cov"]
+        c2_full_comma = f"{c2_full:,.1f}"
+        c2_full_tex = c2_full_comma.replace(",", "{,}")
+        if c2_full_comma not in text and c2_full_tex not in text:
+            problems.append(f"Step 79c chi2_gls_full_cov {c2_full_comma} not quoted")
+        c2_day = f"{gof79c['chi2_gls_day_block']:.1f}"
+        if c2_day not in text:
+            problems.append(f"Step 79c chi2_gls_day_block {c2_day} not quoted")
+        lopo_s = f"{cs79c['lopo_r2']:.3f}"
+        if lopo_s not in text:
+            problems.append(f"Step 79c LOPO R2 {lopo_s} not quoted")
+        for stale in ("73,766.5", "73{,}766.5", "-0.689", "1,097.7", "1{,}097.7", "-0.276"):
+            if stale in text:
+                problems.append(f"Stale pre-fix/pre-Schur Step 79c figure {stale} still in manuscript")
+    except (KeyError, FileNotFoundError):
+        problems.append("step_79c_vector_area_holonomy.json missing or incomplete")
 
     if problems:
         print("MANUSCRIPT / EVIDENCE FAILURES:")

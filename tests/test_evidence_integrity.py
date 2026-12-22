@@ -943,7 +943,8 @@ def test_step88_manuscript_rows_match_all_four_subsets():
     text = sorted(root.glob("B33-TEP-PPP-*.md"))[-1].read_text()
     seasons = json.loads((root / "results/outputs/step_88_per_station_breakdown.json").read_text())["seasonal_stability"]
     assert check_step88_rows(text, seasons) == []
-    assert "Step 88 Q2 1 h / 4 h" in check_step88_rows(text.replace("+37.1%", "+36.1%"), seasons)[0]
+    q2_1h = f"+{seasons['Q2']['3600']['tep_vs_pers_pct']:.1f}%"
+    assert "Step 88 Q2 1 h / 4 h" in check_step88_rows(text.replace(q2_1h, "+99.9%"), seasons)[0]
 
 
 def test_evidence_ledger_verification_does_not_rewrite_release():

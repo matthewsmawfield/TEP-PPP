@@ -89,6 +89,9 @@ def _load_clock_type_map():
     """Load the clock type for each station from the metadata file."""
     meta_path = PROJECT_ROOT / "data" / "meta" / "optimal_100_metadata.json"
     if not meta_path.exists():
+        meta_path = (PROJECT_ROOT.parent / "TEP-GNSS-RINEX"
+                     / "data" / "processed" / "optimal_100_metadata.json")
+    if not meta_path.exists():
         return {}
     d = json.load(open(meta_path))
     stations = d.get("stations", {})
@@ -289,7 +292,7 @@ def run():
             if name not in type_map:
                 continue
             ct = type_map[name]
-            y = sdata["resid"].astype(float)
+            y = sdata["resid"].astype(float) * 0.299792458  # ns -> m
             t_times = sdata["t"]
             good = np.isfinite(y)
             if good.mean() < 0.9:

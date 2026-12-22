@@ -1,8 +1,8 @@
 {
   "name": "tep-ppp-site",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Temporal Equivalence Principle: Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging",
-  "comment": "Package version matches manuscript version v0.7 (Pune)",
+  "comment": "Package version matches manuscript version v0.8 (Pune)",
   "main": "index.html",
   "scripts": {
     "dev": "node dev-server.js",

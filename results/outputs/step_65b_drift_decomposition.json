@@ -1,7 +1,7 @@
 {
   "step": 65,
   "title": "Drift decomposition: the clock drift IS the TEP field",
-  "timestamp": "2026-09-27T07:56:53.277173+00:00",
+  "timestamp": "2026-12-22T13:10:44.594846+00:00",
   "n_days": 30,
   "n_stations": 18,
   "bands": [
@@ -15,9 +15,9 @@
       "QUARTZ": {
         "n_stations": 8,
         "rms_m": {
-          "median": 4.0867656267974075,
-          "p25": 2.425416072344908,
-          "p75": 5.0141808931487
+          "median": 1.2251815132553183,
+          "p25": 0.7271214464329292,
+          "p75": 1.4853140664895714
         },
         "spatial_correlation": {
           "lambda_km": null,
@@ -29,13 +29,13 @@
       "ATOMIC": {
         "n_stations": 10,
         "rms_m": {
-          "median": 1.0807055964200192,
-          "p25": 0.9781170725334092,
-          "p75": 1.9468841248645803
+          "median": 0.3232294241371996,
+          "p25": 0.29309349126154705,
+          "p75": 0.5836611775810524
         },
         "spatial_correlation": {
-          "lambda_km": 2006.079793397032,
-          "r2": 0.017227488636219812
+          "lambda_km": 2006.0797933977253,
+          "r2": 0.017227488636204047
         },
         "predictable_fraction": 0.0,
         "predictable_r2": 0.0
@@ -43,13 +43,13 @@
       "ALL": {
         "n_stations": 18,
         "rms_m": {
-          "median": 1.6697543707152989,
-          "p25": 0.9781170725334092,
-          "p75": 4.233187478263984
+          "median": 0.5005797673503496,
+          "p25": 0.29309349126154705,
+          "p75": 1.2690776800374703
         },
         "spatial_correlation": {
-          "lambda_km": 12498.833574361413,
-          "r2": 0.3798955860258326
+          "lambda_km": 12498.833574361777,
+          "r2": 0.37989558602581674
         },
         "predictable_fraction": 0.0,
         "predictable_r2": 0.0
@@ -59,9 +59,9 @@
       "QUARTZ": {
         "n_stations": 8,
         "rms_m": {
-          "median": 5.768879245026279,
-          "p25": 4.805730921124997,
-          "p75": 6.4057850581869396
+          "median": 1.7294664897989929,
+          "p25": 1.4407218861865205,
+          "p75": 1.9178157764401433
         },
         "spatial_correlation": {
           "lambda_km": null,
@@ -73,9 +73,9 @@
       "ATOMIC": {
         "n_stations": 10,
         "rms_m": {
-          "median": 4.816422297666334,
-          "p25": 4.780592729741946,
-          "p75": 4.974789312694425
+          "median": 1.4434204335747953,
+          "p25": 1.4324622343685856,
+          "p75": 1.4898561806776773
         },
         "spatial_correlation": {
           "lambda_km": null,
@@ -87,13 +87,13 @@
       "ALL": {
         "n_stations": 18,
         "rms_m": {
-          "median": 4.869689444672785,
-          "p25": 4.780592729741946,
-          "p75": 5.401216971640312
+          "median": 1.459896169182353,
+          "p25": 1.4324622343685856,
+          "p75": 1.619244113081269
         },
         "spatial_correlation": {
-          "lambda_km": 2678.572298010613,
-          "r2": 0.6333278765272801
+          "lambda_km": 2678.5722980106075,
+          "r2": 0.6333278765272821
         },
         "predictable_fraction": 0.0,
         "predictable_r2": 0.0
@@ -103,9 +103,9 @@
       "QUARTZ": {
         "n_stations": 8,
         "rms_m": {
-          "median": 2.238434373565566,
-          "p25": 2.0031134366553944,
-          "p75": 2.5062847328620235
+          "median": 0.6708996607303257,
+          "p25": 0.6005183011844828,
+          "p75": 0.7520351704205879
         },
         "spatial_correlation": {
           "lambda_km": null,
@@ -117,9 +117,9 @@
       "ATOMIC": {
         "n_stations": 10,
         "rms_m": {
-          "median": 2.461393767078343,
-          "p25": 2.282393769530966,
-          "p75": 2.950626756234807
+          "median": 0.7388374902701212,
+          "p25": 0.6842444386980455,
+          "p75": 0.8845756484176739
         },
         "spatial_correlation": {
           "lambda_km": null,
@@ -131,13 +131,13 @@
       "ALL": {
         "n_stations": 18,
         "rms_m": {
-          "median": 2.3557990203300667,
-          "p25": 2.2217898808195065,
-          "p75": 2.9135102330536666
+          "median": 0.7062507792782873,
+          "p25": 0.6660758499260858,
+          "p75": 0.8754581230791695
         },
         "spatial_correlation": {
-          "lambda_km": 19379.5579198815,
-          "r2": 0.0009583714150295242
+          "lambda_km": 19379.557919885407,
+          "r2": 0.0009583714150290801
         },
         "predictable_fraction": 0.0,
         "predictable_r2": 0.0
@@ -147,9 +147,9 @@
       "QUARTZ": {
         "n_stations": 8,
         "rms_m": {
-          "median": 6.069685866697039,
-          "p25": 5.308830054557381,
-          "p75": 6.748606898187071
+          "median": 1.8196460463459165,
+          "p25": 1.591547212105482,
+          "p75": 2.0231814512851187
         },
         "spatial_correlation": {
           "lambda_km": null,
@@ -161,9 +161,9 @@
       "ATOMIC": {
         "n_stations": 10,
         "rms_m": {
-          "median": 5.582116680964551,
-          "p25": 5.386996313643213,
-          "p75": 5.776389882570574
+          "median": 1.673476481623314,
+          "p25": 1.6145282929345062,
+          "p75": 1.731718122290882
         },
         "spatial_correlation": {
           "lambda_km": null,
@@ -175,13 +175,13 @@
       "ALL": {
         "n_stations": 18,
         "rms_m": {
-          "median": 5.669651118540802,
-          "p25": 5.350813452351547,
-          "p75": 6.033543118702859
+          "median": 1.6997186458395115,
+          "p25": 1.6041335181328638,
+          "p75": 1.8088311355019222
         },
         "spatial_correlation": {
-          "lambda_km": 2582.5471400695073,
-          "r2": 0.6424625186509421
+          "lambda_km": 2582.5471400695037,
+          "r2": 0.6424625186509441
         },
         "predictable_fraction": 0.0,
         "predictable_r2": 0.0
@@ -189,68 +189,68 @@
     }
   },
   "drift_is_tep": {
-    "lf_lambda_atomic_km": 2006.079793397032,
-    "lf_lambda_all_km": 12498.833574361413,
-    "mf_lambda_km": 2678.572298010613,
+    "lf_lambda_atomic_km": 2006.0797933977253,
+    "lf_lambda_all_km": 12498.833574361777,
+    "mf_lambda_km": 2678.5722980106075,
     "lf_predictable_fraction": 0.0,
     "mf_predictable_fraction": 0.0,
     "interpretation": "The LF 'drift' on atomic clocks yields lambda=2006 km (R\u00b2=0.017). The fit is weak (R\u00b2 < 0.1), so the spatial correlation is not statistically resolved. On 24h arcs the LF band (< 10 \u00b5Hz) contains no resolvable non-DC Fourier modes, so this is a trend-amplitude comparison, not a resolved oscillatory measurement. The ALL-group lambda is larger because the ALL-group correlation is dominated by the quartz subgroup, which has higher LF amplitude."
   },
   "screening_analysis": {
     "quartz_rms_m": {
-      "LF": 4.0867656267974075,
-      "MF": 5.768879245026279,
-      "HF": 2.238434373565566,
-      "FULL": 6.069685866697039
+      "LF": 1.2251815132553183,
+      "MF": 1.7294664897989929,
+      "HF": 0.6708996607303257,
+      "FULL": 1.8196460463459165
     },
     "atomic_rms_m": {
-      "LF": 1.0807055964200192,
-      "MF": 4.816422297666334,
-      "HF": 2.461393767078343,
-      "FULL": 5.582116680964551
+      "LF": 0.3232294241371996,
+      "MF": 1.4434204335747953,
+      "HF": 0.7388374902701212,
+      "FULL": 1.673476481623314
     },
     "screening_factor": {
-      "LF": 3.781571632769703,
-      "MF": 1.197751959545041,
-      "HF": 0.909417421749049,
-      "FULL": 1.0873448574436175
+      "LF": 3.7904393033700785,
+      "MF": 1.1981723755397946,
+      "HF": 0.9080476688927124,
+      "FULL": 1.087344857443598
     },
     "loo_screening_factor": {
       "LF": {
-        "min": 3.5105970917816336,
-        "max": 4.052546173757773,
-        "median": 3.782387709389849,
+        "min": 3.5188293353151905,
+        "max": 4.062049271424965,
+        "median": 3.791543853888977,
         "n_loo": 18
       },
       "MF": {
-        "min": 1.127186127219967,
-        "max": 1.268317791870115,
-        "median": 1.1977710984320245,
+        "min": 1.1275817743096432,
+        "max": 1.2687629767699462,
+        "median": 1.1981950457835862,
         "n_loo": 18
       },
       "HF": {
-        "min": 0.8848479214143173,
-        "max": 0.935390329008578,
-        "median": 0.9094174217490492,
+        "min": 0.8821150728844926,
+        "max": 0.9355511906180273,
+        "median": 0.9080476688927124,
         "n_loo": 18
       },
       "FULL": {
-        "min": 1.0335925314118533,
-        "max": 1.1410971834753818,
-        "median": 1.0875080164194504,
+        "min": 1.033592531411835,
+        "max": 1.1410971834753612,
+        "median": 1.0875080164194306,
         "n_loo": 18
       }
     },
-    "lf_screening_factor": 3.781571632769703,
-    "mf_screening_factor": 1.197751959545041,
-    "hf_screening_factor": 0.909417421749049,
+    "lf_screening_factor": 3.7904393033700785,
+    "mf_screening_factor": 1.1981723755397946,
+    "hf_screening_factor": 0.9080476688927124,
     "interpretation": "Quartz clocks show 3.8x more LF amplitude than atomic clocks, but only 1.2x more MF amplitude and 0.9x more HF amplitude. The frequency-dependent screening pattern confirms the hypothesis: atomic transitions are partially isolated from the low-frequency TEP field (the 'drift'), while both clock types see the mid-frequency TEP field equally. The HF band shows no screening because it is true oscillator noise, not TEP signal. The 'good' atomic clocks are not better at measuring time \u2014 they are screened from the field.",
     "atomic_breakdown": {
       "H-MASER": {
-        "LF": 1.0648314695644419,
-        "MF": 4.835675190012799,
-        "HF": 2.3930484463508264,
-        "FULL": 5.513743125834738
+        "LF": 0.3177125174453532,
+        "MF": 1.4496989521647652,
+        "HF": 0.7171169974003537,
+        "FULL": 1.6529786054565898
       }
     }
   },
@@ -262,7 +262,7 @@
         "band": "MF",
         "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.10229470468671753
+        "r2": -0.10229470468671886
       },
       {
         "day": "2024252",
@@ -270,55 +270,55 @@
         "band": "FULL",
         "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.09001264286712218
+        "r2": -0.09001264286712196
       },
       {
         "day": "2024265",
         "approach": "detrended_MF",
         "band": "MF",
-        "n_stations": 18,
+        "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.10575567453106549
+        "r2": -0.11457248087539229
       },
       {
         "day": "2024265",
         "approach": "full_signal",
         "band": "FULL",
-        "n_stations": 18,
+        "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.0948450790120916
+        "r2": -0.10526928119096746
       },
       {
         "day": "2024277",
         "approach": "detrended_MF",
         "band": "MF",
-        "n_stations": 18,
+        "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.1267260163451811
+        "r2": -0.13056219572844707
       },
       {
         "day": "2024277",
         "approach": "full_signal",
         "band": "FULL",
-        "n_stations": 18,
+        "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.12642260591877896
+        "r2": -0.133689931918324
       },
       {
         "day": "2024290",
         "approach": "detrended_MF",
         "band": "MF",
-        "n_stations": 18,
+        "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.09341132862815571
+        "r2": -0.10123805822926646
       },
       {
         "day": "2024290",
         "approach": "full_signal",
         "band": "FULL",
-        "n_stations": 18,
+        "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.13105018437967497
+        "r2": -0.138159253778519
       },
       {
         "day": "2024303",
@@ -326,7 +326,7 @@
         "band": "MF",
         "n_stations": 18,
         "predictable_fraction": 0.0,
-        "r2": -0.1224575112788624
+        "r2": -0.12245751127886262
       },
       {
         "day": "2024303",
@@ -334,55 +334,55 @@
         "band": "FULL",
         "n_stations": 18,
         "predictable_fraction": 0.0,
-        "r2": -0.11412611527351002
+        "r2": -0.11412611527351468
       },
       {
         "day": "2024315",
         "approach": "detrended_MF",
         "band": "MF",
-        "n_stations": 18,
+        "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.12452445654525701
+        "r2": -0.13467653829369475
       },
       {
         "day": "2024315",
         "approach": "full_signal",
         "band": "FULL",
-        "n_stations": 18,
+        "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.12452379984654827
+        "r2": -0.13915527430538854
       },
       {
         "day": "2024328",
         "approach": "detrended_MF",
         "band": "MF",
-        "n_stations": 17,
+        "n_stations": 16,
         "predictable_fraction": 0.0,
-        "r2": -0.13367814816389645
+        "r2": -0.141128584304546
       },
       {
         "day": "2024328",
         "approach": "full_signal",
         "band": "FULL",
-        "n_stations": 17,
+        "n_stations": 16,
         "predictable_fraction": 0.0,
-        "r2": -0.1316716206580022
+        "r2": -0.14069798296571734
       },
       {
         "day": "2024340",
         "approach": "detrended_MF",
         "band": "MF",
-        "n_stations": 13,
+        "n_stations": 12,
         "predictable_fraction": 0.0,
-        "r2": -0.18128206702432892
+        "r2": -0.19975293515790726
       },
       {
         "day": "2024340",
         "approach": "full_signal",
         "band": "FULL",
-        "n_stations": 13,
+        "n_stations": 12,
         "predictable_fraction": 0.0,
-        "r2": -0.16262588585942694
+        "r2": -0.18374498073062373
       },
       {
         "day": "2024353",
@@ -390,7 +390,7 @@
         "band": "MF",
         "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.13400642254114126
+        "r2": -0.1340064225411417
       },
       {
         "day": "2024353",
@@ -398,7 +398,7 @@
         "band": "FULL",
         "n_stations": 17,
         "predictable_fraction": 0.0,
-        "r2": -0.13636725888594037
+        "r2": -0.1363672588859366
       },
       {
         "day": "2024366",
@@ -406,7 +406,7 @@
         "band": "MF",
         "n_stations": 16,
         "predictable_fraction": 0.0,
-        "r2": -0.10385508058616821
+        "r2": -0.10385508058616488
       },
       {
         "day": "2024366",
@@ -414,18 +414,18 @@
         "band": "FULL",
         "n_stations": 16,
         "predictable_fraction": 0.0,
-        "r2": -0.09517653595532782
+        "r2": -0.09517653595534159
       }
     ],
     "interpretation": "Insufficient data for spatiotemporal comparison."
   },
   "headline": {
-    "lf_lambda_atomic_km": 2006.079793397032,
-    "lf_lambda_all_km": 12498.833574361413,
-    "mf_lambda_km": 2678.572298010613,
-    "lf_screening_factor": 3.781571632769703,
-    "mf_screening_factor": 1.197751959545041,
-    "hf_screening_factor": 0.909417421749049,
+    "lf_lambda_atomic_km": 2006.0797933977253,
+    "lf_lambda_all_km": 12498.833574361777,
+    "mf_lambda_km": 2678.5722980106075,
+    "lf_screening_factor": 3.7904393033700785,
+    "mf_screening_factor": 1.1981723755397946,
+    "hf_screening_factor": 0.9080476688927124,
     "drift_is_tep": false,
     "screening_confirmed": true,
     "interpretation": "Partial evidence for the drift-is-TEP and screening hypotheses; see per-band breakdown."

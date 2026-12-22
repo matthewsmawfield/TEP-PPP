@@ -1,0 +1,212 @@
+{
+  "checkpoint": "fd883020b0526b3e",
+  "by_day": {
+    "2024100": {
+      "n": 1816,
+      "rms_m": {
+        "blind_persistence": 4.338690240361172,
+        "blind_ar1": 4.3348242939318125,
+        "tep_blind_phase_s56": 4.550824192024817,
+        "tep_blind_held": 4.572499189656254,
+        "tep_blind_spp_innovation": 4.439109360302158,
+        "tep_blind_ivw_ar1": 4.330140272464367,
+        "tep_blind_phase_wide": 4.3915851600713385,
+        "tep_blind_phase_wide_s56": 4.3915851600713385,
+        "blind_knn": 4.405227587927474,
+        "blind_idw": 4.4056701671935565
+      },
+      "phase_beats_ar1_fraction": 0.3210352422907489,
+      "phase_beats_persistence_fraction": 0.28744493392070486
+    },
+    "2024101": {
+      "n": 1808,
+      "rms_m": {
+        "blind_persistence": 4.4215563819788635,
+        "blind_ar1": 4.32442039647084,
+        "tep_blind_phase_s56": 4.68773742425139,
+        "tep_blind_held": 4.697437075325308,
+        "tep_blind_spp_innovation": 4.522156789352678,
+        "tep_blind_ivw_ar1": 4.322405014256048,
+        "tep_blind_phase_wide": 4.569288406446776,
+        "tep_blind_phase_wide_s56": 4.569288406446776,
+        "blind_knn": 4.4608476284945935,
+        "blind_idw": 4.450886396894786
+      },
+      "phase_beats_ar1_fraction": 0.37389380530973454,
+      "phase_beats_persistence_fraction": 0.38329646017699115
+    },
+    "2024102": {
+      "n": 1783,
+      "rms_m": {
+        "blind_persistence": 4.3937454163816385,
+        "blind_ar1": 4.311156094877146,
+        "tep_blind_phase_s56": 4.633067283294321,
+        "tep_blind_held": 4.579362970103846,
+        "tep_blind_spp_innovation": 4.484511106373212,
+        "tep_blind_ivw_ar1": 4.313629107993334,
+        "tep_blind_phase_wide": 4.448506115674091,
+        "tep_blind_phase_wide_s56": 4.448506115674091,
+        "blind_knn": 4.448636844834759,
+        "blind_idw": 4.436947711393972
+      },
+      "phase_beats_ar1_fraction": 0.33763320246775097,
+      "phase_beats_persistence_fraction": 0.32585530005608526
+    },
+    "2024103": {
+      "n": 1779,
+      "rms_m": {
+        "blind_persistence": 4.271889712364647,
+        "blind_ar1": 4.207701081072256,
+        "tep_blind_phase_s56": 4.369098669074244,
+        "tep_blind_held": 4.327432453404322,
+        "tep_blind_spp_innovation": 4.287337517970115,
+        "tep_blind_ivw_ar1": 4.206185636270614,
+        "tep_blind_phase_wide": 4.3188805298199435,
+        "tep_blind_phase_wide_s56": 4.3188805298199435,
+        "blind_knn": 4.311165811523667,
+        "blind_idw": 4.31650018038149
+      },
+      "phase_beats_ar1_fraction": 0.3367060146149522,
+      "phase_beats_persistence_fraction": 0.3676222596964587
+    },
+    "2024104": {
+      "n": 1808,
+      "rms_m": {
+        "blind_persistence": 3.853666406408844,
+        "blind_ar1": 3.8104555211431994,
+        "tep_blind_phase_s56": 3.969973218495437,
+        "tep_blind_held": 4.0168344206386495,
+        "tep_blind_spp_innovation": 3.8535562519358,
+        "tep_blind_ivw_ar1": 3.811187516719143,
+        "tep_blind_phase_wide": 3.926597763215962,
+        "tep_blind_phase_wide_s56": 3.926597763215962,
+        "blind_knn": 3.9164940148376997,
+        "blind_idw": 3.9406681533013868
+      },
+      "phase_beats_ar1_fraction": 0.42146017699115046,
+      "phase_beats_persistence_fraction": 0.39767699115044247
+    },
+    "2024105": {
+      "n": 1840,
+      "rms_m": {
+        "blind_persistence": 3.26594302255469,
+        "blind_ar1": 3.2765385790500123,
+        "tep_blind_phase_s56": 3.2953212927112774,
+        "tep_blind_held": 3.31585699087705,
+        "tep_blind_spp_innovation": 3.260189156681056,
+        "tep_blind_ivw_ar1": 3.2683622919511683,
+        "tep_blind_phase_wide": 3.360015009871186,
+        "tep_blind_phase_wide_s56": 3.360015009871186,
+        "blind_knn": 3.372888538873894,
+        "blind_idw": 3.414280857195861
+      },
+      "phase_beats_ar1_fraction": 0.4842391304347826,
+      "phase_beats_persistence_fraction": 0.46956521739130436
+    },
+    "2024106": {
+      "n": 1896,
+      "rms_m": {
+        "blind_persistence": 4.013156551519794,
+        "blind_ar1": 3.2807356918915165,
+        "tep_blind_phase_s56": 4.140038899739387,
+        "tep_blind_held": 4.234852122174608,
+        "tep_blind_spp_innovation": 3.8689727802097726,
+        "tep_blind_ivw_ar1": 3.279312592811225,
+        "tep_blind_phase_wide": 4.063465535916418,
+        "tep_blind_phase_wide_s56": 4.063465535916418,
+        "blind_knn": 4.043396517683369,
+        "blind_idw": 4.06760098535242
+      },
+      "phase_beats_ar1_fraction": 0.3670886075949367,
+      "phase_beats_persistence_fraction": 0.38554852320675104
+    }
+  },
+  "positions": {
+    "n": 12730,
+    "rms_m": {
+      "blind_persistence": 4.09461485594741,
+      "blind_ar1": 3.953604507215223,
+      "tep_blind_phase_s56": 4.255631727872703,
+      "tep_blind_held": 4.268799833732201,
+      "tep_blind_spp_innovation": 4.1201862440859855,
+      "tep_blind_ivw_ar1": 3.9516574096946675,
+      "tep_blind_phase_wide": 4.168432382245759,
+      "tep_blind_phase_wide_s56": 4.168432382245759,
+      "blind_knn": 4.149912179376226,
+      "blind_idw": 4.159137762893866
+    },
+    "phase_beats_ar1_fraction": 0.3777690494893951,
+    "phase_beats_persistence_fraction": 0.37423409269442265
+  },
+  "clock": {
+    "n": 13062,
+    "rms_m": {
+      "persistence": 1.6419530229037682,
+      "ar1": 1.3988822577686966,
+      "tep_phase_gram": 2.0853185958029328,
+      "tep_blind_held": 2.096303522879677,
+      "tep_blind_spp_innovation": 1.5534942381002972,
+      "tep_ivw_ar1": 1.3956095663993906
+    },
+    "phase_beats_ar1_fraction": 0.3007196447710917,
+    "phase_beats_persistence_fraction": 0.30799265043638036
+  },
+  "start_2700": {
+    "n": 8066,
+    "rms_m": {
+      "blind_persistence": 4.553417976314926,
+      "blind_ar1": 4.363431650613614,
+      "tep_blind_phase_s56": 4.7658648392608045,
+      "tep_blind_held": 4.794247972018105,
+      "tep_blind_spp_innovation": 4.593557829624073,
+      "tep_blind_ivw_ar1": 4.363431650613614,
+      "tep_blind_phase_wide": 4.592525481084067,
+      "tep_blind_phase_wide_s56": 4.592525481084067,
+      "blind_knn": 4.589218716383678,
+      "blind_idw": 4.589893313036507
+    },
+    "phase_beats_ar1_fraction": 0.3377138606496405,
+    "phase_beats_persistence_fraction": 0.3187453508554426
+  },
+  "start_45900": {
+    "n": 4664,
+    "rms_m": {
+      "blind_persistence": 3.1470600364658674,
+      "blind_ar1": 3.120286818092435,
+      "tep_blind_phase_s56": 3.1858721306132654,
+      "tep_blind_held": 3.1602040606634643,
+      "tep_blind_spp_innovation": 3.137255017536714,
+      "tep_blind_ivw_ar1": 3.1135474593244674,
+      "tep_blind_phase_wide": 3.3091156653267793,
+      "tep_blind_phase_wide_s56": 3.3091156653267793,
+      "blind_knn": 3.2530397899263708,
+      "blind_idw": 3.2834105295417615
+    },
+    "phase_beats_ar1_fraction": 0.447041166380789,
+    "phase_beats_persistence_fraction": 0.47019725557461406
+  },
+  "ar1_blend": {
+    "n_identifiable": 13062,
+    "zero_fraction": 0.7363344051446945,
+    "mean_weight": 0.018238366608833205,
+    "p90_weight": 0.07493770870078215
+  },
+  "phase_correction": {
+    "rms_m": 1.114545928830549,
+    "correlation_with_required_change": -0.04399502592696075,
+    "squared_contribution_m2": 1.2422126274727512,
+    "cross_term_m2": 0.4103312891059243,
+    "excess_clock_mse_m2": 1.652543916578675,
+    "descriptive_least_squares_weight": -0.16516145466204626
+  },
+  "phase_3d_rms_excess_pct_day_bootstrap_95": {
+    "blind_persistence": [
+      2.6429006307574054,
+      5.035078487634143
+    ],
+    "blind_ar1": [
+      3.9426257378278873,
+      13.154194878502889
+    ]
+  }
+}

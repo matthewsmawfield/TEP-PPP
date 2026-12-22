@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-12T11:43:19.448219+00:00",
+  "generated": "2026-12-22T13:37:15.666169+00:00",
   "project": "TEP-PPP",
-  "version": "0.7",
+  "version": "0.8",
   "codename": "Pune",
   "files": {
     "results/figures/step_06_falsification.png": {
@@ -15,14 +15,14 @@
       "modified": "2026-10-30T14:37:30"
     },
     "results/figures/step_137_aperture_synthesis.png": {
-      "sha256": "58bbec6a648e63785b5a6456a4a4cfe67fb31ad2530c1ff6b184adc8437cb0bc",
-      "size_bytes": 433962,
-      "modified": "2026-09-07T00:01:25"
+      "sha256": "a622cfae13015c33087e8c1fe5085aaf910f36d84df742e0e5ad565f84ed0abb",
+      "size_bytes": 453743,
+      "modified": "2026-12-14T00:55:33"
     },
     "results/figures/step_137_aperture_synthesis_clean.png": {
-      "sha256": "0d1f3411534bc229803e5a81e624b13edc7994f76a24ceca3cf97907eadcb938",
-      "size_bytes": 416916,
-      "modified": "2026-10-29T22:24:39"
+      "sha256": "95bb6074c5a6e7a42d8b40c6f316c31bff0d7e46d5f11046a0a0b037b50e3e18",
+      "size_bytes": 167104,
+      "modified": "2026-12-14T00:55:33"
     },
     "results/figures/step_138_alien_clock_vertex.png": {
       "sha256": "216cb999fab76239b14fead142708bd088a313c1cb9a8b199184c84bf3d42762",
@@ -350,9 +350,9 @@
       "modified": "2026-09-06T22:49:25"
     },
     "results/outputs/step_137_aperture_synthesis.json": {
-      "sha256": "a3d8054dc525994925d6414d9b880a19522debf406ba7e95114c99471f4254e5",
-      "size_bytes": 23244,
-      "modified": "2026-09-07T00:01:24"
+      "sha256": "ad773b8f4eada9c31791f9c3452c06dd9187e2456195a3e2d9373aab47dc3109",
+      "size_bytes": 24159,
+      "modified": "2026-12-14T00:55:33"
     },
     "results/outputs/step_138_alien_clock_vertex.json": {
       "sha256": "b1e73b59e2025301f9779e220a7d6b019b5a91306da45762591e2865e8c309ec",
@@ -794,20 +794,120 @@
       "size_bytes": 18478,
       "modified": "2026-10-29T12:12:40"
     },
+    "results/outputs/step_45c_spatial_scale_transfer.json": {
+      "sha256": "d9875759f37a21b9423409002baa55d2f1d4d347c9e0b97f1e6c1989dea40201",
+      "size_bytes": 17049,
+      "modified": "2026-12-22T14:53:46"
+    },
     "results/outputs/step_47_continuous_azimuth_t2.json": {
       "sha256": "b951f3ba368cc1484ed9ac8d282bb788270cece15d3120149310c9a120c2ec9f",
       "size_bytes": 31977,
       "modified": "2026-09-01T22:36:01"
     },
+    "results/outputs/step_48_antex_innovation_audit.json": {
+      "sha256": "05798e3a07280c60c9f59b30b99a170cdbac3ed4f4c19ecb0cb9cef2340a3ed7",
+      "size_bytes": 3141,
+      "modified": "2026-12-22T16:06:29"
+    },
+    "results/outputs/step_48_clock_observable.json": {
+      "sha256": "220203d8cb8fde1e855c51097ec67d923aa641385f99a66e7ecfa23721aa3da4",
+      "size_bytes": 1412,
+      "modified": "2026-12-22T15:21:57"
+    },
+    "results/outputs/step_48_clock_only_20261219.json": {
+      "sha256": "6a11f22003306cc464e00f55b9372ac469eb686b7530eeb49a0cb33538e85737",
+      "size_bytes": 345945,
+      "modified": "2026-12-19T19:02:31"
+    },
+    "results/outputs/step_48_clock_transfer.json": {
+      "sha256": "65b720ab56aad15acc5065aac4dbe9f67574bcab8f972211380bf5ebfca0ecb9",
+      "size_bytes": 2268,
+      "modified": "2026-12-22T15:19:05"
+    },
+    "results/outputs/step_48_dense_network_experiment.json": {
+      "sha256": "62534b55cefc9397333f702bf80f6d0e4d1d9624d3dde4bda9c7ef9cf5136142",
+      "size_bytes": 541050,
+      "modified": "2026-12-18T23:51:42"
+    },
+    "results/outputs/step_48_geometry_audit.json": {
+      "sha256": "4c8128bc7dbfe67365339ea0f4f6c7a1185820673019bccfea015d6691ea665b",
+      "size_bytes": 1369,
+      "modified": "2026-12-22T15:39:42"
+    },
+    "results/outputs/step_48_geometry_replay.json": {
+      "sha256": "b36834120442e2cb0cc75948263d06217999a7d10558807c950538c98fe1093c",
+      "size_bytes": 129795,
+      "modified": "2026-12-22T15:38:07"
+    },
+    "results/outputs/step_48_origin_sweep_fixed.json": {
+      "sha256": "79de0053211faee9693afa889ec88a060460ee89d3dc834384f117478bda86bd",
+      "size_bytes": 15449,
+      "modified": "2026-12-22T15:38:46"
+    },
+    "results/outputs/step_48_origin_sweep_joint.json": {
+      "sha256": "fc541a6c203f85fbff5ee98bd90fd44b3aca104a886242ecf2afebfc346bd770",
+      "size_bytes": 15447,
+      "modified": "2026-12-22T15:38:43"
+    },
+    "results/outputs/step_48_paired_audit.json": {
+      "sha256": "8c74ad44780265f63094899b963567673f956cafd749fc097079e43131275731",
+      "size_bytes": 7654,
+      "modified": "2026-12-22T15:29:36"
+    },
+    "results/outputs/step_48_position_replay_1h.json": {
+      "sha256": "b36834120442e2cb0cc75948263d06217999a7d10558807c950538c98fe1093c",
+      "size_bytes": 129795,
+      "modified": "2026-12-22T16:07:00"
+    },
+    "results/outputs/step_48_position_replay_corrected.json": {
+      "sha256": "b997d7a3793299ca2420ff0f2a0101350ad6d6ba80a339e70c72fed4eedc28e0",
+      "size_bytes": 648781,
+      "modified": "2026-12-22T15:29:06"
+    },
+    "results/outputs/step_48_sparse_network_experiment.json": {
+      "sha256": "ae0690e06bc8b26fa735e3e70a58aec1292c6f1cfd59e2eb3457da1bed8f76d8",
+      "size_bytes": 550185,
+      "modified": "2026-12-19T15:06:53"
+    },
+    "results/outputs/step_48_spp_fixed_wet.json": {
+      "sha256": "738333c3a596be4b1eda06ebd78169fe2d2baab4a5ae9fdc6f860e13fdf46974",
+      "size_bytes": 3005,
+      "modified": "2026-12-22T15:25:40"
+    },
+    "results/outputs/step_48_spp_fixed_wet_geometry.json": {
+      "sha256": "0e7b60e21709f543427009ccc39dd5a27bd2763cb7c3e425c1a686ad358b3a26",
+      "size_bytes": 2997,
+      "modified": "2026-12-22T15:39:00"
+    },
+    "results/outputs/step_48_spp_replay.json": {
+      "sha256": "3cf075ac87f09ba7f7704131eb2a220ce5c298d4a741dbd783870b80618ed800",
+      "size_bytes": 2968,
+      "modified": "2026-12-22T15:23:10"
+    },
+    "results/outputs/step_48_spp_replay_geometry.json": {
+      "sha256": "429962fa3a304fa04e83304da37cedcdca2391655e2460d8c18075ce9e41b7a5",
+      "size_bytes": 2987,
+      "modified": "2026-12-22T15:39:00"
+    },
+    "results/outputs/step_48_stress_clocks.json": {
+      "sha256": "bcc3c30c89f3737a3f922500e27f6da1030244e607dce043b8170f3208e1c039",
+      "size_bytes": 287891,
+      "modified": "2026-12-19T16:56:46"
+    },
     "results/outputs/step_48_three_satellite.json": {
       "sha256": "7f55fdd8baaae338f0a011417289e4f0e14b628db3a0e1c14eccbd046630050d",
       "size_bytes": 284942,
-      "modified": "2026-11-02T01:53:00"
+      "modified": "2026-12-22T14:35:15"
     },
     "results/outputs/step_48_three_satellite_current.json": {
       "sha256": "9673e110d2b63203fa75300f43c90bf66269b7aeed807e796a87d5c0dddf596d",
       "size_bytes": 700828,
-      "modified": "2026-12-09T22:28:18"
+      "modified": "2026-12-18T23:51:42"
+    },
+    "results/outputs/step_48_three_satellite_current.v0.7-backup.json": {
+      "sha256": "9673e110d2b63203fa75300f43c90bf66269b7aeed807e796a87d5c0dddf596d",
+      "size_bytes": 700828,
+      "modified": "2026-12-16T15:21:52"
     },
     "results/outputs/step_48_three_satellite_precise.json": {
       "sha256": "682bff846461a7734147989e232a01893016c8c1e0970a3c6426f260adc24385",
@@ -840,19 +940,29 @@
       "modified": "2026-09-02T11:13:24"
     },
     "results/outputs/step_55_dense_outage_prediction.json": {
-      "sha256": "b6e212724decc2b9be4de9cf36aa458d867ed9f1115e2a6fccc525529af18505",
-      "size_bytes": 47797,
-      "modified": "2026-09-03T22:39:38"
+      "sha256": "5b21a6e15f943a7cbc4a53ba90efab18dc21deafb8547ff7f24555c13d07c78b",
+      "size_bytes": 44371,
+      "modified": "2026-12-22T16:07:00"
+    },
+    "results/outputs/step_55_dense_outage_prediction_corrected.json": {
+      "sha256": "5b21a6e15f943a7cbc4a53ba90efab18dc21deafb8547ff7f24555c13d07c78b",
+      "size_bytes": 44371,
+      "modified": "2026-12-22T15:20:03"
     },
     "results/outputs/step_55_dense_outage_prediction_legendre.json": {
-      "sha256": "4086cf7ab731c0bb78ec1b01f6b50d24d58373e4d9f09b5190010410fc998f6f",
-      "size_bytes": 38526,
-      "modified": "2026-09-03T21:09:49"
+      "sha256": "2e78ea1c56e34cf5f85609e27fd7ae86cbe6efc458e571cb66d1f865d88fb242",
+      "size_bytes": 44347,
+      "modified": "2026-12-22T16:12:16"
     },
     "results/outputs/step_56_phase_predictive_bridge.json": {
-      "sha256": "d3dc223978bc3aac0b62df97e731250b3e1712afcd02b9ba77a8f99a70169e22",
-      "size_bytes": 64241,
-      "modified": "2026-10-30T19:27:16"
+      "sha256": "671a4910b148d772683486726c22fb90a8f4abdbc370c6a7db5d31ea867a23bb",
+      "size_bytes": 55568,
+      "modified": "2026-12-22T16:07:00"
+    },
+    "results/outputs/step_56_phase_predictive_bridge_corrected.json": {
+      "sha256": "671a4910b148d772683486726c22fb90a8f4abdbc370c6a7db5d31ea867a23bb",
+      "size_bytes": 55568,
+      "modified": "2026-12-22T15:18:41"
     },
     "results/outputs/step_57_joint_estimator_sensitivity.json": {
       "sha256": "53560802a51ad52e88c9dc6f8654d2a451774a1d6e29db741af31bf1da8de8f5",
@@ -870,9 +980,9 @@
       "modified": "2026-09-02T13:36:18"
     },
     "results/outputs/step_60_operational_benefits.json": {
-      "sha256": "4898db7e18106bd5fa4f8c7490be70a5453a9a91c01520dd369d2658321ce9ec",
-      "size_bytes": 6887,
-      "modified": "2026-10-30T17:27:05"
+      "sha256": "d709e763196a6ed7a6637fa862859825a53b15ab630554df95739f449d5be1dd",
+      "size_bytes": 6926,
+      "modified": "2026-12-22T16:09:09"
     },
     "results/outputs/step_61_acquire_regional_cors.json": {
       "sha256": "4f748b2498a239d7265030e573a40f9c2f35aa4c2825ba5647d7f2b16ad0acb2",
@@ -895,19 +1005,19 @@
       "modified": "2026-09-03T22:39:38"
     },
     "results/outputs/step_65_oscillator_screening.json": {
-      "sha256": "3047b95aefda74a69bb8c3089108e1e00a8398268a1ad7da8d62294ef770b3f0",
-      "size_bytes": 4170,
-      "modified": "2026-11-01T18:29:41"
+      "sha256": "a8ae393465c471a61ef69a0e2bb9c0fe1063cdb069548a6e412b8851cf9928f7",
+      "size_bytes": 4183,
+      "modified": "2026-12-22T16:09:13"
     },
     "results/outputs/step_65b_drift_decomposition.json": {
-      "sha256": "716bacb512143d5ec4f8b4c03401203d2d07f405c2ac4a106e9fb368faaa5b0b",
-      "size_bytes": 12018,
-      "modified": "2026-09-27T10:56:53"
+      "sha256": "1051bac81f1e3f020fff7911d4c8ba146e21b0456528bf0af801badb52cf1b3f",
+      "size_bytes": 12063,
+      "modified": "2026-12-22T16:10:44"
     },
     "results/outputs/step_65c_oscillator_noise_null.json": {
-      "sha256": "4b53f2864c5550676acd6e5444443169b5c531d39a727a13566675927beda7c5",
-      "size_bytes": 17339,
-      "modified": "2026-11-01T18:52:03"
+      "sha256": "4c1afdbf14e553ba3320c407aa11173dcda3f57e7014adf341ad9860ed156b0c",
+      "size_bytes": 17367,
+      "modified": "2026-12-22T16:09:19"
     },
     "results/outputs/step_65d_coupling_covariates.json": {
       "sha256": "64bcc2b2d15e8162ea6e6b7741ef835db45fed406397d2a0a53a07338974fd3f",
@@ -920,14 +1030,14 @@
       "modified": "2026-09-02T17:17:51"
     },
     "results/outputs/step_68_synchronization_holonomy.json": {
-      "sha256": "0efd696b1c7972f48c35546d9437c2b373450f28353616679e599620c06b331b",
-      "size_bytes": 25162,
-      "modified": "2026-12-02T12:36:42"
+      "sha256": "6ff6d4648907adeb9e16f7420b7d8f8182050ddcf1ff99392d79bc3d956f52e9",
+      "size_bytes": 23755,
+      "modified": "2026-12-22T13:18:04"
     },
     "results/outputs/step_69_sidereal_multipath_separation.json": {
-      "sha256": "7262b2b6b5f6d2d2151cd44fbf7634485d9322a77c48566d906d81f583dd9dd6",
-      "size_bytes": 6123,
-      "modified": "2026-09-05T16:19:48"
+      "sha256": "9436c77a177028c4011f1b9faa1094d9bf087ca41ce41b2b6df6a619564585ae",
+      "size_bytes": 4747,
+      "modified": "2026-12-22T13:19:01"
     },
     "results/outputs/step_70_quartz_outage_clock.json": {
       "sha256": "06c7b9498f337556fb43897d89709472da02aec6966fbe7e74f2f9ec87c64271",
@@ -950,9 +1060,9 @@
       "modified": "2026-10-29T01:07:56"
     },
     "results/outputs/step_72b_sidereal_template_blindness.json": {
-      "sha256": "1eb35b260c2653a55b285b43a2db20c56738791138a8cb97fdac95a9d20d039e",
-      "size_bytes": 4131,
-      "modified": "2026-09-05T16:19:48"
+      "sha256": "6b967fa7fa6857c81f81ce785c47bd82a9480c6a5a5617fa983c72af922aeb83",
+      "size_bytes": 4122,
+      "modified": "2026-12-22T13:34:14"
     },
     "results/outputs/step_73_phase_anisotropy.json": {
       "sha256": "b20b78fff1cac852d0c158b40e18f8258591fd3ac8c3720344d620318fba4e89",
@@ -1010,9 +1120,9 @@
       "modified": "2026-09-05T16:19:48"
     },
     "results/outputs/step_79_azel_holonomy.json": {
-      "sha256": "3f17e1345bfaa7de7c6151e4d07f1d083148069bf24522beb7240da100a8e549",
-      "size_bytes": 2658,
-      "modified": "2026-12-02T12:36:42"
+      "sha256": "5a5d1cac8498bb8b034c9e4558569766907de3b6109fb1bb61a375eb06379a52",
+      "size_bytes": 6702,
+      "modified": "2026-12-22T13:37:51"
     },
     "results/outputs/step_79_azel_holonomy_el35.json": {
       "sha256": "7d95b29e67a6ff3009ec2c9e64071bb008daf1495e5691ccdb25d486c4380208",
@@ -1020,14 +1130,14 @@
       "modified": "2026-09-03T10:56:20"
     },
     "results/outputs/step_79b_oriented_flux.json": {
-      "sha256": "4f2e440677735fbe972012224ddf990f3bb0ed17e843f853a4dea4843fa059f9",
-      "size_bytes": 598,
-      "modified": "2026-11-02T02:31:26"
+      "sha256": "598b1e06808796628a3dd726fb6508016791fcf00b0a6086d2c2fd6711b5fcd4",
+      "size_bytes": 2317,
+      "modified": "2026-12-22T13:38:11"
     },
     "results/outputs/step_79c_vector_area_holonomy.json": {
-      "sha256": "f5d93405d4155178a4c009460d6b75ccdc5f44a97a03e67caead6a1185ce7cc1",
-      "size_bytes": 15061,
-      "modified": "2026-12-09T21:26:54"
+      "sha256": "15219c39a23455c8ef4482816bc6e9935cc79fe05211d07bc5b8612b3a91e9c3",
+      "size_bytes": 52601,
+      "modified": "2026-12-22T14:55:28"
     },
     "results/outputs/step_80_clock_field_localisation.json": {
       "sha256": "6cd19a70f777c2f051b87b291f9e50232251dceeb79df7e63db9f4cca63c4c91",
@@ -1070,9 +1180,9 @@
       "modified": "2026-09-03T11:23:58"
     },
     "results/outputs/step_85_network_density_robustness.json": {
-      "sha256": "d439d580c9bc4ae7dd49c7c7b2f754673b4629f3ab148ee98702e81eabe34d0c",
-      "size_bytes": 7258,
-      "modified": "2026-09-03T22:39:38"
+      "sha256": "f21095d37ecdad84a63b9dcac43a5a14680491e3dc0ea21c2fcb89f576a3b200",
+      "size_bytes": 7269,
+      "modified": "2026-12-22T16:09:33"
     },
     "results/outputs/step_86_angular_kernel_operational.json": {
       "sha256": "b3bf478d77994595e77136fc3d27cbfb774c4debabd6252c231450568130de97",
@@ -1080,14 +1190,14 @@
       "modified": "2026-09-03T11:55:14"
     },
     "results/outputs/step_87_prewindow_sensitivity.json": {
-      "sha256": "29e0332f5f24abeb26f990df43c72be3a6fd37c4ad39ecc9f989429e693f1207",
-      "size_bytes": 2165,
-      "modified": "2026-09-03T22:39:38"
+      "sha256": "ac92dc95f7249c34c3fed36d53cfe5f615150c0c04487d0536e4595fb7cf7d0d",
+      "size_bytes": 2166,
+      "modified": "2026-12-22T16:09:43"
     },
     "results/outputs/step_88_per_station_breakdown.json": {
-      "sha256": "22b1e30ba793b75e5465f2b561101097b579948efbd1b9319c632ce78e6f8a8b",
-      "size_bytes": 20074,
-      "modified": "2026-10-30T16:52:26"
+      "sha256": "436df97119edd4ab2ac8be8f96c9a928fe82766896239de88c448362d50b2b6a",
+      "size_bytes": 18125,
+      "modified": "2026-12-22T16:10:05"
     },
     "results/outputs/step_88b_band_decomposed_kernel.json": {
       "sha256": "75ce82095321520ce76e191b7c7bb157c77f77af6816fdd482b33168e65894ba",
@@ -1100,9 +1210,9 @@
       "modified": "2026-09-03T12:12:28"
     },
     "results/outputs/step_90_operational_holdover_spec.json": {
-      "sha256": "fb529407e7b2770b4127e480b3727c5c4c8d054cb11bb9b66a8a9973bf7ecb43",
-      "size_bytes": 9267,
-      "modified": "2026-10-30T17:27:05"
+      "sha256": "372fbce4d6db21b8c48898c88239dafdbb17e39b345938a2c91e554b6a2f97c4",
+      "size_bytes": 9259,
+      "modified": "2026-12-22T16:09:09"
     },
     "results/outputs/step_90b_physics_kernel_stack.json": {
       "sha256": "3161d92f28e195621ffe82892f9109e94d2cff79a8fdda71a05e85e84af9488c",

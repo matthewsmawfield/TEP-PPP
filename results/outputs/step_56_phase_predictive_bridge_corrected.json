@@ -1,0 +1,1664 @@
+{
+  "step": 56,
+  "timestamp": "2026-12-22T12:18:41.059902+00:00",
+  "status": "2024_development_benchmark_requires_independent_year",
+  "design": "preceding-day frozen 10-500 uHz phase/coherence Gram x fixed TEP distance covariance; current-day causal outages",
+  "nugget_provenance": "phase nugget 0.35 was frozen during 2024 method development; the distance-only comparison uses the Step 55 nugget 0.35. Neither is a TEP physics prediction. Fixed sensitivity arms 0.15, 0.70 and 1.27 are scored on identical support.",
+  "phase_nugget": 0.35,
+  "distance_nugget": 0.35,
+  "target_history_mode": "calibrated-client: the preceding-day Gram includes the target receiver; this is not a target-blind predictor",
+  "clock_units": "RTKLIB ns, legacy export corrected by SHA-256",
+  "days_requested": [
+    "2024002",
+    "2024010",
+    "2024018",
+    "2024026",
+    "2024035",
+    "2024043",
+    "2024051",
+    "2024059",
+    "2024068",
+    "2024076",
+    "2024084",
+    "2024093",
+    "2024101",
+    "2024109",
+    "2024117",
+    "2024126",
+    "2024134",
+    "2024142",
+    "2024150",
+    "2024159",
+    "2024167",
+    "2024175",
+    "2024184",
+    "2024192",
+    "2024200",
+    "2024208",
+    "2024217",
+    "2024225",
+    "2024233",
+    "2024241",
+    "2024250",
+    "2024258",
+    "2024266",
+    "2024275",
+    "2024283",
+    "2024291",
+    "2024299",
+    "2024308",
+    "2024316",
+    "2024324",
+    "2024332",
+    "2024341",
+    "2024349",
+    "2024357",
+    "2024366"
+  ],
+  "phase_prior_summaries": [
+    {
+      "day": "2024002",
+      "stations": 25,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.7082328366518252,
+      "mean_coherence_cos": 0.44023815090668883
+    },
+    {
+      "day": "2024010",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5749983982577322,
+      "mean_coherence_cos": 0.3515487472506079
+    },
+    {
+      "day": "2024018",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6266852053799877,
+      "mean_coherence_cos": 0.4014466230732032
+    },
+    {
+      "day": "2024026",
+      "stations": 28,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.7529011223524836,
+      "mean_coherence_cos": 0.466211874807196
+    },
+    {
+      "day": "2024035",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5844910320581452,
+      "mean_coherence_cos": 0.3659785917601957
+    },
+    {
+      "day": "2024043",
+      "stations": 30,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6936740146242465,
+      "mean_coherence_cos": 0.44417741229415647
+    },
+    {
+      "day": "2024051",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6392946990249124,
+      "mean_coherence_cos": 0.4119029046259899
+    },
+    {
+      "day": "2024059",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.7428290588725412,
+      "mean_coherence_cos": 0.47366277483127966
+    },
+    {
+      "day": "2024068",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.8431586857892377,
+      "mean_coherence_cos": 0.49276764585519545
+    },
+    {
+      "day": "2024076",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6928642021209841,
+      "mean_coherence_cos": 0.44818244923836975
+    },
+    {
+      "day": "2024084",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5829649382848107,
+      "mean_coherence_cos": 0.33475871484998204
+    },
+    {
+      "day": "2024093",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5930133822211608,
+      "mean_coherence_cos": 0.3397512618768105
+    },
+    {
+      "day": "2024101",
+      "stations": 30,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5902051507802863,
+      "mean_coherence_cos": 0.332150254430305
+    },
+    {
+      "day": "2024109",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6940978885730994,
+      "mean_coherence_cos": 0.3924038305850565
+    },
+    {
+      "day": "2024117",
+      "stations": 28,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6437000130949269,
+      "mean_coherence_cos": 0.32426166751912844
+    },
+    {
+      "day": "2024126",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.7386003888625412,
+      "mean_coherence_cos": 0.44485725430668815
+    },
+    {
+      "day": "2024134",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5758831911498915,
+      "mean_coherence_cos": 0.34506103425534074
+    },
+    {
+      "day": "2024142",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6435746275075809,
+      "mean_coherence_cos": 0.361686249190288
+    },
+    {
+      "day": "2024150",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6706317667514854,
+      "mean_coherence_cos": 0.39453040706547104
+    },
+    {
+      "day": "2024159",
+      "stations": 28,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5874852953483045,
+      "mean_coherence_cos": 0.3394444831267261
+    },
+    {
+      "day": "2024167",
+      "stations": 30,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5816983639812826,
+      "mean_coherence_cos": 0.436911084053698
+    },
+    {
+      "day": "2024175",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.7058130693067106,
+      "mean_coherence_cos": 0.46762892187595684
+    },
+    {
+      "day": "2024184",
+      "stations": 28,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6343684015126798,
+      "mean_coherence_cos": 0.4509155106011877
+    },
+    {
+      "day": "2024192",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6548266365871327,
+      "mean_coherence_cos": 0.4219689730505367
+    },
+    {
+      "day": "2024200",
+      "stations": 28,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6233049897859444,
+      "mean_coherence_cos": 0.4386935609570312
+    },
+    {
+      "day": "2024208",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.7406340460421944,
+      "mean_coherence_cos": 0.5185518304299088
+    },
+    {
+      "day": "2024217",
+      "stations": 28,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.658149650377342,
+      "mean_coherence_cos": 0.4785058678428329
+    },
+    {
+      "day": "2024225",
+      "stations": 30,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.49973759317408295,
+      "mean_coherence_cos": 0.41976950018168935
+    },
+    {
+      "day": "2024233",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5426014132902881,
+      "mean_coherence_cos": 0.4060889297639666
+    },
+    {
+      "day": "2024241",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.49974603387319344,
+      "mean_coherence_cos": 0.4244725918602354
+    },
+    {
+      "day": "2024250",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5924172257541573,
+      "mean_coherence_cos": 0.4582547148140931
+    },
+    {
+      "day": "2024258",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.7177849734616586,
+      "mean_coherence_cos": 0.4652942763411537
+    },
+    {
+      "day": "2024266",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6432876060532684,
+      "mean_coherence_cos": 0.48079948599142275
+    },
+    {
+      "day": "2024275",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6101251438030237,
+      "mean_coherence_cos": 0.4524502824535232
+    },
+    {
+      "day": "2024283",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6807540712120509,
+      "mean_coherence_cos": 0.46855088010872137
+    },
+    {
+      "day": "2024291",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.8229459091521746,
+      "mean_coherence_cos": 0.5767157443143709
+    },
+    {
+      "day": "2024299",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6785263008992897,
+      "mean_coherence_cos": 0.4467158531522445
+    },
+    {
+      "day": "2024308",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6620413822575507,
+      "mean_coherence_cos": 0.4075316298054619
+    },
+    {
+      "day": "2024316",
+      "stations": 24,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6545584322048484,
+      "mean_coherence_cos": 0.38873495718522577
+    },
+    {
+      "day": "2024324",
+      "stations": 27,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6680536204915763,
+      "mean_coherence_cos": 0.39895835450895073
+    },
+    {
+      "day": "2024332",
+      "stations": 26,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5740220430884087,
+      "mean_coherence_cos": 0.3436982269847102
+    },
+    {
+      "day": "2024341",
+      "stations": 22,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.571408581102014,
+      "mean_coherence_cos": 0.34007854396592485
+    },
+    {
+      "day": "2024349",
+      "stations": 28,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5825267090980041,
+      "mean_coherence_cos": 0.35606139305610135
+    },
+    {
+      "day": "2024357",
+      "stations": 29,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.5884105406507245,
+      "mean_coherence_cos": 0.33704422103834447
+    },
+    {
+      "day": "2024366",
+      "stations": 28,
+      "n_bins": 43,
+      "history_h": 23.916666666666668,
+      "mean_phase_cos": 0.6198027302994039,
+      "mean_coherence_cos": 0.36379120898620565
+    }
+  ],
+  "by_gap": {
+    "1800": {
+      "n_eval": 44968,
+      "n_days": 45,
+      "rms_m": {
+        "pers": 2.570174180424806,
+        "ar1": 2.7082893567488893,
+        "best_temporal": 2.7083835453724805,
+        "net_mean": 2.1103587656423057,
+        "idw2": 2.068955058200147,
+        "causal_cv_spatial": 2.0955002901121325,
+        "tep": 2.0500577604339707,
+        "phase_tep": 1.992947059146765,
+        "coherence_only_tep": 2.0032959781914785,
+        "phase_only": 1.9963323128347334,
+        "phase_scramble": 2.3139736251799228,
+        "phase_angle_scramble": 2.9339664486705037,
+        "phase_nugget_015": 2.009726850121014,
+        "phase_nugget_070": 1.9975478840735728,
+        "phase_nugget_127": 2.014021717728353,
+        "phase_1e4348": 1.9908312332546227,
+        "phase_1e4200": 1.990555960594122,
+        "distance_scramble": 2.113019417825093
+      },
+      "p95_m": {
+        "pers": 4.45227504594359,
+        "ar1": 4.614052895158277,
+        "best_temporal": 4.614052895158277,
+        "net_mean": 3.335937088362386,
+        "idw2": 3.2415160250550996,
+        "causal_cv_spatial": 3.322912775216161,
+        "tep": 3.1870930742921266,
+        "phase_tep": 3.045611086317613,
+        "coherence_only_tep": 3.083486465148516,
+        "phase_only": 3.0573183023087664,
+        "phase_scramble": 3.8602499000258796,
+        "phase_angle_scramble": 5.330442798914275,
+        "phase_nugget_015": 3.102958236446129,
+        "phase_nugget_070": 3.04686713150922,
+        "phase_nugget_127": 3.0880177080216393,
+        "phase_1e4348": 3.0370993495539573,
+        "phase_1e4200": 3.036854227927348,
+        "distance_scramble": 3.3447132063491702
+      },
+      "p99_m": {
+        "pers": 6.294302353260893,
+        "ar1": 6.28194447093912,
+        "best_temporal": 6.286697243744943,
+        "net_mean": 4.839093945023188,
+        "idw2": 4.814988229389889,
+        "causal_cv_spatial": 4.843938546888341,
+        "tep": 4.66873612950049,
+        "phase_tep": 4.521822633941137,
+        "coherence_only_tep": 4.543217197313042,
+        "phase_only": 4.5200395671372045,
+        "phase_scramble": 5.760217681002398,
+        "phase_angle_scramble": 7.316191043241151,
+        "phase_nugget_015": 4.570956306545094,
+        "phase_nugget_070": 4.536584644965194,
+        "phase_nugget_127": 4.618986664410828,
+        "phase_1e4348": 4.516040283065943,
+        "phase_1e4200": 4.51449928302144,
+        "distance_scramble": 4.824538479150654
+      },
+      "phase_tep_vs_tep_pct": 2.7858093752010205,
+      "phase_tep_vs_tep_ci95": [
+        1.8782878185321774,
+        4.2786385537173395
+      ],
+      "phase_tep_vs_phase_scramble_pct": 13.873389157933735,
+      "phase_tep_vs_phase_scramble_ci95": [
+        9.956300800369082,
+        19.10094426182702
+      ],
+      "phase_tep_vs_coherence_only_pct": 0.5165946099515595,
+      "phase_tep_vs_coherence_only_ci95": [
+        0.21119686600453158,
+        0.9419063847724366
+      ],
+      "phase_tep_vs_phase_only_pct": 0.1695736559591876,
+      "phase_tep_vs_phase_only_ci95": [
+        0.09948827165728202,
+        0.27524867715449824
+      ],
+      "phase_tep_vs_phase_angle_scramble_pct": 32.07328393104672,
+      "phase_tep_vs_phase_angle_scramble_ci95": [
+        24.655506181461586,
+        40.243323306753524
+      ],
+      "phase_tep_vs_best_temporal_pct": 26.41562667326435,
+      "phase_tep_vs_best_temporal_ci95": [
+        19.951313712495782,
+        33.82854455775352
+      ],
+      "phase_tep_vs_best_temporal_p95_pct": 33.99271409494453,
+      "phase_tep_vs_best_temporal_p99_pct": 28.073160538465537,
+      "phase_tep_vs_best_temporal_p95_daily_cluster_ci": {
+        "estimand": "median per-day p95 relative improvement",
+        "median_pct": 33.92954246787529,
+        "ci95": [
+          32.228944990425155,
+          35.7673890027975
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_best_temporal_p99_daily_cluster_ci": {
+        "estimand": "median per-day p99 relative improvement",
+        "median_pct": 29.805000344243993,
+        "ci95": [
+          25.712555302521256,
+          31.69970306956297
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_net_mean_pct": 5.56358986950759,
+      "phase_tep_vs_net_mean_ci95": [
+        3.711700931285148,
+        8.274640220271545
+      ],
+      "phase_tep_vs_causal_cv_spatial_pct": 4.893973599014856,
+      "phase_tep_vs_causal_cv_spatial_ci95": [
+        3.4295698607305836,
+        7.09288945785853
+      ],
+      "nugget_sensitivity_rms_m": {
+        "0.15": 2.009726850121014,
+        "0.35": 1.992947059146765,
+        "0.70": 1.9975478840735728,
+        "1.27": 2.014021717728353
+      },
+      "target_reset_like_events_scored": 1,
+      "target_reset_like_event_rate": 2.2238035936666074e-05,
+      "target_reset_like_examples": [
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 32400.0,
+          "prediction_s": 34200.0,
+          "gap_s": 1800.0,
+          "pretrend_slope_mps": -0.000361502601468295,
+          "truth_m": 323225.98545872886,
+          "pretrend_prediction_m": 61.96982522027974,
+          "endpoint_deviation_m": 323164.01563350856,
+          "max_observed_step_m": 62612.110979866935,
+          "max_observed_step_epoch_s": 34200.0
+        }
+      ]
+    },
+    "3600": {
+      "n_eval": 43920,
+      "n_days": 45,
+      "rms_m": {
+        "pers": 3.4185113584886926,
+        "ar1": 3.5963783974584134,
+        "best_temporal": 3.5904379064255147,
+        "net_mean": 2.437655623106992,
+        "idw2": 2.3604701416619216,
+        "causal_cv_spatial": 2.4556829849097546,
+        "tep": 2.344309282922381,
+        "phase_tep": 2.2255120713627754,
+        "coherence_only_tep": 2.244483464961643,
+        "phase_only": 2.230384359957198,
+        "phase_scramble": 2.7773875286855216,
+        "phase_angle_scramble": 3.8955740713392952,
+        "phase_nugget_015": 2.236316820084356,
+        "phase_nugget_070": 2.243038826801318,
+        "phase_nugget_127": 2.278118910302802,
+        "phase_1e4348": 2.2224787359682594,
+        "phase_1e4200": 2.22208601706824,
+        "distance_scramble": 2.4407137939277135
+      },
+      "p95_m": {
+        "pers": 6.099165171673985,
+        "ar1": 6.357765484656784,
+        "best_temporal": 6.351152098637016,
+        "net_mean": 4.085007552660833,
+        "idw2": 3.8927123797188656,
+        "causal_cv_spatial": 4.184192573415219,
+        "tep": 3.8444379677063574,
+        "phase_tep": 3.5214019914341965,
+        "coherence_only_tep": 3.5802212871595986,
+        "phase_only": 3.5306978932413653,
+        "phase_scramble": 4.92447310205928,
+        "phase_angle_scramble": 7.286407702281126,
+        "phase_nugget_015": 3.5746226699369608,
+        "phase_nugget_070": 3.572727135580502,
+        "phase_nugget_127": 3.676810624400305,
+        "phase_1e4348": 3.5138917229211644,
+        "phase_1e4200": 3.5130962212771215,
+        "distance_scramble": 4.083926947754999
+      },
+      "p99_m": {
+        "pers": 8.190147929664976,
+        "ar1": 8.45004049580117,
+        "best_temporal": 8.432602493536454,
+        "net_mean": 6.064132317907813,
+        "idw2": 5.839949106716635,
+        "causal_cv_spatial": 6.090679414143497,
+        "tep": 5.77033516411618,
+        "phase_tep": 5.376536923439147,
+        "coherence_only_tep": 5.395736924015,
+        "phase_only": 5.400478150147244,
+        "phase_scramble": 7.584719638045284,
+        "phase_angle_scramble": 10.079071844825622,
+        "phase_nugget_015": 5.355876985108321,
+        "phase_nugget_070": 5.463261427676792,
+        "phase_nugget_127": 5.598872842914483,
+        "phase_1e4348": 5.364527787055447,
+        "phase_1e4200": 5.3616019628615,
+        "distance_scramble": 6.061769622251906
+      },
+      "phase_tep_vs_tep_pct": 5.067471789025846,
+      "phase_tep_vs_tep_ci95": [
+        3.4991445811991198,
+        7.386436968019283
+      ],
+      "phase_tep_vs_phase_scramble_pct": 19.870308036701566,
+      "phase_tep_vs_phase_scramble_ci95": [
+        15.354504309780161,
+        25.463536309729918
+      ],
+      "phase_tep_vs_coherence_only_pct": 0.8452454159287859,
+      "phase_tep_vs_coherence_only_ci95": [
+        0.3097868110311089,
+        1.4817885935725243
+      ],
+      "phase_tep_vs_phase_only_pct": 0.21845062590540865,
+      "phase_tep_vs_phase_only_ci95": [
+        0.14155893868778885,
+        0.33001054782235306
+      ],
+      "phase_tep_vs_phase_angle_scramble_pct": 42.870754589511726,
+      "phase_tep_vs_phase_angle_scramble_ci95": [
+        36.0983184316978,
+        49.923478855961136
+      ],
+      "phase_tep_vs_best_temporal_pct": 38.01558112507788,
+      "phase_tep_vs_best_temporal_ci95": [
+        31.200966139900427,
+        44.82364529953394
+      ],
+      "phase_tep_vs_best_temporal_p95_pct": 44.554910089621316,
+      "phase_tep_vs_best_temporal_p99_pct": 36.24107234320324,
+      "phase_tep_vs_best_temporal_p95_daily_cluster_ci": {
+        "estimand": "median per-day p95 relative improvement",
+        "median_pct": 45.59605186873444,
+        "ci95": [
+          44.15038432741879,
+          46.4583637542221
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_best_temporal_p99_daily_cluster_ci": {
+        "estimand": "median per-day p99 relative improvement",
+        "median_pct": 38.11838704514915,
+        "ci95": [
+          34.2875038873237,
+          41.43818506432409
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_net_mean_pct": 8.702769568156732,
+      "phase_tep_vs_net_mean_ci95": [
+        5.978328320419986,
+        12.09502038785503
+      ],
+      "phase_tep_vs_causal_cv_spatial_pct": 9.372989712490831,
+      "phase_tep_vs_causal_cv_spatial_ci95": [
+        6.8019853598658155,
+        12.611955517694716
+      ],
+      "nugget_sensitivity_rms_m": {
+        "0.15": 2.236316820084356,
+        "0.35": 2.2255120713627754,
+        "0.70": 2.243038826801318,
+        "1.27": 2.278118910302802
+      },
+      "target_reset_like_events_scored": 2,
+      "target_reset_like_event_rate": 4.553734061930783e-05,
+      "target_reset_like_examples": [
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 30600.0,
+          "prediction_s": 34200.0,
+          "gap_s": 3600.0,
+          "pretrend_slope_mps": -0.0006628717361660217,
+          "truth_m": 323225.98545872886,
+          "pretrend_prediction_m": 59.77599617564228,
+          "endpoint_deviation_m": 323166.2094625532,
+          "max_observed_step_m": 62612.110979866935,
+          "max_observed_step_epoch_s": 34200.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 32400.0,
+          "prediction_s": 36000.0,
+          "gap_s": 3600.0,
+          "pretrend_slope_mps": -0.000361502601468295,
+          "truth_m": 533843.4125097707,
+          "pretrend_prediction_m": 61.319120537636806,
+          "endpoint_deviation_m": 533782.0933892331,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        }
+      ]
+    },
+    "14400": {
+      "n_eval": 37647,
+      "n_days": 45,
+      "rms_m": {
+        "pers": 7.620957164943058,
+        "ar1": 7.8167499549632735,
+        "best_temporal": 7.733119820822387,
+        "net_mean": 4.522587416743842,
+        "idw2": 4.364173393465474,
+        "causal_cv_spatial": 4.565212827636484,
+        "tep": 4.2644261640092775,
+        "phase_tep": 3.6515340922032324,
+        "coherence_only_tep": 3.7006909814604416,
+        "phase_only": 3.6668912123806603,
+        "phase_scramble": 5.506354547927029,
+        "phase_angle_scramble": 8.558292619160156,
+        "phase_nugget_015": 3.6387761684769515,
+        "phase_nugget_070": 3.734630262505043,
+        "phase_nugget_127": 3.866594753820515,
+        "phase_1e4348": 3.6417990951257373,
+        "phase_1e4200": 3.640527260255518,
+        "distance_scramble": 4.5269445119634675
+      },
+      "p95_m": {
+        "pers": 14.468767272287062,
+        "ar1": 14.815844587848819,
+        "best_temporal": 14.69080435725636,
+        "net_mean": 8.635227988920029,
+        "idw2": 8.358968081251877,
+        "causal_cv_spatial": 8.88569632737094,
+        "tep": 8.071138676368333,
+        "phase_tep": 6.701715518831305,
+        "coherence_only_tep": 6.842436956904864,
+        "phase_only": 6.739633430638839,
+        "phase_scramble": 10.790517442525077,
+        "phase_angle_scramble": 17.33645772552639,
+        "phase_nugget_015": 6.6696178669480455,
+        "phase_nugget_070": 6.884443939109378,
+        "phase_nugget_127": 7.189839893724063,
+        "phase_1e4348": 6.6822130068600005,
+        "phase_1e4200": 6.67955357220944,
+        "distance_scramble": 8.655493564175561
+      },
+      "p99_m": {
+        "pers": 19.598553774862108,
+        "ar1": 20.329380968979457,
+        "best_temporal": 19.877660014016435,
+        "net_mean": 13.157395684625161,
+        "idw2": 12.692651210332084,
+        "causal_cv_spatial": 13.363663926305634,
+        "tep": 12.50333576681207,
+        "phase_tep": 10.309719675777304,
+        "coherence_only_tep": 10.653147737445861,
+        "phase_only": 10.378547279483696,
+        "phase_scramble": 17.624883451980093,
+        "phase_angle_scramble": 24.444112766612868,
+        "phase_nugget_015": 10.187680934084549,
+        "phase_nugget_070": 10.663656956364882,
+        "phase_nugget_127": 11.17154895858861,
+        "phase_1e4348": 10.276505223727158,
+        "phase_1e4200": 10.267704571578797,
+        "distance_scramble": 13.119329663796206
+      },
+      "phase_tep_vs_tep_pct": 14.372205033791074,
+      "phase_tep_vs_tep_ci95": [
+        11.412951385310114,
+        17.463878827317675
+      ],
+      "phase_tep_vs_phase_scramble_pct": 33.68508946489976,
+      "phase_tep_vs_phase_scramble_ci95": [
+        29.620237493614468,
+        37.55492213913235
+      ],
+      "phase_tep_vs_coherence_only_pct": 1.3283165090917648,
+      "phase_tep_vs_coherence_only_ci95": [
+        0.2941576443842481,
+        2.291670204328408
+      ],
+      "phase_tep_vs_phase_only_pct": 0.41880490279004867,
+      "phase_tep_vs_phase_only_ci95": [
+        0.3143349266192194,
+        0.5382117237848105
+      ],
+      "phase_tep_vs_phase_angle_scramble_pct": 57.33338114627862,
+      "phase_tep_vs_phase_angle_scramble_ci95": [
+        53.680426759813734,
+        60.35645513985678
+      ],
+      "phase_tep_vs_best_temporal_pct": 52.78058304009434,
+      "phase_tep_vs_best_temporal_ci95": [
+        49.10021985516541,
+        55.79921660144017
+      ],
+      "phase_tep_vs_best_temporal_p95_pct": 54.381561718088854,
+      "phase_tep_vs_best_temporal_p99_pct": 48.13413818071363,
+      "phase_tep_vs_best_temporal_p95_daily_cluster_ci": {
+        "estimand": "median per-day p95 relative improvement",
+        "median_pct": 55.228308509943716,
+        "ci95": [
+          52.34679944378752,
+          56.43609809230609
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_best_temporal_p99_daily_cluster_ci": {
+        "estimand": "median per-day p99 relative improvement",
+        "median_pct": 48.873830340107546,
+        "ci95": [
+          45.41862409707308,
+          50.95983531048298
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_net_mean_pct": 19.260066070049508,
+      "phase_tep_vs_net_mean_ci95": [
+        15.807352034436708,
+        22.548129944540918
+      ],
+      "phase_tep_vs_causal_cv_spatial_pct": 20.01393516425134,
+      "phase_tep_vs_causal_cv_spatial_ci95": [
+        16.97919686377705,
+        23.26947117112867
+      ],
+      "nugget_sensitivity_rms_m": {
+        "0.15": 3.6387761684769515,
+        "0.35": 3.6515340922032324,
+        "0.70": 3.734630262505043,
+        "1.27": 3.866594753820515
+      },
+      "target_reset_like_events_scored": 8,
+      "target_reset_like_event_rate": 0.0002125003320317688,
+      "target_reset_like_examples": [
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 19800.0,
+          "prediction_s": 34200.0,
+          "gap_s": 14400.0,
+          "pretrend_slope_mps": 0.00017176206810765935,
+          "truth_m": 323225.98545872886,
+          "pretrend_prediction_m": 70.72069817965024,
+          "endpoint_deviation_m": 323155.2647605492,
+          "max_observed_step_m": 62612.110979866935,
+          "max_observed_step_epoch_s": 34200.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 21600.0,
+          "prediction_s": 36000.0,
+          "gap_s": 14400.0,
+          "pretrend_slope_mps": -0.0002019399967345521,
+          "truth_m": 533843.4125097707,
+          "pretrend_prediction_m": 63.69922126012905,
+          "endpoint_deviation_m": 533779.7132885106,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 23400.0,
+          "prediction_s": 37800.0,
+          "gap_s": 14400.0,
+          "pretrend_slope_mps": -0.0005614269198405782,
+          "truth_m": 533840.4690865586,
+          "pretrend_prediction_m": 56.82218990055497,
+          "endpoint_deviation_m": 533783.646896658,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 25200.0,
+          "prediction_s": 39600.0,
+          "gap_s": 14400.0,
+          "pretrend_slope_mps": -0.00023957054538130068,
+          "truth_m": 533835.4529092143,
+          "pretrend_prediction_m": 62.27734246232612,
+          "endpoint_deviation_m": 533773.175566752,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 27000.0,
+          "prediction_s": 41400.0,
+          "gap_s": 14400.0,
+          "pretrend_slope_mps": -5.573173586327449e-05,
+          "truth_m": 533837.4245533887,
+          "pretrend_prediction_m": 64.7796393048137,
+          "endpoint_deviation_m": 533772.6449140839,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 28800.0,
+          "prediction_s": 43200.0,
+          "gap_s": 14400.0,
+          "pretrend_slope_mps": -0.00030418930651880026,
+          "truth_m": 533838.2165813905,
+          "pretrend_prediction_m": 59.779228575110345,
+          "endpoint_deviation_m": 533778.4373528154,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 30600.0,
+          "prediction_s": 45000.0,
+          "gap_s": 14400.0,
+          "pretrend_slope_mps": -0.0006628717361660217,
+          "truth_m": 533838.4356529654,
+          "pretrend_prediction_m": 52.61698142504925,
+          "endpoint_deviation_m": 533785.8186715404,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 32400.0,
+          "prediction_s": 46800.0,
+          "gap_s": 14400.0,
+          "pretrend_slope_mps": -0.000361502601468295,
+          "truth_m": 533842.8114672445,
+          "pretrend_prediction_m": 57.41489244177922,
+          "endpoint_deviation_m": 533785.3965748027,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        }
+      ]
+    },
+    "28800": {
+      "n_eval": 29270,
+      "n_days": 45,
+      "rms_m": {
+        "pers": 13.165074363924353,
+        "ar1": 13.375665881958527,
+        "best_temporal": 13.286843259803167,
+        "net_mean": 7.593301159052124,
+        "idw2": 7.2906943905352435,
+        "causal_cv_spatial": 7.72091551066095,
+        "tep": 7.123997068760555,
+        "phase_tep": 5.89087035576255,
+        "coherence_only_tep": 5.990726038654827,
+        "phase_only": 5.917230909226121,
+        "phase_scramble": 9.33456524314184,
+        "phase_angle_scramble": 14.653295900554427,
+        "phase_nugget_015": 5.8600221482512955,
+        "phase_nugget_070": 6.052189731388185,
+        "phase_nugget_127": 6.307289501160571,
+        "phase_1e4348": 5.874362081698791,
+        "phase_1e4200": 5.872223705663984,
+        "distance_scramble": 7.60290705508021
+      },
+      "p95_m": {
+        "pers": 24.7019797974667,
+        "ar1": 25.120508070543,
+        "best_temporal": 24.968516410035832,
+        "net_mean": 14.893572650542154,
+        "idw2": 14.347171475051052,
+        "causal_cv_spatial": 15.325755455212791,
+        "tep": 13.939853322211594,
+        "phase_tep": 11.279712885138807,
+        "coherence_only_tep": 11.501354169565873,
+        "phase_only": 11.31896789799368,
+        "phase_scramble": 18.671519724459632,
+        "phase_angle_scramble": 29.3227229776677,
+        "phase_nugget_015": 11.163078649674183,
+        "phase_nugget_070": 11.587503292160498,
+        "phase_nugget_127": 12.113523265382675,
+        "phase_1e4348": 11.229043907816223,
+        "phase_1e4200": 11.220064933959472,
+        "distance_scramble": 14.90966356905495
+      },
+      "p99_m": {
+        "pers": 33.80110058812107,
+        "ar1": 34.64225585249288,
+        "best_temporal": 34.18569014878835,
+        "net_mean": 22.13012252546495,
+        "idw2": 21.99167890233821,
+        "causal_cv_spatial": 23.15123094415407,
+        "tep": 20.8215648257755,
+        "phase_tep": 17.22232527594647,
+        "coherence_only_tep": 17.574138937282545,
+        "phase_only": 17.29648615163678,
+        "phase_scramble": 29.351128826417327,
+        "phase_angle_scramble": 41.88651485505329,
+        "phase_nugget_015": 16.951612347346362,
+        "phase_nugget_070": 17.81006440685397,
+        "phase_nugget_127": 18.809160609457383,
+        "phase_1e4348": 17.1361859212849,
+        "phase_1e4200": 17.12402618020914,
+        "distance_scramble": 22.14534987684994
+      },
+      "phase_tep_vs_tep_pct": 17.309478107527443,
+      "phase_tep_vs_tep_ci95": [
+        14.831283829223288,
+        19.89380595283039
+      ],
+      "phase_tep_vs_phase_scramble_pct": 36.89186156697971,
+      "phase_tep_vs_phase_scramble_ci95": [
+        33.73652445470641,
+        40.177155494356356
+      ],
+      "phase_tep_vs_coherence_only_pct": 1.6668377463426753,
+      "phase_tep_vs_coherence_only_ci95": [
+        0.504480936132897,
+        2.6580680926490876
+      ],
+      "phase_tep_vs_phase_only_pct": 0.44548799713849396,
+      "phase_tep_vs_phase_only_ci95": [
+        0.34084037683909163,
+        0.5565824966756658
+      ],
+      "phase_tep_vs_phase_angle_scramble_pct": 59.798325265924234,
+      "phase_tep_vs_phase_angle_scramble_ci95": [
+        57.549612246847886,
+        61.96891740015154
+      ],
+      "phase_tep_vs_best_temporal_pct": 55.663883131787486,
+      "phase_tep_vs_best_temporal_ci95": [
+        53.520809861556515,
+        57.66337986089082
+      ],
+      "phase_tep_vs_best_temporal_p95_pct": 54.824256676279546,
+      "phase_tep_vs_best_temporal_p99_pct": 49.621244441786175,
+      "phase_tep_vs_best_temporal_p95_daily_cluster_ci": {
+        "estimand": "median per-day p95 relative improvement",
+        "median_pct": 54.72509700454916,
+        "ci95": [
+          53.19301239864225,
+          55.49532859356698
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_best_temporal_p99_daily_cluster_ci": {
+        "estimand": "median per-day p99 relative improvement",
+        "median_pct": 49.89558033555569,
+        "ci95": [
+          46.178109061516494,
+          51.90115744566168
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_net_mean_pct": 22.420167034466598,
+      "phase_tep_vs_net_mean_ci95": [
+        19.745851677844804,
+        25.087013143369006
+      ],
+      "phase_tep_vs_causal_cv_spatial_pct": 23.70243726111878,
+      "phase_tep_vs_causal_cv_spatial_ci95": [
+        21.376340683374657,
+        26.135061895430418
+      ],
+      "nugget_sensitivity_rms_m": {
+        "0.15": 5.8600221482512955,
+        "0.35": 5.89087035576255,
+        "0.70": 6.052189731388185,
+        "1.27": 6.307289501160571
+      },
+      "target_reset_like_events_scored": 15,
+      "target_reset_like_event_rate": 0.0005124701059104886,
+      "target_reset_like_examples": [
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 7200.0,
+          "prediction_s": 36000.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": -0.0004805709950395039,
+          "truth_m": 533843.4125097707,
+          "pretrend_prediction_m": 48.743590532865895,
+          "endpoint_deviation_m": 533794.6689192378,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 9000.0,
+          "prediction_s": 37800.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": 0.0002404334390226395,
+          "truth_m": 533840.4690865586,
+          "pretrend_prediction_m": 71.64386929373727,
+          "endpoint_deviation_m": 533768.8252172648,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 10800.0,
+          "prediction_s": 39600.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": 0.0002480981113431039,
+          "truth_m": 533835.4529092143,
+          "pretrend_prediction_m": 72.45248066869316,
+          "endpoint_deviation_m": 533763.0004285456,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 12600.0,
+          "prediction_s": 41400.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": 0.0005111702151566574,
+          "truth_m": 533837.4245533887,
+          "pretrend_prediction_m": 81.48953758724183,
+          "endpoint_deviation_m": 533755.9350158015,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 14400.0,
+          "prediction_s": 43200.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": 0.00047384671756602785,
+          "truth_m": 533838.2165813905,
+          "pretrend_prediction_m": 81.17572427383871,
+          "endpoint_deviation_m": 533757.0408571166,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 16200.0,
+          "prediction_s": 45000.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": 0.0004091443648377476,
+          "truth_m": 533838.4356529654,
+          "pretrend_prediction_m": 79.6943866973472,
+          "endpoint_deviation_m": 533758.7412662681,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 18000.0,
+          "prediction_s": 46800.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": 0.00038104698491078385,
+          "truth_m": 533842.8114672445,
+          "pretrend_prediction_m": 79.54223076046675,
+          "endpoint_deviation_m": 533763.2692364841,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 19800.0,
+          "prediction_s": 48600.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": 0.00017176206810765935,
+          "truth_m": 533825.7575877178,
+          "pretrend_prediction_m": 73.19407196040054,
+          "endpoint_deviation_m": 533752.5635157574,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 21600.0,
+          "prediction_s": 50400.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": -0.0002019399967345521,
+          "truth_m": 533838.3626291072,
+          "pretrend_prediction_m": 60.791285307151504,
+          "endpoint_deviation_m": 533777.5713438,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 23400.0,
+          "prediction_s": 52200.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": -0.0005614269198405782,
+          "truth_m": 533838.8850305551,
+          "pretrend_prediction_m": 48.73764225485064,
+          "endpoint_deviation_m": 533790.1473883003,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 25200.0,
+          "prediction_s": 54000.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": -0.00023957054538130068,
+          "truth_m": 533832.4420793637,
+          "pretrend_prediction_m": 58.82752660883539,
+          "endpoint_deviation_m": 533773.6145527549,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 27000.0,
+          "prediction_s": 55800.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": -5.573173586327449e-05,
+          "truth_m": 533839.9410678907,
+          "pretrend_prediction_m": 63.977102308382555,
+          "endpoint_deviation_m": 533775.9639655823,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 28800.0,
+          "prediction_s": 57600.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": -0.00030418930651880026,
+          "truth_m": 533845.7548904567,
+          "pretrend_prediction_m": 55.39890256123962,
+          "endpoint_deviation_m": 533790.3559878954,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 30600.0,
+          "prediction_s": 59400.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": -0.0006628717361660217,
+          "truth_m": 533847.3557981197,
+          "pretrend_prediction_m": 43.071628424258535,
+          "endpoint_deviation_m": 533804.2841696955,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 32400.0,
+          "prediction_s": 61200.0,
+          "gap_s": 28800.0,
+          "pretrend_slope_mps": -0.000361502601468295,
+          "truth_m": 533845.4684122433,
+          "pretrend_prediction_m": 52.20925498063578,
+          "endpoint_deviation_m": 533793.2591572626,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        }
+      ]
+    }
+  },
+  "supplemental_by_gap": {
+    "600": {
+      "n_eval": 46015,
+      "n_days": 45,
+      "rms_m": {
+        "pers": 1.660348154041754,
+        "ar1": 1.7110528820071356,
+        "best_temporal": 1.7103672357309598,
+        "net_mean": 1.4780088109707494,
+        "idw2": 1.4546464391909986,
+        "causal_cv_spatial": 1.4349111899564706,
+        "tep": 1.4328328119322777,
+        "phase_tep": 1.413532178721411,
+        "coherence_only_tep": 1.4191008362771502,
+        "phase_only": 1.416499886784858,
+        "phase_scramble": 1.628234776276259,
+        "phase_angle_scramble": 1.9972822415234746,
+        "phase_nugget_015": 1.4422496245656757,
+        "phase_nugget_070": 1.4074739174403674,
+        "phase_nugget_127": 1.4129895946815816,
+        "phase_1e4348": 1.4116768963363735,
+        "phase_1e4200": 1.4114350954561221,
+        "distance_scramble": 1.4808936133480208
+      },
+      "p95_m": {
+        "pers": 3.2691267898472542,
+        "ar1": 3.3100161426348222,
+        "best_temporal": 3.3100161426348222,
+        "net_mean": 2.8251838745630296,
+        "idw2": 2.8058882718137745,
+        "causal_cv_spatial": 2.7643980087805953,
+        "tep": 2.7493845571208557,
+        "phase_tep": 2.72570161144809,
+        "coherence_only_tep": 2.735722580826599,
+        "phase_only": 2.7313931656553962,
+        "phase_scramble": 3.17485609676021,
+        "phase_angle_scramble": 3.9496329224181963,
+        "phase_nugget_015": 2.7835802175810462,
+        "phase_nugget_070": 2.7023826068782326,
+        "phase_nugget_127": 2.71182525803365,
+        "phase_1e4348": 2.718292051516977,
+        "phase_1e4200": 2.7178054429304583,
+        "distance_scramble": 2.8360276608525883
+      },
+      "p99_m": {
+        "pers": 5.010086407977891,
+        "ar1": 4.761402258272409,
+        "best_temporal": 4.76958573403902,
+        "net_mean": 4.19184456215108,
+        "idw2": 4.180614596571946,
+        "causal_cv_spatial": 4.112749500285176,
+        "tep": 4.100426053475247,
+        "phase_tep": 4.011734967073786,
+        "coherence_only_tep": 4.043812078063278,
+        "phase_only": 4.007340415654579,
+        "phase_scramble": 4.69410432223539,
+        "phase_angle_scramble": 5.641281064791506,
+        "phase_nugget_015": 4.084910346641946,
+        "phase_nugget_070": 4.006699957220134,
+        "phase_nugget_127": 4.019041042183951,
+        "phase_1e4348": 4.01114548478432,
+        "phase_1e4200": 4.011798794783423,
+        "distance_scramble": 4.203961077077803
+      },
+      "phase_tep_vs_tep_pct": 1.347026188270939,
+      "phase_tep_vs_tep_ci95": [
+        0.6371419653757985,
+        2.0439246860379883
+      ],
+      "phase_tep_vs_phase_scramble_pct": 13.186218638928015,
+      "phase_tep_vs_phase_scramble_ci95": [
+        11.204343483109945,
+        14.887814310841184
+      ],
+      "phase_tep_vs_coherence_only_pct": 0.39240746065289933,
+      "phase_tep_vs_coherence_only_ci95": [
+        0.03250199692603096,
+        0.7052459248690447
+      ],
+      "phase_tep_vs_phase_only_pct": 0.2095099400383993,
+      "phase_tep_vs_phase_only_ci95": [
+        0.15943104653543205,
+        0.26529251841967416
+      ],
+      "phase_tep_vs_phase_angle_scramble_pct": 29.227219401740356,
+      "phase_tep_vs_phase_angle_scramble_ci95": [
+        26.327495583971785,
+        31.57185795723426
+      ],
+      "phase_tep_vs_best_temporal_pct": 17.355048132846772,
+      "phase_tep_vs_best_temporal_ci95": [
+        15.515328200802486,
+        18.96739804796817
+      ],
+      "phase_tep_vs_best_temporal_p95_pct": 17.652920892452485,
+      "phase_tep_vs_best_temporal_p99_pct": 15.889236701558662,
+      "phase_tep_vs_best_temporal_p95_daily_cluster_ci": {
+        "estimand": "median per-day p95 relative improvement",
+        "median_pct": 18.512776009279854,
+        "ci95": [
+          16.01458188522993,
+          19.3361480118475
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_best_temporal_p99_daily_cluster_ci": {
+        "estimand": "median per-day p99 relative improvement",
+        "median_pct": 16.168997258172368,
+        "ci95": [
+          13.319645350503107,
+          18.39470421992113
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_net_mean_pct": 4.362398368044262,
+      "phase_tep_vs_net_mean_ci95": [
+        3.5395792593186344,
+        5.32723128617308
+      ],
+      "phase_tep_vs_causal_cv_spatial_pct": 1.4899187757890564,
+      "phase_tep_vs_causal_cv_spatial_ci95": [
+        0.8509567250788661,
+        2.1622242604338284
+      ],
+      "nugget_sensitivity_rms_m": {
+        "0.15": 1.4422496245656757,
+        "0.35": 1.413532178721411,
+        "0.70": 1.4074739174403674,
+        "1.27": 1.4129895946815816
+      },
+      "target_reset_like_events_scored": 1,
+      "target_reset_like_event_rate": 2.1732043898728675e-05,
+      "target_reset_like_examples": [
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 32400.0,
+          "prediction_s": 33000.0,
+          "gap_s": 600.0,
+          "pretrend_slope_mps": -0.000361502601468295,
+          "truth_m": 72778.85765387668,
+          "pretrend_prediction_m": 62.40362834204169,
+          "endpoint_deviation_m": 72716.45402553464,
+          "max_observed_step_m": 58258.63919282733,
+          "max_observed_step_epoch_s": 33000.0
+        }
+      ]
+    },
+    "7200": {
+      "n_eval": 41826,
+      "n_days": 45,
+      "rms_m": {
+        "pers": 5.022500127884851,
+        "ar1": 5.205230471168402,
+        "best_temporal": 5.133206568152005,
+        "net_mean": 3.089824932404587,
+        "idw2": 2.926434471213793,
+        "causal_cv_spatial": 3.1369294707492776,
+        "tep": 2.9080685606894843,
+        "phase_tep": 2.631149716617165,
+        "coherence_only_tep": 2.672557290397278,
+        "phase_only": 2.641685056871438,
+        "phase_scramble": 3.6972498239257927,
+        "phase_angle_scramble": 5.673104261658463,
+        "phase_nugget_015": 2.628889883047279,
+        "phase_nugget_070": 2.6784437933973786,
+        "phase_nugget_127": 2.756363745776787,
+        "phase_1e4348": 2.624431294621865,
+        "phase_1e4200": 2.6235497003433923,
+        "distance_scramble": 3.094728745127282
+      },
+      "p95_m": {
+        "pers": 9.028861499343254,
+        "ar1": 9.39674840898153,
+        "best_temporal": 9.259628016717906,
+        "net_mean": 5.606440165060417,
+        "idw2": 5.232913283470766,
+        "causal_cv_spatial": 5.775309411520921,
+        "tep": 5.185888005704924,
+        "phase_tep": 4.516703409451951,
+        "coherence_only_tep": 4.644811281981629,
+        "phase_only": 4.5429808837311585,
+        "phase_scramble": 7.046101827636175,
+        "phase_angle_scramble": 10.947861894756024,
+        "phase_nugget_015": 4.527790230082402,
+        "phase_nugget_070": 4.633492830515388,
+        "phase_nugget_127": 4.822095217912159,
+        "phase_1e4348": 4.501880397793311,
+        "phase_1e4200": 4.499923557915451,
+        "distance_scramble": 5.637698929282957
+      },
+      "p99_m": {
+        "pers": 12.090830658653594,
+        "ar1": 12.52188258079137,
+        "best_temporal": 12.320543824498358,
+        "net_mean": 8.373008003678486,
+        "idw2": 7.920319916894233,
+        "causal_cv_spatial": 8.525859096787093,
+        "tep": 7.831164489594998,
+        "phase_tep": 6.909176461541848,
+        "coherence_only_tep": 7.033773376354407,
+        "phase_only": 6.926614789819296,
+        "phase_scramble": 11.0000129049905,
+        "phase_angle_scramble": 15.289034939727184,
+        "phase_nugget_015": 6.811693274310953,
+        "phase_nugget_070": 7.090203530738611,
+        "phase_nugget_127": 7.409612638334691,
+        "phase_1e4348": 6.878122000353774,
+        "phase_1e4200": 6.86318019386559,
+        "distance_scramble": 8.366993038439473
+      },
+      "phase_tep_vs_tep_pct": 9.522431754726712,
+      "phase_tep_vs_tep_ci95": [
+        6.99355790304513,
+        12.521252654806284
+      ],
+      "phase_tep_vs_phase_scramble_pct": 28.834949167071088,
+      "phase_tep_vs_phase_scramble_ci95": [
+        23.82933197017587,
+        33.78683472686374
+      ],
+      "phase_tep_vs_coherence_only_pct": 1.5493615021423102,
+      "phase_tep_vs_coherence_only_ci95": [
+        0.48176922844952647,
+        2.6694186583365904
+      ],
+      "phase_tep_vs_phase_only_pct": 0.3988113657557024,
+      "phase_tep_vs_phase_only_ci95": [
+        0.2717291460584137,
+        0.5631560004691553
+      ],
+      "phase_tep_vs_phase_angle_scramble_pct": 53.62063527723744,
+      "phase_tep_vs_phase_angle_scramble_ci95": [
+        48.005087936651066,
+        58.33111825313233
+      ],
+      "phase_tep_vs_best_temporal_pct": 48.74257091188131,
+      "phase_tep_vs_best_temporal_ci95": [
+        43.26188893937303,
+        53.53211593954796
+      ],
+      "phase_tep_vs_best_temporal_p95_pct": 51.22154581914937,
+      "phase_tep_vs_best_temporal_p99_pct": 43.92149762250319,
+      "phase_tep_vs_best_temporal_p95_daily_cluster_ci": {
+        "estimand": "median per-day p95 relative improvement",
+        "median_pct": 51.98393240453309,
+        "ci95": [
+          49.10331250824939,
+          53.93454675205389
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_best_temporal_p99_daily_cluster_ci": {
+        "estimand": "median per-day p99 relative improvement",
+        "median_pct": 45.20597812585091,
+        "ci95": [
+          42.95885757044228,
+          47.96087487789825
+        ],
+        "n_days": 45
+      },
+      "phase_tep_vs_net_mean_pct": 14.844699160041674,
+      "phase_tep_vs_net_mean_ci95": [
+        11.374549640732967,
+        18.526384031918496
+      ],
+      "phase_tep_vs_causal_cv_spatial_pct": 16.123402162794044,
+      "phase_tep_vs_causal_cv_spatial_ci95": [
+        12.706062211391,
+        19.732262456298407
+      ],
+      "nugget_sensitivity_rms_m": {
+        "0.15": 2.628889883047279,
+        "0.35": 2.631149716617165,
+        "0.70": 2.6784437933973786,
+        "1.27": 2.756363745776787
+      },
+      "target_reset_like_events_scored": 4,
+      "target_reset_like_event_rate": 9.563429445799264e-05,
+      "target_reset_like_examples": [
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 27000.0,
+          "prediction_s": 34200.0,
+          "gap_s": 7200.0,
+          "pretrend_slope_mps": -5.573173586327449e-05,
+          "truth_m": 323225.98545872886,
+          "pretrend_prediction_m": 65.18090780302929,
+          "endpoint_deviation_m": 323160.80455092585,
+          "max_observed_step_m": 62612.110979866935,
+          "max_observed_step_epoch_s": 34200.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 28800.0,
+          "prediction_s": 36000.0,
+          "gap_s": 7200.0,
+          "pretrend_slope_mps": -0.00030418930651880026,
+          "truth_m": 533843.4125097707,
+          "pretrend_prediction_m": 61.9693915820457,
+          "endpoint_deviation_m": 533781.4431181886,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 30600.0,
+          "prediction_s": 37800.0,
+          "gap_s": 7200.0,
+          "pretrend_slope_mps": -0.0006628717361660217,
+          "truth_m": 533840.4690865586,
+          "pretrend_prediction_m": 57.3896579254446,
+          "endpoint_deviation_m": 533783.0794286331,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        },
+        {
+          "day": "2024332",
+          "station": "ESOC",
+          "anchor_s": 32400.0,
+          "prediction_s": 39600.0,
+          "gap_s": 7200.0,
+          "pretrend_slope_mps": -0.000361502601468295,
+          "truth_m": 533835.4529092143,
+          "pretrend_prediction_m": 60.01771117235094,
+          "endpoint_deviation_m": 533775.435198042,
+          "max_observed_step_m": 62616.61149642721,
+          "max_observed_step_epoch_s": 35100.0
+        }
+      ]
+    }
+  },
+  "lambda_convention_sensitivity_rms_m": {
+    "note": "Comparison of exp(-0.5*(d/lambda_op)^2) at lambda_op=4200 km (lambda_1/e=5940 km) vs 1/e-matched lambda_1/e=4348 km (lambda_op=3074 km) and lambda_1/e=4200 km (lambda_op=2970 km) across all 6 horizons on the same sampled days.",
+    "600": {
+      "lam_op_4200_1e_5940": 1.4135,
+      "lam_1e_4348_op_3074": 1.4117,
+      "lam_1e_4200_op_2970": 1.4114
+    },
+    "1800": {
+      "lam_op_4200_1e_5940": 1.9929,
+      "lam_1e_4348_op_3074": 1.9908,
+      "lam_1e_4200_op_2970": 1.9906
+    },
+    "3600": {
+      "lam_op_4200_1e_5940": 2.2255,
+      "lam_1e_4348_op_3074": 2.2225,
+      "lam_1e_4200_op_2970": 2.2221
+    },
+    "7200": {
+      "lam_op_4200_1e_5940": 2.6311,
+      "lam_1e_4348_op_3074": 2.6244,
+      "lam_1e_4200_op_2970": 2.6235
+    },
+    "14400": {
+      "lam_op_4200_1e_5940": 3.6515,
+      "lam_1e_4348_op_3074": 3.6418,
+      "lam_1e_4200_op_2970": 3.6405
+    },
+    "28800": {
+      "lam_op_4200_1e_5940": 5.8909,
+      "lam_1e_4348_op_3074": 5.8744,
+      "lam_1e_4200_op_2970": 5.8722
+    }
+  }
+}

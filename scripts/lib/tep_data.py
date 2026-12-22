@@ -21,6 +21,9 @@ Schemas differ (``clock_bias_ns``+``sod`` vs ``*_clock_bias_ns``+``timestamps``)
 """
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import math
 import gzip
 import glob
@@ -43,6 +46,38 @@ _PRODUCT_DIRS = {
     "mgex":      [DATA / "ppp_dense"],
     "ionofree":  [DATA / "ppp_dense"],
 }
+
+# RTKLIB $CLK already reports ns. The pre-42703c0 RINEX exporter
+# multiplied this field by 3.33564095. Correct only known legacy bytes.
+LEGACY_MANIFEST = Path(__file__).with_name("legacy_rinex_clocks.json")
+_LEGACY = json.loads(LEGACY_MANIFEST.read_text())
+_EXTRA = os.environ.get("TEP_DENSE_SUPPLEMENT")
+if _EXTRA:
+    _extra_dir = Path(_EXTRA)
+    _PRODUCT_DIRS["precise"].insert(1, _extra_dir)
+    _extra_legacy = json.loads((_extra_dir / "legacy.json").read_text())
+
+
+def _clock_ns(path, values):
+    key = f"{path.parent.name}/{path.name}"
+    expected = _LEGACY.get(key)
+    if _EXTRA and path.parent == _extra_dir:
+        expected = _extra_legacy[path.name]
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Changed supplemental clock file: {path}")
+        return np.asarray(values, float) / 3.33564095
+    x = np.asarray(values, float)
+    if expected and hashlib.sha256(path.read_bytes()).hexdigest() == expected:
+        return x / 3.33564095
+    return x
+
+
+def sample_dates(dates, count):
+    dates = sorted(set(dates))
+    if not dates or count < 1:
+        raise ValueError("Need at least one available and requested date")
+    return [dates[i] for i in np.linspace(0, len(dates)-1, min(count, len(dates))).astype(int)]
+
 
 # Precise analysis-centre receiver-clock products (RINEX CLK, "AR" records).
 # Global, multi-GNSS, satellite-clock error removed -> the arm that can separate
@@ -301,7 +336,7 @@ def available_dates(product: str, year: int | None = None) -> list[str]:
 
 
 def load_series(product: str, date_tag: str, stations: list[str] | None = None,
-                min_valid_frac: float = 0.85, max_jumps: int = 6):
+                min_valid_frac: float = 0.85, max_jumps: int = 6, *, causal_precise=False):
     """
     Load one day of clock residuals for a product family.
 
@@ -329,7 +364,7 @@ def load_series(product: str, date_tag: str, stations: list[str] | None = None,
         z = _read_npz(path)
         if z is None:
             continue
-        clk = next((np.asarray(z[k], float) for k in clock_keys if k in z), None)
+        clk = next((_clock_ns(path, z[k]) for k in clock_keys if k in z), None)
         if clk is None:
             continue
         if "timestamps" in z:
@@ -348,7 +383,7 @@ def load_series(product: str, date_tag: str, stations: list[str] | None = None,
         if sta is None:
             continue
         resid = robust_detrend(clk)
-        if not np.isfinite(resid).any() or np.nanstd(resid) < 1e-6:
+        if not causal_precise and (not np.isfinite(resid).any() or np.nanstd(resid) < 1e-6):
             continue
         nsat = np.asarray(z["nsat"], float)[:n] if "nsat" in z else None
         out[nm] = {"resid": resid, "raw": clk, "t": t, "station": sta, "nsat": nsat}
@@ -359,14 +394,14 @@ def load_series(product: str, date_tag: str, stations: list[str] | None = None,
     # truncation, so one short series does not clip the whole network.
     lens = sorted(len(v["resid"]) for v in out.values())
     ref = next(v for v in out.values() if len(v["resid"]) == lens[-1])
-    grid = np.round(ref["t"]).astype(np.int64)
+    grid = (np.arange(0, 86400, 300) if causal_precise else np.round(ref["t"]).astype(np.int64))
     keep = {}
     for nm, v in out.items():
         tt = np.round(v["t"]).astype(np.int64)
         idx = {int(x): i for i, x in enumerate(tt)}
         sel = np.array([idx.get(int(g), -1) for g in grid])
         hit = sel >= 0
-        if hit.mean() < 0.80:                       # too little overlap with the grid
+        if not causal_precise and hit.mean() < 0.80:                       # too little overlap with the grid
             continue
         for k in ("resid", "raw"):
             a = np.full(len(grid), np.nan)

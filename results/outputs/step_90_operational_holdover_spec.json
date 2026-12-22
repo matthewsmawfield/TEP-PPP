@@ -1,7 +1,7 @@
 {
   "step": 90,
   "title": "Operational holdover specification with confidence intervals",
-  "timestamp": "2026-10-30T14:27:05.486727+00:00",
+  "timestamp": "2026-12-22T13:09:09.415080+00:00",
   "data_source": "Step 56 (phase-resolved TEP, 45 days) and Step 55 (distance-only TEP, 90 days)",
   "conversion": "1 m clock range error = 3.3356 ns time error",
   "reference_specs_ns": {
@@ -13,17 +13,17 @@
   },
   "oscillator_models": "TE(t) = a*t + 0.5*b*t^2; values from manufacturer datasheets",
   "headline": {
-    "1h_TE_ns": 24.7,
+    "1h_TE_ns": 7.4,
     "1h_CI_ns": [
-      22.0,
-      27.4
+      6.6,
+      8.2
     ],
     "1h_beats_OCXO": true,
-    "1h_improvement_vs_TCXO": "146x",
-    "8h_TE_ns": 65.6,
+    "1h_improvement_vs_TCXO": "486x",
+    "8h_TE_ns": 19.6,
     "8h_CI_ns": [
-      62.7,
-      68.9
+      18.8,
+      20.6
     ],
     "8h_beats_Rubidium": true
   },
@@ -32,23 +32,23 @@
       "outage_s": 600,
       "outage_label": "10 min",
       "method": "phase_resolved",
-      "n_eval": 46833,
+      "n_eval": 46015,
       "n_days": 45,
-      "network_aided_TE_rms_ns": 15.7,
+      "network_aided_TE_rms_ns": 4.7,
       "network_aided_TE_ci95_ns": [
-        15.4,
-        16.1
+        4.6,
+        4.8
       ],
-      "distance_only_TE_rms_ns": 15.9,
-      "best_temporal_TE_rms_ns": 19.0,
+      "distance_only_TE_rms_ns": 4.8,
+      "best_temporal_TE_rms_ns": 5.7,
       "free_running_osc_TE_ns": {
         "disciplined TCXO (~$5)": 600.2,
         "disciplined OCXO (~$300)": 6.0,
         "disciplined CSAC (~$1.5k)": 30.0,
         "disciplined Rubidium (~$2k)": 3.0
       },
-      "improvement_vs_free_running_TCXO": "38x",
-      "beats_OCXO": false,
+      "improvement_vs_free_running_TCXO": "127x",
+      "beats_OCXO": true,
       "beats_CSAC": true,
       "beats_Rubidium": false,
       "within_PRTC_A": true,
@@ -58,190 +58,190 @@
         15.5,
         19.0
       ],
-      "gain_vs_distance_only_pct": 1.2,
+      "gain_vs_distance_only_pct": 1.3,
       "gain_vs_distance_only_ci95": [
-        0.4,
-        1.9
+        0.6,
+        2.0
       ]
     },
     {
       "outage_s": 1800,
       "outage_label": "30 min",
       "method": "phase_resolved",
-      "n_eval": 45600,
+      "n_eval": 44968,
       "n_days": 45,
-      "network_aided_TE_rms_ns": 22.1,
+      "network_aided_TE_rms_ns": 6.6,
       "network_aided_TE_ci95_ns": [
-        19.9,
-        24.0
+        6.0,
+        7.2
       ],
-      "distance_only_TE_rms_ns": 22.7,
-      "best_temporal_TE_rms_ns": 30.1,
+      "distance_only_TE_rms_ns": 6.8,
+      "best_temporal_TE_rms_ns": 9.0,
       "free_running_osc_TE_ns": {
         "disciplined TCXO (~$5)": 1801.6,
         "disciplined OCXO (~$300)": 18.4,
         "disciplined CSAC (~$1.5k)": 90.1,
         "disciplined Rubidium (~$2k)": 9.1
       },
-      "improvement_vs_free_running_TCXO": "81x",
-      "beats_OCXO": false,
+      "improvement_vs_free_running_TCXO": "271x",
+      "beats_OCXO": true,
       "beats_CSAC": true,
-      "beats_Rubidium": false,
+      "beats_Rubidium": true,
       "within_PRTC_A": true,
       "within_PRTC_B": true,
-      "gain_vs_best_temporal_pct": 26.5,
+      "gain_vs_best_temporal_pct": 26.4,
       "gain_vs_best_temporal_ci95": [
-        20.1,
-        33.9
+        20.0,
+        33.8
       ],
-      "gain_vs_distance_only_pct": 2.6,
+      "gain_vs_distance_only_pct": 2.8,
       "gain_vs_distance_only_ci95": [
-        1.7,
-        4.1
+        1.9,
+        4.3
       ]
     },
     {
       "outage_s": 3600,
       "outage_label": "1 h",
       "method": "phase_resolved",
-      "n_eval": 44414,
+      "n_eval": 43920,
       "n_days": 45,
-      "network_aided_TE_rms_ns": 24.7,
+      "network_aided_TE_rms_ns": 7.4,
       "network_aided_TE_ci95_ns": [
-        22.0,
-        27.4
+        6.6,
+        8.2
       ],
-      "distance_only_TE_rms_ns": 26.0,
-      "best_temporal_TE_rms_ns": 39.9,
+      "distance_only_TE_rms_ns": 7.8,
+      "best_temporal_TE_rms_ns": 12.0,
       "free_running_osc_TE_ns": {
         "disciplined TCXO (~$5)": 3606.5,
         "disciplined OCXO (~$300)": 37.5,
         "disciplined CSAC (~$1.5k)": 180.6,
         "disciplined Rubidium (~$2k)": 18.4
       },
-      "improvement_vs_free_running_TCXO": "146x",
+      "improvement_vs_free_running_TCXO": "486x",
       "beats_OCXO": true,
       "beats_CSAC": true,
-      "beats_Rubidium": false,
+      "beats_Rubidium": true,
       "within_PRTC_A": true,
       "within_PRTC_B": true,
-      "gain_vs_best_temporal_pct": 38.1,
+      "gain_vs_best_temporal_pct": 38.0,
       "gain_vs_best_temporal_ci95": [
-        31.4,
-        44.9
+        31.2,
+        44.8
       ],
-      "gain_vs_distance_only_pct": 4.8,
+      "gain_vs_distance_only_pct": 5.1,
       "gain_vs_distance_only_ci95": [
-        3.3,
-        7.1
+        3.5,
+        7.4
       ]
     },
     {
       "outage_s": 7200,
       "outage_label": "2 h",
       "method": "phase_resolved",
-      "n_eval": 42208,
+      "n_eval": 41826,
       "n_days": 45,
-      "network_aided_TE_rms_ns": 29.3,
+      "network_aided_TE_rms_ns": 8.8,
       "network_aided_TE_ci95_ns": [
-        26.5,
-        32.4
+        8.0,
+        9.7
       ],
-      "distance_only_TE_rms_ns": 32.3,
-      "best_temporal_TE_rms_ns": 57.2,
+      "distance_only_TE_rms_ns": 9.7,
+      "best_temporal_TE_rms_ns": 17.1,
       "free_running_osc_TE_ns": {
         "disciplined TCXO (~$5)": 7225.9,
         "disciplined OCXO (~$300)": 78.0,
         "disciplined CSAC (~$1.5k)": 362.3,
         "disciplined Rubidium (~$2k)": 37.5
       },
-      "improvement_vs_free_running_TCXO": "247x",
+      "improvement_vs_free_running_TCXO": "823x",
       "beats_OCXO": true,
       "beats_CSAC": true,
       "beats_Rubidium": true,
       "within_PRTC_A": true,
       "within_PRTC_B": true,
-      "gain_vs_best_temporal_pct": 48.8,
+      "gain_vs_best_temporal_pct": 48.7,
       "gain_vs_best_temporal_ci95": [
         43.3,
-        53.6
+        53.5
       ],
-      "gain_vs_distance_only_pct": 9.2,
+      "gain_vs_distance_only_pct": 9.5,
       "gain_vs_distance_only_ci95": [
-        6.6,
-        12.2
+        7.0,
+        12.5
       ]
     },
     {
       "outage_s": 14400,
       "outage_label": "4 h",
       "method": "phase_resolved",
-      "n_eval": 37983,
+      "n_eval": 37647,
       "n_days": 45,
-      "network_aided_TE_rms_ns": 40.6,
+      "network_aided_TE_rms_ns": 12.2,
       "network_aided_TE_ci95_ns": [
-        38.0,
-        43.8
+        11.4,
+        13.1
       ],
-      "distance_only_TE_rms_ns": 47.3,
-      "best_temporal_TE_rms_ns": 85.9,
+      "distance_only_TE_rms_ns": 14.2,
+      "best_temporal_TE_rms_ns": 25.8,
       "free_running_osc_TE_ns": {
         "disciplined TCXO (~$5)": 14503.7,
         "disciplined OCXO (~$300)": 167.8,
         "disciplined CSAC (~$1.5k)": 729.3,
         "disciplined Rubidium (~$2k)": 78.0
       },
-      "improvement_vs_free_running_TCXO": "357x",
+      "improvement_vs_free_running_TCXO": "1191x",
       "beats_OCXO": true,
       "beats_CSAC": true,
       "beats_Rubidium": true,
       "within_PRTC_A": true,
-      "within_PRTC_B": false,
-      "gain_vs_best_temporal_pct": 52.7,
+      "within_PRTC_B": true,
+      "gain_vs_best_temporal_pct": 52.8,
       "gain_vs_best_temporal_ci95": [
-        49.0,
-        55.7
+        49.1,
+        55.8
       ],
-      "gain_vs_distance_only_pct": 14.1,
+      "gain_vs_distance_only_pct": 14.4,
       "gain_vs_distance_only_ci95": [
-        11.0,
-        17.2
+        11.4,
+        17.5
       ]
     },
     {
       "outage_s": 28800,
       "outage_label": "8 h",
       "method": "phase_resolved",
-      "n_eval": 29498,
+      "n_eval": 29270,
       "n_days": 45,
-      "network_aided_TE_rms_ns": 65.6,
+      "network_aided_TE_rms_ns": 19.6,
       "network_aided_TE_ci95_ns": [
-        62.7,
-        68.9
+        18.8,
+        20.6
       ],
-      "distance_only_TE_rms_ns": 79.2,
-      "best_temporal_TE_rms_ns": 148.0,
+      "distance_only_TE_rms_ns": 23.8,
+      "best_temporal_TE_rms_ns": 44.3,
       "free_running_osc_TE_ns": {
         "disciplined TCXO (~$5)": 29214.7,
         "disciplined OCXO (~$300)": 383.4,
         "disciplined CSAC (~$1.5k)": 1477.3,
         "disciplined Rubidium (~$2k)": 168.1
       },
-      "improvement_vs_free_running_TCXO": "445x",
+      "improvement_vs_free_running_TCXO": "1487x",
       "beats_OCXO": true,
       "beats_CSAC": true,
       "beats_Rubidium": true,
       "within_PRTC_A": true,
-      "within_PRTC_B": false,
+      "within_PRTC_B": true,
       "gain_vs_best_temporal_pct": 55.7,
       "gain_vs_best_temporal_ci95": [
         53.5,
         57.7
       ],
-      "gain_vs_distance_only_pct": 17.1,
+      "gain_vs_distance_only_pct": 17.3,
       "gain_vs_distance_only_ci95": [
-        14.6,
-        19.8
+        14.8,
+        19.9
       ]
     }
   ],
@@ -269,15 +269,15 @@
     },
     "TEP_aided_TCXO_5": {
       "cost": "$5 + network link (marginal cost ~$0)",
-      "TE_at_1h_ns": 24.7,
-      "TE_at_8h_ns": 65.6,
+      "TE_at_1h_ns": 7.4,
+      "TE_at_8h_ns": 19.6,
       "TE_at_1h_ci_ns": [
-        22.0,
-        27.4
+        6.6,
+        8.2
       ],
       "TE_at_8h_ci_ns": [
-        62.7,
-        68.9
+        18.8,
+        20.6
       ]
     },
     "free_running_OCXO_300": {
@@ -290,7 +290,7 @@
       "TE_at_1h_ns": 18.37584,
       "TE_at_8h_ns": 168.05376
     },
-    "summary": "A $5 TCXO with TEP network aiding holds time to 25 ns at 1 h (vs 3606 ns free-running, 37 ns for a $300 OCXO) and 66 ns at 8 h (vs 29215 ns free-running, 168 ns for a $2,000 Rubidium). The TEP-aided TCXO outperforms the $300 OCXO at every duration beyond 30 min and approaches the $2,000 Rubidium beyond 2 h, at marginal cost zero."
+    "summary": "A $5 TCXO with TEP network aiding holds time to 7 ns at 1 h (vs 3606 ns free-running, 37 ns for a $300 OCXO) and 20 ns at 8 h (vs 29215 ns free-running, 168 ns for a $2,000 Rubidium). The TEP-aided TCXO falls below nominal datasheet drift of the $300 OCXO from 10 min onward and the $2,000 Rubidium standard from 30 min onward, at marginal cost zero."
   },
   "note": "Confidence intervals are derived from the day-clustered bootstrap gain CIs in Step 56 (4000 resamples). The CI on the absolute RMS is approximated from the gain CI; it slightly underestimates the true width because it treats the baseline RMS as known exactly. The gain CI itself captures the dominant source of uncertainty (day-to-day variability in the prediction ratio)."
 }

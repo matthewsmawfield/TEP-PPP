@@ -93,6 +93,7 @@ def records(a, b, doy, dense, atx):
         return None
     oa, xa, ta_, na_ = da
     ob, xb, tb_, nb_ = db
+    zhda, zhdb = s68.saastamoinen_zhd(xa), s68.saastamoinen_zhd(xb)
     bvec = xb - xa
     blen = float(np.linalg.norm(bvec)) / 1000.0
     bhat = bvec / max(np.linalg.norm(bvec), 1e-9)
@@ -114,13 +115,13 @@ def records(a, b, doy, dense, atx):
         ga_r, gb_r = geo[ref]
         car = s68.pcv_correction(atx, ta_, na_, ga_r[6], ga_r[7]) or 0.0
         cbr = s68.pcv_correction(atx, tb_, nb_, gb_r[6], gb_r[7]) or 0.0
-        sd_ref = ((oa[s][ref] - car) - (ob[s][ref] - cbr)) - (ga_r[0] - gb_r[0])
+        sd_ref = ((oa[s][ref] - car - zhda * ga_r[3]) - (ob[s][ref] - cbr - zhdb * gb_r[3])) - (ga_r[0] - gb_r[0])
         for p, (ga, gb) in geo.items():
             if p == ref:
                 continue
             ca = s68.pcv_correction(atx, ta_, na_, ga[6], ga[7]) or 0.0
             cb = s68.pcv_correction(atx, tb_, nb_, gb[6], gb[7]) or 0.0
-            dd = (((oa[s][p] - ca) - (ob[s][p] - cb)) - (ga[0] - gb[0])) - sd_ref
+            dd = (((oa[s][p] - ca - zhda * ga[3]) - (ob[s][p] - cb - zhdb * gb[3])) - (ga[0] - gb[0])) - sd_ref
             T = float(np.dot(np.cross(ga[1], ga_r[1]), bhat))
             gN = ga[5] * np.cos(ga[4]) - ga_r[5] * np.cos(ga_r[4])
             gE = ga[5] * np.sin(ga[4]) - ga_r[5] * np.sin(ga_r[4])
@@ -156,8 +157,10 @@ def arcs_local(recs):
     return keep
 
 
-def cell(az_deg, el_deg):
-    ia = int(np.clip(np.floor((az_deg % 360.0) / (360.0 / N_AZ)), 0, N_AZ - 1))
+def cell(az_rad, el_deg):
+    """sat_geom returns az in radians [-pi, pi] and el in degrees [0, 90]."""
+    az_deg = float(np.degrees(az_rad)) % 360.0
+    ia = int(np.clip(np.floor(az_deg / (360.0 / N_AZ)), 0, N_AZ - 1))
     ie = int(np.clip(np.floor(el_deg / (EL_MAX / N_EL)), 0, N_EL - 1))
     return ia * N_EL + ie
 
@@ -239,7 +242,7 @@ def main():
         # --- validation: does this estimator recover an injected holonomy? ---
         rec_inj = []
         for amp in INJECT:
-            bi = slope(X, y + amp * T)
+            bi = slope(X, y.copy() + amp * T)
             if bi is not None:
                 rec_inj.append((bi - b0) / amp)
         recov = float(np.median(rec_inj)) if rec_inj else None
@@ -313,7 +316,7 @@ def main():
             bg = slope(Xg, yy)
             if bg is None:
                 continue
-            rc_i = [(slope(Xg, yy + amp * Tg) - bg) / amp for amp in INJECT]
+            rc_i = [(slope(Xg, yy.copy() + amp * Tg) - bg) / amp for amp in INJECT]
             nl = []
             for _ in range(60):
                 Ts = Tg.copy()

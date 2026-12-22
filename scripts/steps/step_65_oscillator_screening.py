@@ -80,7 +80,7 @@ def _load_dense_day(dt):
         z = td._read_npz(p)
         if z is None or "precise_clock_bias_ns" not in z:
             continue
-        clk = np.asarray(z["precise_clock_bias_ns"], float)
+        clk = np.asarray(z["precise_clock_bias_ns"], float) / 3.33564095
         t = (np.asarray(z["timestamps"], float)
              if "timestamps" in z else np.arange(len(clk)) * 30.0)
         n = min(len(clk), len(t))

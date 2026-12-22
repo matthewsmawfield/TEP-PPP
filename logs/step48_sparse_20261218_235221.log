@@ -1,0 +1,62 @@
+  DOY 100: checkpoint config mismatch, recomputing
+  DOY 101: checkpoint config mismatch, recomputing
+  DOY 102: checkpoint config mismatch, recomputing
+  DOY 103: checkpoint config mismatch, recomputing
+  DOY 104: checkpoint config mismatch, recomputing
+  DOY 105: checkpoint config mismatch, recomputing
+  DOY 106: checkpoint config mismatch, recomputing
+  running 7 day(s) across 7 workers
+  DOY 105: phase Gram from DOY 104: 11/13 stations, mean_phase_cos=0.896
+  DOY 100: phase Gram from DOY 99: 11/13 stations, mean_phase_cos=0.831
+  DOY 104: phase Gram from DOY 103: 11/13 stations, mean_phase_cos=0.961
+  DOY 106: phase Gram from DOY 105: 11/13 stations, mean_phase_cos=0.884
+  DOY 105: precise kriging: 10/12 stations with precise clocks
+  DOY 105: 12 stations with full-sky clocks (event_days=-2.0)
+  DOY 103: phase Gram from DOY 102: 11/13 stations, mean_phase_cos=0.912
+  DOY 100: precise kriging: 10/12 stations with precise clocks
+  DOY 100: 12 stations with full-sky clocks (event_days=3.0)
+  DOY 104: precise kriging: 10/12 stations with precise clocks
+  DOY 102: phase Gram from DOY 101: 11/13 stations, mean_phase_cos=0.864
+  DOY 104: 12 stations with full-sky clocks (event_days=-1.0)
+  DOY 106: precise kriging: 10/12 stations with precise clocks
+  DOY 106: 12 stations with full-sky clocks (event_days=-3.0)
+  DOY 101: phase Gram from DOY 100: 11/13 stations, mean_phase_cos=0.930
+  DOY 103: precise kriging: 10/12 stations with precise clocks
+  DOY 103: 12 stations with full-sky clocks (event_days=0.0)
+  DOY 102: precise kriging: 10/12 stations with precise clocks
+  DOY 102: 12 stations with full-sky clocks (event_days=1.0)
+  DOY 101: precise kriging: 10/12 stations with precise clocks
+  DOY 101: 12 stations with full-sky clocks (event_days=2.0)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 2157, in _accumulate_day
+    kres_abs_wide_pg_diff, _, _ = _krige_phase_gram(
+                                  ~~~~~~~~~~~~~~~~~^
+        xyz[tgt], rx, abs_wide_diff, ref_names_list, tgt,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        phase_gram_data)
+        ^^^^^^^^^^^^^^^^
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 731, in _krige_phase_gram
+    rv = rv[in_gram]
+         ~~^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 11 but size of corresponding boolean axis is 9
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 3493, in <module>
+    main()
+    ~~~~^^
+  File "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-PPP/scripts/steps/step_48_three_satellite.py", line 2804, in main
+    partials[d] = fut.result()
+                  ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 11 but size of corresponding boolean axis is 9

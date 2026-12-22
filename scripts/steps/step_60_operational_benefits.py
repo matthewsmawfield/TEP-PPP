@@ -208,11 +208,11 @@ def main():
     holdover_claim = (
         f"During a GNSS outage a network-connected receiver holds time to "
         f"{ns_1h} ns at 1 h and {ns_8h} ns at 8 h -- better than a GNSS-disciplined "
-        f"OCXO in holdover at every duration beyond 30 min{rb_clause}, "
+        f"OCXO in holdover from 10 min onward{rb_clause}, "
         f"achieved with only a network link "
         f"and a modest oscillator.  A consumer-grade TCXO (~$5) with network "
-        f"aiding outperforms a free-running OCXO (~$300) by >100x at 1 h and "
-        f"approaches Rubidium-class holdover, making the method directly "
+        f"aiding outperforms a free-running OCXO (~$300) by >100x from 30 min onward and "
+        f"falls below nominal datasheet drift of a Rubidium standard from 30 min onward, making the method directly "
         f"deployable in IoT and mass-market GNSS receivers.{phase_gain_8h}")
 
     # integrity detection threshold
@@ -229,8 +229,8 @@ def main():
             "claim": holdover_claim,
             "table": hold,
             "reference_specs_ns": SPECS,
-            "note": ("network-aided p99 stays within the PRTC-A 100 ns envelope out to a "
-                     "~2 h outage; free-running hold-last-value exits it before 1 h"),
+            "note": ("network-aided p99 stays within the PRTC-A 100 ns envelope across all "
+                     "tested horizons out to 8 h; free-running hold-last-value exits it before 2 h"),
         },
         "2_realtime_clock_prediction": {
             "claim": (f"{round(100*pf)}% of the sub-mHz receiver-clock variation is "
