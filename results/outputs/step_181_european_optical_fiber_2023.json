@@ -1,7 +1,7 @@
 {
   "step": 181,
   "title": "European optical-fiber clock network reanalysis (Pizzocaro et al. 2026, PRR 8, 033250)",
-  "timestamp": "2026-12-11T13:54:42.314403+00:00",
+  "timestamp": "2026-12-27T09:14:57.693722+00:00",
   "dataset_doi": "10.5281/zenodo.16539534",
   "publication_doi": "10.1103/l4bh-ryxs",
   "campaign_window": "MJD 59999-60064 (24 Feb - 30 Apr 2023)",
@@ -37,7 +37,7 @@
       "distance_bins_km": [
         0.0,
         705.0,
-        755.0,
+        835.5,
         915.0
       ],
       "distance_bin_mean_tau_DL_1e18": [
@@ -1085,13 +1085,13 @@
           "clock_only_residual_std_1e18": -9.53
         },
         "PTB_Yb_CombKnoten-INRIM_ITYb1": {
-          "baseline_km": 755.0,
+          "baseline_km": 835.5,
           "tau_DL_1e18": 14.81,
           "clock_only_pred_std_1e18": 19.55,
           "clock_only_residual_std_1e18": -12.77
         },
         "INRIM_ITYb1-PTB_Sr3_CombKnoten": {
-          "baseline_km": 755.0,
+          "baseline_km": 835.5,
           "tau_DL_1e18": 27.92,
           "clock_only_pred_std_1e18": 23.8,
           "clock_only_residual_std_1e18": 14.6
@@ -1112,9 +1112,9 @@
       "frac_v2_explained": 0.9049
     },
     "clock_plus_geodesic_link": {
-      "geodesic_coef_std_1e18_per_Mm": 5.545,
-      "sse": 112186.3,
-      "frac_v2_explained": 0.9044
+      "geodesic_coef_std_1e18_per_Mm": 5.937,
+      "sse": 111891.9,
+      "frac_v2_explained": 0.9046
     },
     "leave_inrimityb1_out": {
       "per_clock_wander_std_1e18": {
@@ -1371,7 +1371,7 @@
     },
     "PTB_Yb_CombKnoten-INRIM_ITYb1": {
       "architecture": "Ion x Lattice (remote)",
-      "baseline_km": 755.0,
+      "baseline_km": 835.5,
       "fiber_km": 2393.0,
       "published_birge": 1.55,
       "n_hours": 76.26,
@@ -1379,8 +1379,8 @@
       "weighted_mean_offset_1e18": 113.61,
       "daily_std_1e18": 34.97,
       "adev_1000s_1e18": 98.65,
-      "adev_20000s_1e18": NaN,
-      "adev_20000s_over_wn": NaN,
+      "adev_20000s_1e18": null,
+      "adev_20000s_over_wn": null,
       "birge_vs_1000s_wn": 1.216,
       "dersimonian_laird_and_40ks": {
         "n_valid_seconds": 274615,
@@ -1405,7 +1405,7 @@
     },
     "INRIM_ITYb1-PTB_Sr3_CombKnoten": {
       "architecture": "Lattice x Lattice (remote)",
-      "baseline_km": 755.0,
+      "baseline_km": 835.5,
       "fiber_km": 2393.0,
       "published_birge": 1.68,
       "n_hours": 56.37,
@@ -1413,8 +1413,8 @@
       "weighted_mean_offset_1e18": -62.14,
       "daily_std_1e18": 40.69,
       "adev_1000s_1e18": 96.05,
-      "adev_20000s_1e18": NaN,
-      "adev_20000s_over_wn": NaN,
+      "adev_20000s_1e18": null,
+      "adev_20000s_over_wn": null,
       "birge_vs_1000s_wn": 1.387,
       "dersimonian_laird_and_40ks": {
         "n_valid_seconds": 202965,
@@ -1447,8 +1447,8 @@
       "weighted_mean_offset_1e18": -105.84,
       "daily_std_1e18": 36.59,
       "adev_1000s_1e18": 102.6,
-      "adev_20000s_1e18": NaN,
-      "adev_20000s_over_wn": NaN,
+      "adev_20000s_1e18": null,
+      "adev_20000s_over_wn": null,
       "birge_vs_1000s_wn": 1.061,
       "dersimonian_laird_and_40ks": {
         "n_valid_seconds": 141224,
@@ -1481,7 +1481,7 @@
       "pearson_r": -0.6252,
       "pearson_p": 0.012685038152587678,
       "spearman_rho": -0.6357,
-      "spearman_p": 0.0108607461687898
+      "spearman_p": 0.010860746168789804
     },
     {
       "bin_hours": 1.0,
@@ -1489,9 +1489,9 @@
       "pair_2": "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten",
       "n_bins": 131,
       "pearson_r": -0.1756,
-      "pearson_p": 0.04485710139875936,
+      "pearson_p": 0.0448571013987592,
       "spearman_rho": -0.1125,
-      "spearman_p": 0.2009176941825957
+      "spearman_p": 0.20091769418259567
     },
     {
       "bin_hours": 1.0,
@@ -1501,7 +1501,7 @@
       "pearson_r": -0.2412,
       "pearson_p": 0.08182196658283088,
       "spearman_rho": -0.3115,
-      "spearman_p": 0.02318599489065292
+      "spearman_p": 0.02318599489065293
     },
     {
       "bin_hours": 1.0,
@@ -1511,7 +1511,7 @@
       "pearson_r": -0.5486,
       "pearson_p": 0.042210375925965916,
       "spearman_rho": -0.6879,
-      "spearman_p": 0.006540042491841914
+      "spearman_p": 0.0065400424918419155
     },
     {
       "bin_hours": 1.0,
@@ -1521,7 +1521,7 @@
       "pearson_r": 0.5907,
       "pearson_p": 0.026117290426953467,
       "spearman_rho": 0.622,
-      "spearman_p": 0.017550315290540047
+      "spearman_p": 0.017550315290540023
     },
     {
       "bin_hours": 3.0,
@@ -1551,7 +1551,7 @@
       "pearson_r": -0.6021,
       "pearson_p": 0.0008915852676538402,
       "spearman_rho": -0.6764,
-      "spearman_p": 0.0001072319876546711
+      "spearman_p": 0.00010723198765467123
     },
     {
       "bin_hours": 3.0,
@@ -1559,7 +1559,7 @@
       "pair_2": "SYRTE_Hg-INRIM_ITYb1",
       "n_bins": 12,
       "pearson_r": -0.6533,
-      "pearson_p": 0.021228055785397874,
+      "pearson_p": 0.021228055785398,
       "spearman_rho": -0.2797,
       "spearman_p": 0.37856866966230307
     },
@@ -1571,7 +1571,7 @@
       "pearson_r": -0.4769,
       "pearson_p": 0.028838605467907338,
       "spearman_rho": -0.4766,
-      "spearman_p": 0.028928327683357725
+      "spearman_p": 0.028928327683357735
     },
     {
       "bin_hours": 6.0,
@@ -1579,9 +1579,9 @@
       "pair_2": "PTB_Yb_CombKnoten-INRIM_ITYb1",
       "n_bins": 21,
       "pearson_r": -0.624,
-      "pearson_p": 0.0025041371385476885,
+      "pearson_p": 0.002504137138547667,
       "spearman_rho": -0.6026,
-      "spearman_p": 0.003839267741778838
+      "spearman_p": 0.003839267741778839
     },
     {
       "bin_hours": 6.0,
@@ -1591,7 +1591,7 @@
       "pearson_r": -0.7824,
       "pearson_p": 0.002632782289607267,
       "spearman_rho": -0.7972,
-      "spearman_p": 0.0019003677255282686
+      "spearman_p": 0.0019003677255282697
     },
     {
       "bin_hours": 6.0,
@@ -1599,13 +1599,63 @@
       "pair_2": "PTB_Yb_CombKnoten-NPL_Sr1",
       "n_bins": 36,
       "pearson_r": -0.2081,
-      "pearson_p": 0.22317206998019798,
+      "pearson_p": 0.22317206998019767,
       "spearman_rho": -0.3879,
-      "spearman_p": 0.019406013788356657
+      "spearman_p": 0.019406013788356654
     }
   ],
   "disjoint_pair_multiplicity_summary": {
     "n_eligible_tests_across_1h_3h_6h": 118,
     "n_nominal_p_lt_0_05": 13
-  }
+  },
+  "_nonfinite_values": [
+    {
+      "path": [
+        "architecture_matrix",
+        "PTB_Yb_CombKnoten-INRIM_ITYb1",
+        "adev_20000s_1e18"
+      ],
+      "value": "NaN"
+    },
+    {
+      "path": [
+        "architecture_matrix",
+        "PTB_Yb_CombKnoten-INRIM_ITYb1",
+        "adev_20000s_over_wn"
+      ],
+      "value": "NaN"
+    },
+    {
+      "path": [
+        "architecture_matrix",
+        "INRIM_ITYb1-PTB_Sr3_CombKnoten",
+        "adev_20000s_1e18"
+      ],
+      "value": "NaN"
+    },
+    {
+      "path": [
+        "architecture_matrix",
+        "INRIM_ITYb1-PTB_Sr3_CombKnoten",
+        "adev_20000s_over_wn"
+      ],
+      "value": "NaN"
+    },
+    {
+      "path": [
+        "architecture_matrix",
+        "INRIM_ITYb1-NPL_Sr1",
+        "adev_20000s_1e18"
+      ],
+      "value": "NaN"
+    },
+    {
+      "path": [
+        "architecture_matrix",
+        "INRIM_ITYb1-NPL_Sr1",
+        "adev_20000s_over_wn"
+      ],
+      "value": "NaN"
+    }
+  ]
 }

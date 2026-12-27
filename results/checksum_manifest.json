@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-22T13:37:15.666169+00:00",
+  "generated": "2026-12-27T12:45:55.706776+00:00",
   "project": "TEP-PPP",
-  "version": "0.8",
+  "version": "0.9",
   "codename": "Pune",
   "files": {
     "results/figures/step_06_falsification.png": {
@@ -650,9 +650,14 @@
       "modified": "2026-10-30T01:26:27"
     },
     "results/outputs/step_181_european_optical_fiber_2023.json": {
-      "sha256": "2611e62060d03e7e3cd900e943ce1608b6f5bb89db2be99a4c0d202a5cf40097",
-      "size_bytes": 57001,
-      "modified": "2026-12-11T16:54:42"
+      "sha256": "86efc75a9a9eae99a08a2450ad4edd89f01ade9dc919cff4b2bf9c434c49fe2c",
+      "size_bytes": 57976,
+      "modified": "2026-12-27T14:53:35"
+    },
+    "results/outputs/step_181b_rocit2022_and_2026_optical_links.json": {
+      "sha256": "29795d770e90448ec62470f996c64b0bc8a866847d7f791796f7e9e514667660",
+      "size_bytes": 36391,
+      "modified": "2026-12-27T13:00:52"
     },
     "results/outputs/step_181c_mask_preserving_null.json": {
       "sha256": "ef13704bf76f788cfe28f07e66f9d3f6ca77a9c15478f53f6a81f206e2d29f80",

@@ -6,45 +6,50 @@ const { createManuscriptContext, injectPlaceholders } = require('./manuscript-da
 
 class HTMLToMarkdownConverter {
     decodeEntities(text) {
+        const named = {
+            amp: '&', lt: '<', gt: '>', quot: '"', apos: "'",
+            nbsp: ' ', thinsp: ' ', ensp: ' ', emsp: ' ',
+            mdash: '—', ndash: '–', minus: '−',
+            lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”',
+            sbquo: '‚', bdquo: '„', hellip: '…', sect: '§', deg: '°',
+            bull: '•', middot: '·', dagger: '†', Dagger: '‡', permil: '‰',
+            plusmn: '±', times: '×', divide: '÷',
+            ne: '≠', le: '≤', ge: '≥', sim: '∼', approx: '≈', asymp: '≈', equiv: '≡',
+            prop: '∝', varpi: 'ϖ', gg: '≫', ll: '≪', gsim: '≳', lsim: '≲',
+            infin: '∞', radic: '√', sup1: '¹', sup2: '²', sup3: '³',
+            prime: '′', Prime: '″', sum: '∑', prod: '∏', part: '∂', nabla: '∇',
+            int: '∫', forall: '∀', exist: '∃', empty: '∅', isin: '∈', notin: '∉',
+            perp: '⊥', oplus: '⊕', otimes: '⊗', Box: '□',
+            sup: '⊃', sub: '⊂', supe: '⊇', sube: '⊆', cap: '∩', cup: '∪',
+            wedge: '∧', vee: '∨', odot: '⊙', sdot: '⋅', circ: '∘', ell: 'ℓ',
+            hbar: 'ħ', micro: 'µ', pm: '±', oint: '∮', Oscr: '𝒪',
+            rarr: '→', larr: '←', harr: '↔', rArr: '⇒', lArr: '⇐', hArr: '⇔',
+            alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', zeta: 'ζ',
+            eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ',
+            nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ',
+            upsilon: 'υ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+            Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ',
+            Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+            vartheta: 'ϑ', thetasym: 'ϑ', varphi: 'ϕ',
+            aacute: 'á', Aacute: 'Á', agrave: 'à', Agrave: 'À', acirc: 'â', Acirc: 'Â', auml: 'ä', Auml: 'Ä', atilde: 'ã', Atilde: 'Ã', aring: 'å', Aring: 'Å',
+            eacute: 'é', Eacute: 'É', egrave: 'è', Egrave: 'È', ecirc: 'ê', Ecirc: 'Ê', euml: 'ë', Euml: 'Ë',
+            iacute: 'í', Iacute: 'Í', igrave: 'ì', Igrave: 'Ì', icirc: 'î', Icirc: 'Î', iuml: 'ï', Iuml: 'Ï',
+            oacute: 'ó', Oacute: 'Ó', ograve: 'ò', Ograve: 'Ò', ocirc: 'ô', Ocirc: 'Ô', ouml: 'ö', Ouml: 'Ö', otilde: 'õ', Otilde: 'Õ',
+            uacute: 'ú', Uacute: 'Ú', ugrave: 'ù', Ugrave: 'Ù', ucirc: 'û', Ucirc: 'Û', uuml: 'ü', Uuml: 'Ü',
+            yacute: 'ý', Yacute: 'Ý', yuml: 'ÿ',
+            ccedil: 'ç', Ccedil: 'Ç', ntilde: 'ñ', Ntilde: 'Ñ', nacute: 'ń', Nacute: 'Ń',
+            scaron: 'š', Scaron: 'Š', ccaron: 'č', Ccaron: 'Č', rcaron: 'ř', Rcaron: 'Ř', zcaron: 'ž', Zcaron: 'Ž',
+            oslash: 'ø', Oslash: 'Ø', aelig: 'æ', AElig: 'Æ', szlig: 'ß',
+            check: '✔', cross: '✘'
+        };
         return text
-            .replace(/\u00a0/g, ' ')
-            .replace(/&amp;/g, '&')
-            .replace(/&lt;/g, '<')
-            .replace(/&gt;/g, '>')
-            .replace(/&nbsp;/g, ' ')
-            .replace(/&ndash;/g, '-')
-            .replace(/&mdash;/g, '-')
-            .replace(/&minus;/g, '−')
-            .replace(/&hellip;/g, '…')
-            .replace(/&middot;/g, '·')
-            .replace(/&micro;/g, 'µ')
-            .replace(/&times;/g, '×')
-            .replace(/&deg;/g, '°')
-            .replace(/&plusmn;/g, '±')
-            .replace(/&le;/g, '≤')
-            .replace(/&ge;/g, '≥')
-            .replace(/&sim;/g, '~')
-            .replace(/&approx;/g, '≈')
-            .replace(/&asymp;/g, '≈')
-            .replace(/&rarr;/g, '→')
-            .replace(/&infin;/g, '∞')
-            .replace(/&Sigma;/g, 'Σ')
-            .replace(/&Delta;/g, 'Δ')
-            .replace(/&lambda;/g, 'λ')
-            .replace(/&mu;/g, 'μ')
-            .replace(/&sigma;/g, 'σ')
-            .replace(/&alpha;/g, 'α')
-            .replace(/&phi;/g, 'φ')
-            .replace(/&nabla;/g, '∇')
-            .replace(/&ldquo;/g, '"')
-            .replace(/&rdquo;/g, '"')
-            .replace(/&lsquo;/g, "'")
-            .replace(/&rsquo;/g, "'")
-            .replace(/&eacute;/g, 'é')
-            .replace(/&uuml;/g, 'ü')
-            .replace(/&auml;/g, 'ä')
-            .replace(/&sect;/g, '§')
-            .replace(/&dollar;/g, '$');
+            .replace(/&([a-zA-Z]+);/g, (match, name) => named[name] !== undefined ? named[name] : match)
+            .replace(/&#(\d+);/g, (match, num) => {
+                try { return String.fromCodePoint(Number(num)); } catch(e) { return match; }
+            })
+            .replace(/&#x([0-9a-fA-F]+);/g, (match, hex) => {
+                try { return String.fromCodePoint(parseInt(hex, 16)); } catch(e) { return match; }
+            });
     }
 
     cleanInline(html) {
@@ -81,6 +86,16 @@ class HTMLToMarkdownConverter {
 
     htmlToMarkdown(html) {
         let text = this.decodeEntities(html);
+
+        // Protect inline <code>...</code> spans before math protection, since code
+        // content may contain literal '$' characters (e.g. the RTKLIB $CLK record)
+        // that must never be treated as math delimiters.
+        const codeSpans = [];
+        text = text.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (match, content) => {
+            const key = `__ICODE_${codeSpans.length}__`;
+            codeSpans.push(content);
+            return key;
+        });
 
         // Protect all math content ($...$ and $$...$$) before ANY HTML processing.
         // LaTeX math may contain '<' and '>' characters that would otherwise be
@@ -129,7 +144,6 @@ class HTMLToMarkdownConverter {
             .replace(/<br\s*\/?>/gi, '\n')
             .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**')
             .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*')
-            .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, '`$1`')
             .replace(/<sub\b[^>]*>([\s\S]*?)<\/sub>/gi, '<sub>$1</sub>')
             .replace(/<sup\b[^>]*>([\s\S]*?)<\/sup>/gi, '<sup>$1</sup>')
             .replace(/<\/?div[^>]*>/gi, '\n')
@@ -147,8 +161,11 @@ class HTMLToMarkdownConverter {
 
         // Restore math content
         text = text.replace(/(\$\$?)__MATH_(\d+)__\1/g, (match, delim, idx) => {
-            return `${delim}${mathBlocks[idx]}${delim}`;
+            return `${delim}${this.decodeEntities(mathBlocks[idx])}${delim}`;
         });
+
+        // Restore inline code spans (content preserved literally, including '$')
+        text = text.replace(/__ICODE_(\d+)__/g, (match, idx) => '`' + codeSpans[idx] + '`');
 
         return text;
     }

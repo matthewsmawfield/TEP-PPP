@@ -279,7 +279,7 @@ def build_metadata_dict(meta):
         # Core identification
         'Title': meta['title'],
         'Author': meta['author'],
-        'Creator': meta['author'],
+        'PDF:Creator': meta['author'],
         
         # Abstract/Subject
         'Subject': subject,

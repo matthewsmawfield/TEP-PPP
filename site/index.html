@@ -25,7 +25,7 @@
     <link rel="canonical" href="https://mlsmawfield.com/tep/ppp/">
     
     <!-- Alternate PDF Version (for Google Scholar) -->
-    <link rel="alternate" type="application/pdf" title="Temporal Equivalence Principle: Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging" href="https://mlsmawfield.com/tep/ppp/public/docs/B33-TEP-PPP-v0.8-Pune.pdf">
+    <link rel="alternate" type="application/pdf" title="Temporal Equivalence Principle: Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging" href="https://mlsmawfield.com/tep/ppp/public/docs/B33-TEP-PPP-v0.9-Pune.pdf">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
@@ -41,8 +41,8 @@
     <meta property="og:site_name" content="TEP-PPP">
     <meta property="article:author" content="Matthew Lukin Smawfield">
     <meta property="article:published_time" content="2026-10-29T00:00:00Z">
-    <meta property="article:modified_time" content="2026-12-22T00:00:00Z">
-    <meta property="og:updated_time" content="2026-12-22T00:00:00Z">
+    <meta property="article:modified_time" content="2026-12-27T00:00:00Z">
+    <meta property="og:updated_time" content="2026-12-27T00:00:00Z">
     <meta property="article:section" content="Physics">
     <meta property="article:tag" content="GNSS">
     <meta property="article:tag" content="Precise Point Positioning">
@@ -82,7 +82,7 @@
     <meta name="citation_doi" content="10.5281/zenodo.23704945">
     <meta name="citation_abstract_html_url" content="https://mlsmawfield.com/tep/ppp/">
     <meta name="citation_fulltext_html_url" content="https://mlsmawfield.com/tep/ppp/">
-    <meta name="citation_pdf_url" content="https://mlsmawfield.com/tep/ppp/public/docs/B33-TEP-PPP-v0.8-Pune.pdf">
+    <meta name="citation_pdf_url" content="https://mlsmawfield.com/tep/ppp/public/docs/B33-TEP-PPP-v0.9-Pune.pdf">
     <meta name="citation_author_orcid" content="https://orcid.org/0009-0003-8219-3159">
     <meta name="citation_language" content="en">
     <meta name="citation_keywords" content="Temporal Equivalence Principle; GNSS; PPP; geodesy; relativity; TEP">
@@ -162,8 +162,8 @@
         ]
       },
       "datePublished": "2026-10-29",
-      "dateModified": "2026-12-22",
-      "version": "v0.8 (Pune)",
+      "dateModified": "2026-12-27",
+      "version": "v0.9 (Pune)",
       "publisher": {
         "@type": "Organization",
         "name": "Independent Research",
@@ -279,6 +279,7 @@
     <script>
         window.MathJax = {
             tex: {
+                tags: 'all',
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']],
                 processEscapes: true,
@@ -835,6 +836,34 @@
                 break-after: avoid;
             }
         }
+    
+        /* TEP-STD-EQUATION-BOX */
+        .equation, pre.equation, p.equation {
+            position: relative;
+            text-align: center;
+            margin: 18px 0;
+            padding: 12px 18px;
+            background-color: rgba(28, 46, 74, 0.035);
+            border: 1px solid rgba(28, 46, 74, 0.12);
+            border-radius: 4px;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: auto;
+            overflow-y: hidden;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .equation mjx-container[display="true"] {
+            margin: 0 !important;
+            max-width: 100%;
+        }
+        @media print {
+            .equation, pre.equation, p.equation {
+                overflow: visible !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
     </style>
   </head>
   <body>
@@ -842,9 +871,9 @@
         <img src="public/image.webp" alt="TEP-PPP System" class="header-image">
         <h1 class="title">Temporal Equivalence Principle: Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging</h1>
         <div class="author">Matthew Lukin Smawfield</div>
-        <div class="version">Version: v0.8 (Pune)</div>
-        <div class="date">First published: 29 October 2026 · Last updated: 22 December 2026</div>
-        <div class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.23704945">10.5281/zenodo.23704945</a><a class="pdf-link no-print" href="public/docs/B33-TEP-PPP-v0.8-Pune.pdf" aria-label="Download PDF (v0.8)" title="Download PDF (v0.8)">
+        <div class="version">Version: v0.9 (Pune)</div>
+        <div class="date">First published: 29 October 2026 · Last updated: 27 December 2026</div>
+        <div class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.23704945">10.5281/zenodo.23704945</a><a class="pdf-link no-print" href="public/docs/B33-TEP-PPP-v0.9-Pune.pdf" aria-label="Download PDF (v0.9)" title="Download PDF (v0.9)">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                 <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
             </svg>
@@ -868,9 +897,56 @@
     <script>
         // Change title for PDF filename when printing
         const originalTitle = document.title;
-        const pdfTitle = 'B33-TEP-PPP-v0.8-Pune';
+        const pdfTitle = 'B33-TEP-PPP-v0.9-Pune';
         window.addEventListener('beforeprint', () => { document.title = pdfTitle; });
         window.addEventListener('afterprint', () => { document.title = originalTitle; });
     </script>
-  </body>
+  
+    <script>
+    /* TEP-FIT-WIDE-EQUATIONS */
+    (function() {
+        function fitWideEquations() {
+            var boxes = document.querySelectorAll('.equation');
+            for (var i = 0; i < boxes.length; i++) {
+                var box = boxes[i];
+                var mjx = box.querySelector('mjx-container[display="true"]');
+                if (!mjx) continue;
+                mjx.style.fontSize = '';
+                var cs = window.getComputedStyle(box);
+                var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+                var avail = box.clientWidth - pad - 8;
+                var inner = mjx.querySelector('mjx-math, svg') || mjx;
+                var w = inner.getBoundingClientRect().width;
+                if (avail > 100 && w > avail) {
+                    var pct = Math.max(68, Math.floor((avail / w) * 990) / 10);
+                    mjx.style.fontSize = pct + '%';
+                }
+            }
+        }
+        window.tepFitWideEquations = fitWideEquations;
+        function scheduleFit() {
+            if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+                window.MathJax.startup.promise.then(function() {
+                    fitWideEquations();
+                    setTimeout(fitWideEquations, 300);
+                });
+            } else {
+                setTimeout(fitWideEquations, 600);
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', scheduleFit);
+        } else {
+            scheduleFit();
+        }
+        window.addEventListener('load', scheduleFit);
+        window.addEventListener('resize', fitWideEquations);
+        window.addEventListener('beforeprint', fitWideEquations);
+        if (window.matchMedia) {
+            var mql = window.matchMedia('print');
+            if (mql.addEventListener) mql.addEventListener('change', fitWideEquations);
+        }
+    })();
+    </script>
+</body>
 </html>

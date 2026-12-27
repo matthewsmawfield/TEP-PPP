@@ -1237,9 +1237,41 @@ def main() -> int:
         b95_17 = chb["bound_95pct_abs_offset_1e18"] / 10.0
         if f"{b95_17:.1f}" not in text:
             problems.append("Step 181 conditional 95% single-effect offset envelope (2.2e-17) not quoted")
+        s181b = load("step_181b_rocit2022_and_2026_optical_links.json")
+        rc181b = s181b["rocit_2022_campaign"]
+        dl181b = rc181b["dersimonian_laird_between_day_excess_floor"]
+        nnls181b = dl181b["clock_link_variance_decomposition_and_sensitivity"]
+        wcb181b = rc181b["lunar_m2_wild_cluster_bootstrap_12links"]
+        if not rc181b["archive_md5_verified"] or rc181b["n_valid_clock_pair_links"] != 12:
+            problems.append("Step 181b ROCIT archive checksum/link-count validation failed")
+        if abs(rc181b["links"]["PTB_Sr3_CombKnoten-SYRTE_Sr2"]["weighted_mean_y_1e18"]) > 500.0:
+            problems.append("Step 181b homonuclear PTB_Sr3-SYRTE_Sr2 GRS offset not O(10^-16) — check grsA-grsB sign")
+        for value in (
+            dl181b["headline_ratio_range"][0],
+            dl181b["headline_ratio_range"][1],
+            dl181b["block_100s_calibration"]["remote_gt_500km_mean_1e18"],
+            dl181b["block_100s_calibration"]["colocated_0km_mean_1e18"],
+            nnls181b["clock_only_nnls_all12"]["centered_r2"] * 100.0,
+            nnls181b["clock_only_nnls_all12"]["per_clock_wander_std_1e18"]["SYRTE_Sr2"],
+            nnls181b["leave_syrte_out"]["remote_over_local_mean_ratio"],
+        ):
+            if f"{value:.2f}" not in text:
+                problems.append(f"Step 181b ROCIT value {value:.2f} not quoted in manuscript")
+        if f"{nnls181b['distance_scaling_diagnostics']['remote_7_links_spearman_rho']:+.3f}" not in text:
+            problems.append("Step 181b remote-7-link Spearman rho not quoted in manuscript")
+        if "755" in plain and "835.5" in text:
+            if "755\\text{ km}" in text or "755$ km" in text or "755}&ndash;" in text or "755$" in text:
+                problems.append("Stale 755 km INRIM-PTB baseline still present in manuscript (should be 835.5 km)")
+        if any(wcb181b[f"n_significant_after_holm_{key}"] != 0 for key in ("2param", "5tide")):
+            problems.append("Step 181b reports a significant Holm-corrected M2 link despite the null manuscript claim")
+        if f"{wcb181b['min_holm_adjusted_p_12links']:.3f}" not in text or "1.000" not in text:
+            problems.append("Step 181b 5-tide/2-parameter Holm minima not quoted in manuscript")
+        lh181b = s181b["long_haul_optical_links_2026"]["uk_germany_2220km_october_2026"]
+        if "1.0(4.8)" not in text or "-1.0(1.0)" not in text or "-2.4(2.3)" not in text:
+            problems.append("Step 181b 2026 long-haul optical-link static/RMS bounds not quoted in manuscript")
         import hashlib
         cs_ledger = json.loads((ROOT / "results" / "checksums_sha256.json").read_text())
-        for step_fn in ("step_167_clocktype_gravitational_phase.json", "step_181_european_optical_fiber_2023.json"):
+        for step_fn in ("step_167_clocktype_gravitational_phase.json", "step_181_european_optical_fiber_2023.json", "step_181b_rocit2022_and_2026_optical_links.json"):
             sp = OUT / step_fn
             sha = hashlib.sha256(sp.read_bytes()).hexdigest()
             if cs_ledger.get(f"results/outputs/{step_fn}") != sha:

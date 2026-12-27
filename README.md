@@ -5,9 +5,9 @@
 ![Temporal Equivalence Principle: Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging](site/public/image.webp)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.8 (Pune)
+**Version:** v0.9 (Pune)
 
-**First published:** 29 October 2026 · **Last updated:** 22 December 2026
+**First published:** 29 October 2026 · **Last updated:** 27 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.23704945](https://doi.org/10.5281/zenodo.23704945)  
 **Website:** [https://mlsmawfield.com/tep/ppp/](https://mlsmawfield.com/tep/ppp/)  
@@ -187,7 +187,7 @@ cd site && npm ci && npm run build
   year={2026},
   doi={10.5281/zenodo.23704945},
   url={https://doi.org/10.5281/zenodo.23704945},
-  note={Preprint v0.8 (Pune)}
+  note={Preprint v0.9 (Pune)}
 }
 ```
 

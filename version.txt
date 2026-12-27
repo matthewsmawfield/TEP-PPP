@@ -1,8 +1,5 @@
-v0.8 (Pune) — 22 December 2026 — Corrected closed-loop holonomy validation, regenerated three-satellite replay, and prospective scoring
+v0.9 (Pune) — 27 December 2026 — 2022 ROCIT optical-clock audit (clock-confounded, non-decisive) and long-haul link constraints
 
-- Rebuilt the closed-loop synchronization-holonomy analysis on millimetre-accurate station coordinates with an exact joint estimator, validated end-to-end by signal injection through the complete processing chain.
-- Bounded uniform non-exact synchronization curl below 4.1 x 10^-14 per metre in the Earth-fixed frame and 1.1 x 10^-14 per metre in the inertial frame, eleven orders of magnitude above the screened terrestrial prediction.
-- Regenerated the three-satellite blind positioning replay under strictly causal clock inputs, WGS84 ellipsoid geometry, and ANTEX phase-centre calibration, replacing a withdrawn defective run and resolving the clock-estimator compatibility boundary.
-- Identified and normalised a 3.33564095x legacy RTKLIB $CLK range-to-nanosecond unit inflation across the hash-verified local dense/longitudinal archive, propagating the corrected timing holdover (7.4 ns at 1 h, 19.6 ns at 8 h) and outage-bridging (14.8-44.5%) results, and added the Step 45c spatial-scale projection transfer test.
-- Added a cryptographically pre-registered prospective forward-scoring pipeline for the live clock-prediction observatory.
-- Refined the framing of the spatial covariance scale as band- and product-conditioned rather than a single universal length, and clarified the independence claims of each evidence channel.
+- Reanalysed the 2022 ROCIT eight-optical-clock campaign across all 12 valid links: the unadjusted remote-over-local between-day excess floor ratio is 1.82-3.04x, but the eight-clock NNLS decomposition explains R^2 = 97.10% of centred variance with clock terms alone (unanchored SYRTE-Sr2 and INRIM-ITYb1), so the contrast is clock-confounded and non-decisive; lunar M2 tests give 0/12 post-Holm detections.
+- Added the 2026 UK-Germany 2,220 km two-way optical-clock comparison and 7,100 km transatlantic coherent optical-frequency transfer constraints.
+- Verified full reproducibility of the 2022 ROCIT archive with unified DerSimonian-Laird summary bounds and standardized equation boxing and numbering.

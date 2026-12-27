@@ -136,6 +136,26 @@ def copy_pdf_to_root(source_pdf: Path, base_dir: Path):
     return target_path
 
 
+def copy_outputs_to_shared_archive(processed_pdf: Path, base_dir: Path):
+    """Copy final Markdown/PDF exports into the corpus-level manuscripts archive."""
+    metadata = load_citation_metadata()
+    version_str = f"v{metadata['version']}-{metadata['codename']}"
+    stem = f"B33-TEP-PPP-{version_str}"
+    shared_dir = base_dir.parent / "manuscripts"
+    shared_pdfs_dir = shared_dir / "pdfs"
+    if shared_dir.exists():
+        source_md = base_dir / f"{stem}.md"
+        if source_md.exists():
+            shutil.copy2(source_md, shared_dir / source_md.name)
+            print(f"📄 Copied Markdown to shared archive: manuscripts/{source_md.name}")
+    if shared_pdfs_dir.exists():
+        for stale in shared_pdfs_dir.glob("B33-TEP*.pdf"):
+            if stale.name != processed_pdf.name:
+                stale.unlink(missing_ok=True)
+        shutil.copy2(processed_pdf, shared_pdfs_dir / processed_pdf.name)
+        print(f"📄 Copied PDF to shared archive: manuscripts/pdfs/{processed_pdf.name}")
+
+
 def sync_pdf_to_dist(source_pdf: Path, dist_dir: Path):
     """Deploy the same processed PDF that is copied to the repository root."""
     docs_dir = dist_dir / 'public' / 'docs'
@@ -277,6 +297,7 @@ async def generate_pdf(quality: str = 'high', wait_time: float = 5.0, skip_build
         
         # Copy compressed PDF to root directory
         copy_pdf_to_root(docs_pdf, base_dir)
+        copy_outputs_to_shared_archive(docs_pdf, base_dir)
         sync_pdf_to_dist(docs_pdf, dist_dir)
 
         # Clean up temporary PDF-specific HTML

@@ -1,0 +1,943 @@
+{
+  "step": "step_181b_rocit2022_and_2026_optical_links",
+  "status": "PASS",
+  "rocit_2022_campaign": {
+    "source_record": "https://zenodo.org/records/17107693",
+    "archive_download_url": "https://zenodo.org/api/records/17107693/files/ROCIT%20campaign%20results.zip/content",
+    "archive_cache_path": "data/raw/rocit_2022/ROCIT campaign results.zip",
+    "archive_action": "present",
+    "archive_md5_verified": "4ae290f559c90b462991286c933a1147",
+    "campaign_window_utc": [
+      "2022-02-21",
+      "2022-04-05"
+    ],
+    "n_optical_clocks": 8,
+    "clocks": [
+      "NPL-Yb+(E3)",
+      "NPL-Sr1",
+      "PTB-Yb1(E3)",
+      "PTB-Yb1(E2)",
+      "PTB-Sr3",
+      "PTB-In1",
+      "SYRTE-Sr2",
+      "INRIM-ITYb1"
+    ],
+    "n_valid_clock_pair_links": 12,
+    "n_colocated_0km_links": 5,
+    "n_remote_gt_500km_links": 7,
+    "n_daily_files_total": 252,
+    "n_valid_1s_epochs_total": 9018290,
+    "summary_csv": "data/optical_rocit_2022_summary.csv",
+    "dersimonian_laird_between_day_excess_floor": {
+      "binning_and_cleaning_protocol": "6*MAD outlier cleaning applied prior to tau_DL; uniform >= 3,600 s (1 h) daily-run selection across all three noise calibrations; contiguous true-UTC 100 s (>= 50 s occupancy) and 60 s (>= 30 s occupancy) blocks.",
+      "block_100s_calibration": {
+        "colocated_0km_mean_1e18": 14.85,
+        "remote_gt_500km_mean_1e18": 45.1,
+        "remote_over_colocated_mean_ratio": 3.04,
+        "colocated_0km_rms_1e18": 17.05,
+        "remote_gt_500km_rms_1e18": 49.03,
+        "remote_over_colocated_rms_ratio": 2.88
+      },
+      "block_60s_calibration": {
+        "colocated_0km_mean_1e18": 16.58,
+        "remote_gt_500km_mean_1e18": 44.33,
+        "remote_over_colocated_mean_ratio": 2.67,
+        "colocated_0km_rms_1e18": 19.44,
+        "remote_gt_500km_rms_1e18": 48.44,
+        "remote_over_colocated_rms_ratio": 2.49
+      },
+      "daily_1s_sem_calibration": {
+        "colocated_0km_mean_1e18": 22.48,
+        "remote_gt_500km_mean_1e18": 45.61,
+        "remote_over_colocated_mean_ratio": 2.03,
+        "colocated_0km_rms_1e18": 26.88,
+        "remote_gt_500km_rms_1e18": 48.99,
+        "remote_over_colocated_rms_ratio": 1.82
+      },
+      "headline_ratio_range": [
+        1.82,
+        3.04
+      ],
+      "headline_mean_ratio_range": [
+        2.03,
+        3.04
+      ],
+      "headline_rms_ratio_range": [
+        1.82,
+        2.88
+      ],
+      "clock_link_variance_decomposition_and_sensitivity": {
+        "variance_units": "excess variance = tau_DL^2 in (1e-18)^2 (100 s UTC block calibration)",
+        "clocks": [
+          "INRIM_ITYb1",
+          "NPL_Sr1",
+          "NPL_YbE3",
+          "PTB_In",
+          "PTB_Sr3",
+          "PTB_Yb",
+          "PTB_Yb1E2",
+          "SYRTE_Sr2"
+        ],
+        "identifiability_verdict": "clock_confounded_non_decisive",
+        "structural_identifiability_note": "Every remote link in 2022 contains SYRTE_Sr2 (4/7 remote links) or INRIM_ITYb1 (4/7 remote links, including INRIM-SYRTE), neither of which has a 0 km co-located partner in 2022, while NPL had zero remote fiber links. Consequently, no anchored 4-clock variance-cancellation sub-network exists in 2022 (unlike 2023's NPL-PTB sub-network in Step 181).",
+        "clock_only_nnls_all12": {
+          "per_clock_wander_std_1e18": {
+            "INRIM_ITYb1": 18.99,
+            "NPL_Sr1": 0.0,
+            "NPL_YbE3": 19.87,
+            "PTB_In": 17.87,
+            "PTB_Sr3": 0.0,
+            "PTB_Yb": 7.34,
+            "PTB_Yb1E2": 28.13,
+            "SYRTE_Sr2": 59.84
+          },
+          "sse": 920665.6,
+          "centered_r2": 0.971,
+          "frac_v2_explained": 0.9845,
+          "per_pair": {
+            "INRIM_ITYb1-PTB_Sr3_CombKnoten": {
+              "geodesic_km": 835.5,
+              "tau_DL_100s_1e18": 24.87,
+              "clock_only_pred_std_1e18": 18.99,
+              "clock_only_residual_std_1e18": 16.06
+            },
+            "INRIM_ITYb1-SYRTE_Sr2": {
+              "geodesic_km": 585.2,
+              "tau_DL_100s_1e18": 60.22,
+              "clock_only_pred_std_1e18": 62.78,
+              "clock_only_residual_std_1e18": -17.75
+            },
+            "NPL-Yb+(E3)-NPL-Sr1": {
+              "geodesic_km": 0.0,
+              "tau_DL_100s_1e18": 19.87,
+              "clock_only_pred_std_1e18": 19.87,
+              "clock_only_residual_std_1e18": 0.0
+            },
+            "PTB_In_CombKnoten-INRIM_ITYb1": {
+              "geodesic_km": 835.5,
+              "tau_DL_100s_1e18": 30.02,
+              "clock_only_pred_std_1e18": 26.07,
+              "clock_only_residual_std_1e18": 14.88
+            },
+            "PTB_In_CombKnoten-PTB_Sr3_CombKnoten": {
+              "geodesic_km": 0.0,
+              "tau_DL_100s_1e18": 8.8,
+              "clock_only_pred_std_1e18": 17.87,
+              "clock_only_residual_std_1e18": -15.55
+            },
+            "PTB_In_CombKnoten-PTB_Yb_CombKnoten": {
+              "geodesic_km": 0.0,
+              "tau_DL_100s_1e18": 8.29,
+              "clock_only_pred_std_1e18": 19.31,
+              "clock_only_residual_std_1e18": -17.44
+            },
+            "PTB_In_CombKnoten-SYRTE_Sr2": {
+              "geodesic_km": 690.4,
+              "tau_DL_100s_1e18": 65.0,
+              "clock_only_pred_std_1e18": 62.45,
+              "clock_only_residual_std_1e18": 18.02
+            },
+            "PTB_Sr3_CombKnoten-SYRTE_Sr2": {
+              "geodesic_km": 690.4,
+              "tau_DL_100s_1e18": 55.83,
+              "clock_only_pred_std_1e18": 59.84,
+              "clock_only_residual_std_1e18": -21.54
+            },
+            "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten": {
+              "geodesic_km": 0.0,
+              "tau_DL_100s_1e18": 29.07,
+              "clock_only_pred_std_1e18": 29.07,
+              "clock_only_residual_std_1e18": 0.0
+            },
+            "PTB_Yb_CombKnoten-INRIM_ITYb1": {
+              "geodesic_km": 835.5,
+              "tau_DL_100s_1e18": 15.82,
+              "clock_only_pred_std_1e18": 20.36,
+              "clock_only_residual_std_1e18": -12.81
+            },
+            "PTB_Yb_CombKnoten-PTB_Sr3_CombKnoten": {
+              "geodesic_km": 0.0,
+              "tau_DL_100s_1e18": 8.22,
+              "clock_only_pred_std_1e18": 7.34,
+              "clock_only_residual_std_1e18": 3.71
+            },
+            "PTB_Yb_CombKnoten-SYRTE_Sr2": {
+              "geodesic_km": 690.4,
+              "tau_DL_100s_1e18": 63.95,
+              "clock_only_pred_std_1e18": 60.29,
+              "clock_only_residual_std_1e18": 21.32
+            }
+          }
+        },
+        "clock_plus_common_remote_all12": {
+          "remote_link_std_1e18": 22.35,
+          "sse": 737837.2,
+          "centered_r2": 0.9767,
+          "frac_v2_explained": 0.9876,
+          "note": "Non-zero remote term on all 12 links is absorbed solely by the single INRIM-SYRTE link having lower tau_DL than PTB-SYRTE links and collapses identically to 0.00 under both leave-SYRTE-out and leave-INRIM-out fits."
+        },
+        "clock_plus_geodesic_all12": {
+          "geodesic_coef_std_1e18_per_Mm": 24.54,
+          "sse": 731822.1,
+          "centered_r2": 0.9769
+        },
+        "distance_scaling_diagnostics": {
+          "all_12_links_spearman_rho": 0.449,
+          "all_12_links_spearman_p": 0.143,
+          "remote_7_links_spearman_rho": -0.772,
+          "remote_7_links_spearman_p": 0.0422,
+          "all_7_remote_vs_5_local_mannwhitney_p_one_sided": 0.0088,
+          "syrte_4_remote_mean_tau_DL_1e18": 61.25,
+          "non_syrte_3_remote_835km_mean_tau_DL_1e18": 23.57,
+          "colocated_5_local_mean_tau_DL_1e18": 14.85
+        },
+        "syrte_sr2_synchronous_wander_audit": {
+          "syrte_links": [
+            "INRIM_ITYb1-SYRTE_Sr2",
+            "PTB_In_CombKnoten-SYRTE_Sr2",
+            "PTB_Sr3_CombKnoten-SYRTE_Sr2",
+            "PTB_Yb_CombKnoten-SYRTE_Sr2"
+          ],
+          "daily_mean_peak_to_peak_1e18": {
+            "INRIM_ITYb1-SYRTE_Sr2": 271.48,
+            "PTB_In_CombKnoten-SYRTE_Sr2": 181.28,
+            "PTB_Sr3_CombKnoten-SYRTE_Sr2": 179.24,
+            "PTB_Yb_CombKnoten-SYRTE_Sr2": 265.82
+          },
+          "inter_link_daily_mean_correlations": {
+            "INRIM_ITYb1-SYRTE_Sr2__vs__PTB_In_CombKnoten-SYRTE_Sr2": {
+              "n_common_days": 9,
+              "pearson_r": 0.927,
+              "pearson_p": 0.00032
+            },
+            "INRIM_ITYb1-SYRTE_Sr2__vs__PTB_Sr3_CombKnoten-SYRTE_Sr2": {
+              "n_common_days": 17,
+              "pearson_r": 0.916,
+              "pearson_p": 0.0
+            },
+            "INRIM_ITYb1-SYRTE_Sr2__vs__PTB_Yb_CombKnoten-SYRTE_Sr2": {
+              "n_common_days": 22,
+              "pearson_r": 0.955,
+              "pearson_p": 0.0
+            },
+            "PTB_In_CombKnoten-SYRTE_Sr2__vs__PTB_Sr3_CombKnoten-SYRTE_Sr2": {
+              "n_common_days": 13,
+              "pearson_r": 0.932,
+              "pearson_p": 0.0
+            },
+            "PTB_In_CombKnoten-SYRTE_Sr2__vs__PTB_Yb_CombKnoten-SYRTE_Sr2": {
+              "n_common_days": 13,
+              "pearson_r": 0.933,
+              "pearson_p": 0.0
+            },
+            "PTB_Sr3_CombKnoten-SYRTE_Sr2__vs__PTB_Yb_CombKnoten-SYRTE_Sr2": {
+              "n_common_days": 21,
+              "pearson_r": 0.968,
+              "pearson_p": 0.0
+            }
+          }
+        },
+        "leave_syrte_out": {
+          "n_links_retained": 8,
+          "n_remote_links_retained": 3,
+          "remote_mean_tau_DL_1e18": 23.57,
+          "local_mean_tau_DL_1e18": 14.85,
+          "remote_over_local_mean_ratio": 1.59,
+          "mannwhitney_p_one_sided": 0.125,
+          "spearman_rho": 0.507,
+          "spearman_p": 0.1996,
+          "nnls_clock_only_sse": 148513.4,
+          "nnls_clock_plus_remote_sse": 148513.4,
+          "nnls_remote_link_std_1e18": 0.0,
+          "per_clock_wander_std_1e18": {
+            "INRIM_ITYb1": 22.95,
+            "NPL_Sr1": 0.0,
+            "NPL_YbE3": 19.87,
+            "PTB_In": 12.87,
+            "PTB_Sr3": 4.87,
+            "PTB_Yb": 0.0,
+            "PTB_Yb1E2": 29.07
+          }
+        },
+        "leave_inrim_out": {
+          "n_links_retained": 8,
+          "n_remote_links_retained": 3,
+          "remote_mean_tau_DL_1e18": 61.59,
+          "local_mean_tau_DL_1e18": 14.85,
+          "remote_over_local_mean_ratio": 4.15,
+          "mannwhitney_p_one_sided": 0.0179,
+          "spearman_rho": 0.845,
+          "spearman_p": 0.0082,
+          "nnls_clock_only_sse": 597789.9,
+          "nnls_clock_plus_remote_sse": 597789.9,
+          "nnls_remote_link_std_1e18": 0.0,
+          "per_clock_wander_std_1e18": {
+            "NPL_Sr1": 19.87,
+            "NPL_YbE3": 0.0,
+            "PTB_In": 13.52,
+            "PTB_Sr3": 0.0,
+            "PTB_Yb": 10.49,
+            "PTB_Yb1E2": 27.11,
+            "SYRTE_Sr2": 60.93
+          }
+        }
+      },
+      "interpretation": "Across all 12 valid ROCIT 2022 optical links, the unadjusted remote-over-local DerSimonian-Laird between-day excess ratio spans 1.82-3.04x across all six mean and RMS calibrations (mean ratios 2.03-3.04x, RMS ratios 1.82-2.88x; under 100 s UTC blocks, 45.10 vs 14.85 x 10^-18 mean = 3.04x and 49.03 vs 17.05 x 10^-18 RMS = 2.88x). However, an explicit 8-clock NNLS variance decomposition of tau_DL^2 with zero remote-baseline term explains R^2 = 97.10% (uncentered 98.45%), because 4/7 remote links double-count the 59.84 x 10^-18 single-clock multi-week wander of SYRTE-Sr2 (which had zero co-located 0 km partner in 2022), while the remaining 3/7 remote links all share unanchored INRIM-ITYb1. Across all 12 links Spearman(d_geo, tau_DL) is non-significant (rho = +0.449, p = 0.1430), and across the 7 remote links tau_DL significantly decreases with distance (rho = -0.772, p = 0.0422) from the 585.2-690.4 km SYRTE links (mean 61.25 x 10^-18) to the longer 835.5 km INRIM-PTB links (mean 23.57 x 10^-18). Excluding SYRTE-Sr2 drops the remote/local ratio to 1.59x (one-sided Mann-Whitney p = 0.1250), and both leave-SYRTE-out and leave-INRIM-out NNLS fits yield 0.00 x 10^-18 identifiable remote-baseline variance. The 2022 tau_DL contrast is therefore clock-confounded and non-decisive for baseline-length scaling, underscoring the necessity of the 2023 campaign's anchored 4-clock NPL-PTB simultaneous-epoch variance cancellation (Step 181)."
+    },
+    "lunar_m2_wild_cluster_bootstrap_12links": {
+      "n_links_tested": 12,
+      "n_significant_after_holm_2param": 0,
+      "n_significant_after_bh_fdr_2param": 0,
+      "n_significant_after_holm_5tide": 0,
+      "n_significant_after_bh_fdr_5tide": 0,
+      "min_unadjusted_p_wcb_2param": 0.0846,
+      "min_unadjusted_p_wcb_5tide": 0.0096,
+      "min_holm_adjusted_p_12links": 0.1152,
+      "interpretation": "Zero of 12 optical links show a statistically significant daily-demeaned lunar M2 modulation under day-clustered restricted wild-cluster-bootstrap inference after 12-link multiple-testing correction. For the 2-parameter M2 fits the minimum unadjusted p_WCB is 0.0846 and the minimum Holm-adjusted value is 1.0000; for the simultaneous 5-tide fits the corresponding minima are 0.0096 unadjusted and 0.1152 Holm-adjusted. This confirms Section 3.5.3 that localized atomic transitions obey universal g_tilde_munu proper-time coupling without the +5.73 sigma macroscopic quartz shear-strain M2 response."
+    },
+    "npl_0km_vs_remote_ptb_3h_overlaps": {
+      "npl_2022_sigma_y_100s_1e18": 424.3,
+      "npl_2023_sigma_y_100s_1e18_ref": 337.4,
+      "npl_2022_vs_2023_short_term_noise_ratio": 1.26,
+      "npl_2022_tau_DL_100s_1e18": 19.87,
+      "npl_remote_fiber_links_in_2022": 0,
+      "by_occupancy_threshold": {
+        "min_900s": {
+          "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten": {
+            "n_overlapping_3h_bins": 68,
+            "pearson_r": -0.1,
+            "pearson_p": 0.4154,
+            "spearman_rho": -0.081,
+            "spearman_p": 0.5126
+          },
+          "PTB_Yb_CombKnoten-PTB_Sr3_CombKnoten": {
+            "n_overlapping_3h_bins": 38,
+            "pearson_r": -0.111,
+            "pearson_p": 0.5087,
+            "spearman_rho": -0.109,
+            "spearman_p": 0.5144
+          },
+          "INRIM_ITYb1-PTB_Sr3_CombKnoten": {
+            "n_overlapping_3h_bins": 17,
+            "pearson_r": -0.136,
+            "pearson_p": 0.6035,
+            "spearman_rho": 0.088,
+            "spearman_p": 0.7363
+          },
+          "PTB_Sr3_CombKnoten-SYRTE_Sr2": {
+            "n_overlapping_3h_bins": 28,
+            "pearson_r": -0.367,
+            "pearson_p": 0.055,
+            "spearman_rho": -0.287,
+            "spearman_p": 0.1389
+          }
+        },
+        "min_1800s": {
+          "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten": {
+            "n_overlapping_3h_bins": 65,
+            "pearson_r": -0.153,
+            "pearson_p": 0.2228,
+            "spearman_rho": -0.126,
+            "spearman_p": 0.3155
+          },
+          "PTB_Yb_CombKnoten-PTB_Sr3_CombKnoten": {
+            "n_overlapping_3h_bins": 36,
+            "pearson_r": -0.112,
+            "pearson_p": 0.5165,
+            "spearman_rho": -0.086,
+            "spearman_p": 0.617
+          },
+          "INRIM_ITYb1-PTB_Sr3_CombKnoten": {
+            "n_overlapping_3h_bins": 12,
+            "pearson_r": -0.465,
+            "pearson_p": 0.1275,
+            "spearman_rho": -0.203,
+            "spearman_p": 0.5273
+          },
+          "PTB_Sr3_CombKnoten-SYRTE_Sr2": {
+            "n_overlapping_3h_bins": 26,
+            "pearson_r": -0.318,
+            "pearson_p": 0.1139,
+            "spearman_rho": -0.229,
+            "spearman_p": 0.2611
+          }
+        },
+        "min_300s": {
+          "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten": {
+            "n_overlapping_3h_bins": 70,
+            "pearson_r": -0.149,
+            "pearson_p": 0.2179,
+            "spearman_rho": -0.13,
+            "spearman_p": 0.2848
+          },
+          "PTB_Yb_CombKnoten-PTB_Sr3_CombKnoten": {
+            "n_overlapping_3h_bins": 40,
+            "pearson_r": -0.21,
+            "pearson_p": 0.1933,
+            "spearman_rho": -0.158,
+            "spearman_p": 0.3297
+          },
+          "INRIM_ITYb1-PTB_Sr3_CombKnoten": {
+            "n_overlapping_3h_bins": 19,
+            "pearson_r": 0.011,
+            "pearson_p": 0.9639,
+            "spearman_rho": 0.26,
+            "spearman_p": 0.283
+          },
+          "PTB_Sr3_CombKnoten-SYRTE_Sr2": {
+            "n_overlapping_3h_bins": 32,
+            "pearson_r": -0.417,
+            "pearson_p": 0.0177,
+            "spearman_rho": -0.35,
+            "spearman_p": 0.0495
+          }
+        }
+      },
+      "interpretation": "Overlapping 3-hour UTC bins between co-located 0 km NPL-Yb+(E3)-NPL-Sr1 and all four tested remote targets are reported transparently: against the two co-located remote PTB optical pairs (PTB_Yb1E2-PTB_Yb and PTB_Yb-PTB_Sr3), the negative anti-phase sign observed in 2023 is preserved (r = -0.100 to -0.153 across primary 900-1,800 s/bin cuts, spanning -0.100 to -0.210 down to 300 s/bin; none individually significant); against INRIM_ITYb1-PTB_Sr3 (r = -0.136 at 900 s/bin, -0.465 at 1,800 s/bin, +0.011 at 300 s/bin, none significant); and against the fourth tested target PTB_Sr3-SYRTE_Sr2 (r = -0.367, p = 0.0550 at 900 s/bin; r = -0.318, p = 0.1139 at 1,800 s/bin; r = -0.417, p = 0.0177 at 300 s/bin, which shares the multi-week SYRTE-Sr2 drift documented above and is not treated as an independent detection). Relative to 2023, the local NPL-vs-PTB overlap amplitude is attenuated by 2022's 1.26x higher local NPL short-term instability floor (424.3 vs 337.4 x 10^-18 at 100 s; tau_DL = 19.87 vs 0.00 x 10^-18) and the absence of active NPL remote fiber links during the 2022 campaign."
+    },
+    "links": {
+      "INRIM_ITYb1-PTB_Sr3_CombKnoten": {
+        "pair": "INRIM_ITYb1-PTB_Sr3_CombKnoten",
+        "lab_A": "INRIM",
+        "lab_B": "PTB",
+        "category": "remote_gt_500km",
+        "geodesic_km": 835.5,
+        "approx_fiber_km": 2450.0,
+        "date_start": "2022-02-28",
+        "date_end": "2022-04-01",
+        "n_daily_files": 17,
+        "n_days_ge_1h": 15,
+        "n_valid_seconds": 375561,
+        "sigma_y_100s_1e18": 201.2,
+        "weighted_mean_y_1e18": 31.39,
+        "daily_birge_100s_block": 2.16,
+        "tau_DL_100s_block_1e18": 24.87,
+        "tau_DL_60s_block_1e18": 24.21,
+        "tau_DL_1s_sem_1e18": 26.56,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 17,
+          "n_600s_bins": 790,
+          "M2_amp_1e18": 5.87,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 2.031,
+          "p_wcb_unadjusted": 0.5336,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.9147
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 17,
+          "n_600s_bins": 790,
+          "M2_amp_1e18": 13.55,
+          "S2_amp_1e18": 31.21,
+          "M2_over_S2": 0.43,
+          "wald_cr1_2dof": 4.44,
+          "p_wcb_unadjusted": 0.2876,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.616
+        }
+      },
+      "INRIM_ITYb1-SYRTE_Sr2": {
+        "pair": "INRIM_ITYb1-SYRTE_Sr2",
+        "lab_A": "INRIM",
+        "lab_B": "SYRTE",
+        "category": "remote_gt_500km",
+        "geodesic_km": 585.2,
+        "approx_fiber_km": 1050.0,
+        "date_start": "2022-02-28",
+        "date_end": "2022-04-01",
+        "n_daily_files": 25,
+        "n_days_ge_1h": 22,
+        "n_valid_seconds": 593270,
+        "sigma_y_100s_1e18": 320.3,
+        "weighted_mean_y_1e18": 184.95,
+        "daily_birge_100s_block": 3.28,
+        "tau_DL_100s_block_1e18": 60.22,
+        "tau_DL_60s_block_1e18": 59.31,
+        "tau_DL_1s_sem_1e18": 61.31,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 25,
+          "n_600s_bins": 1330,
+          "M2_amp_1e18": 8.19,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 2.731,
+          "p_wcb_unadjusted": 0.3542,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.84
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 25,
+          "n_600s_bins": 1330,
+          "M2_amp_1e18": 19.01,
+          "S2_amp_1e18": 12.98,
+          "M2_over_S2": 1.46,
+          "wald_cr1_2dof": 14.412,
+          "p_wcb_unadjusted": 0.0236,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 0.2596,
+          "p_bh_fdr_12links": 0.1416
+        }
+      },
+      "NPL-Yb+(E3)-NPL-Sr1": {
+        "pair": "NPL-Yb+(E3)-NPL-Sr1",
+        "lab_A": "NPL",
+        "lab_B": "NPL",
+        "category": "colocated_0km",
+        "geodesic_km": 0.0,
+        "approx_fiber_km": 0.0,
+        "date_start": "2022-03-09",
+        "date_end": "2022-04-01",
+        "n_daily_files": 20,
+        "n_days_ge_1h": 18,
+        "n_valid_seconds": 715032,
+        "sigma_y_100s_1e18": 424.3,
+        "weighted_mean_y_1e18": -21.52,
+        "daily_birge_100s_block": 1.26,
+        "tau_DL_100s_block_1e18": 19.87,
+        "tau_DL_60s_block_1e18": 25.04,
+        "tau_DL_1s_sem_1e18": 32.14,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 20,
+          "n_600s_bins": 1322,
+          "M2_amp_1e18": 12.65,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 0.797,
+          "p_wcb_unadjusted": 0.7022,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.9379
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 20,
+          "n_600s_bins": 1322,
+          "M2_amp_1e18": 27.51,
+          "S2_amp_1e18": 23.65,
+          "M2_over_S2": 1.16,
+          "wald_cr1_2dof": 2.719,
+          "p_wcb_unadjusted": 0.4012,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.6878
+        }
+      },
+      "PTB_In_CombKnoten-INRIM_ITYb1": {
+        "pair": "PTB_In_CombKnoten-INRIM_ITYb1",
+        "lab_A": "PTB",
+        "lab_B": "INRIM",
+        "category": "remote_gt_500km",
+        "geodesic_km": 835.5,
+        "approx_fiber_km": 2450.0,
+        "date_start": "2022-03-01",
+        "date_end": "2022-03-12",
+        "n_daily_files": 8,
+        "n_days_ge_1h": 8,
+        "n_valid_seconds": 146188,
+        "sigma_y_100s_1e18": 258.5,
+        "weighted_mean_y_1e18": -8721.87,
+        "daily_birge_100s_block": 1.88,
+        "tau_DL_100s_block_1e18": 30.02,
+        "tau_DL_60s_block_1e18": 26.96,
+        "tau_DL_1s_sem_1e18": 31.72,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 8,
+          "n_600s_bins": 293,
+          "M2_amp_1e18": 17.95,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 1.07,
+          "p_wcb_unadjusted": 0.7034,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.9379
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 8,
+          "n_600s_bins": 293,
+          "M2_amp_1e18": 24.19,
+          "S2_amp_1e18": 56.09,
+          "M2_over_S2": 0.43,
+          "wald_cr1_2dof": 1.939,
+          "p_wcb_unadjusted": 0.6964,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.8357
+        }
+      },
+      "PTB_In_CombKnoten-PTB_Sr3_CombKnoten": {
+        "pair": "PTB_In_CombKnoten-PTB_Sr3_CombKnoten",
+        "lab_A": "PTB",
+        "lab_B": "PTB",
+        "category": "colocated_0km",
+        "geodesic_km": 0.0,
+        "approx_fiber_km": 0.0,
+        "date_start": "2022-03-01",
+        "date_end": "2022-03-14",
+        "n_daily_files": 14,
+        "n_days_ge_1h": 14,
+        "n_valid_seconds": 455585,
+        "sigma_y_100s_1e18": 162.2,
+        "weighted_mean_y_1e18": -8670.16,
+        "daily_birge_100s_block": 1.39,
+        "tau_DL_100s_block_1e18": 8.8,
+        "tau_DL_60s_block_1e18": 8.69,
+        "tau_DL_1s_sem_1e18": 11.62,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 14,
+          "n_600s_bins": 818,
+          "M2_amp_1e18": 6.96,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 5.897,
+          "p_wcb_unadjusted": 0.1068,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.6312
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 14,
+          "n_600s_bins": 818,
+          "M2_amp_1e18": 15.54,
+          "S2_amp_1e18": 7.82,
+          "M2_over_S2": 1.99,
+          "wald_cr1_2dof": 19.015,
+          "p_wcb_unadjusted": 0.0836,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 0.836,
+          "p_bh_fdr_12links": 0.3344
+        }
+      },
+      "PTB_In_CombKnoten-PTB_Yb_CombKnoten": {
+        "pair": "PTB_In_CombKnoten-PTB_Yb_CombKnoten",
+        "lab_A": "PTB",
+        "lab_B": "PTB",
+        "category": "colocated_0km",
+        "geodesic_km": 0.0,
+        "approx_fiber_km": 0.0,
+        "date_start": "2022-02-23",
+        "date_end": "2022-03-14",
+        "n_daily_files": 16,
+        "n_days_ge_1h": 16,
+        "n_valid_seconds": 599696,
+        "sigma_y_100s_1e18": 178.6,
+        "weighted_mean_y_1e18": -8940.64,
+        "daily_birge_100s_block": 1.32,
+        "tau_DL_100s_block_1e18": 8.29,
+        "tau_DL_60s_block_1e18": 8.42,
+        "tau_DL_1s_sem_1e18": 12.51,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 16,
+          "n_600s_bins": 1051,
+          "M2_amp_1e18": 5.73,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 2.122,
+          "p_wcb_unadjusted": 0.42,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.84
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 16,
+          "n_600s_bins": 1051,
+          "M2_amp_1e18": 5.79,
+          "S2_amp_1e18": 2.65,
+          "M2_over_S2": 2.18,
+          "wald_cr1_2dof": 1.294,
+          "p_wcb_unadjusted": 0.6446,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.8357
+        }
+      },
+      "PTB_In_CombKnoten-SYRTE_Sr2": {
+        "pair": "PTB_In_CombKnoten-SYRTE_Sr2",
+        "lab_A": "PTB",
+        "lab_B": "SYRTE",
+        "category": "remote_gt_500km",
+        "geodesic_km": 690.4,
+        "approx_fiber_km": 1400.0,
+        "date_start": "2022-03-01",
+        "date_end": "2022-03-14",
+        "n_daily_files": 13,
+        "n_days_ge_1h": 13,
+        "n_valid_seconds": 313806,
+        "sigma_y_100s_1e18": 259.8,
+        "weighted_mean_y_1e18": -8533.51,
+        "daily_birge_100s_block": 4.17,
+        "tau_DL_100s_block_1e18": 65.0,
+        "tau_DL_60s_block_1e18": 63.97,
+        "tau_DL_1s_sem_1e18": 62.07,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 13,
+          "n_600s_bins": 695,
+          "M2_amp_1e18": 5.49,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 0.275,
+          "p_wcb_unadjusted": 0.8746,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.965
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 13,
+          "n_600s_bins": 695,
+          "M2_amp_1e18": 37.57,
+          "S2_amp_1e18": 31.95,
+          "M2_over_S2": 1.18,
+          "wald_cr1_2dof": 93.685,
+          "p_wcb_unadjusted": 0.0096,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 0.1152,
+          "p_bh_fdr_12links": 0.1152
+        }
+      },
+      "PTB_Sr3_CombKnoten-SYRTE_Sr2": {
+        "pair": "PTB_Sr3_CombKnoten-SYRTE_Sr2",
+        "lab_A": "PTB",
+        "lab_B": "SYRTE",
+        "category": "remote_gt_500km",
+        "geodesic_km": 690.4,
+        "approx_fiber_km": 1400.0,
+        "date_start": "2022-02-28",
+        "date_end": "2022-04-01",
+        "n_daily_files": 21,
+        "n_days_ge_1h": 21,
+        "n_valid_seconds": 570490,
+        "sigma_y_100s_1e18": 211.8,
+        "weighted_mean_y_1e18": 142.07,
+        "daily_birge_100s_block": 4.62,
+        "tau_DL_100s_block_1e18": 55.83,
+        "tau_DL_60s_block_1e18": 55.68,
+        "tau_DL_1s_sem_1e18": 52.63,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 21,
+          "n_600s_bins": 1292,
+          "M2_amp_1e18": 2.86,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 0.211,
+          "p_wcb_unadjusted": 0.9022,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.965
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 21,
+          "n_600s_bins": 1292,
+          "M2_amp_1e18": 2.91,
+          "S2_amp_1e18": 10.36,
+          "M2_over_S2": 0.28,
+          "wald_cr1_2dof": 0.171,
+          "p_wcb_unadjusted": 0.937,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.9532
+        }
+      },
+      "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten": {
+        "pair": "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten",
+        "lab_A": "PTB",
+        "lab_B": "PTB",
+        "category": "colocated_0km",
+        "geodesic_km": 0.0,
+        "approx_fiber_km": 0.0,
+        "date_start": "2022-02-22",
+        "date_end": "2022-04-05",
+        "n_daily_files": 34,
+        "n_days_ge_1h": 34,
+        "n_valid_seconds": 2324201,
+        "sigma_y_100s_1e18": 913.0,
+        "weighted_mean_y_1e18": -190.82,
+        "daily_birge_100s_block": 1.27,
+        "tau_DL_100s_block_1e18": 29.07,
+        "tau_DL_60s_block_1e18": 32.34,
+        "tau_DL_1s_sem_1e18": 46.95,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 34,
+          "n_600s_bins": 3940,
+          "M2_amp_1e18": 20.28,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 4.026,
+          "p_wcb_unadjusted": 0.1578,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.6312
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 34,
+          "n_600s_bins": 3940,
+          "M2_amp_1e18": 12.06,
+          "S2_amp_1e18": 17.3,
+          "M2_over_S2": 0.7,
+          "wald_cr1_2dof": 1.07,
+          "p_wcb_unadjusted": 0.624,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.8357
+        }
+      },
+      "PTB_Yb_CombKnoten-INRIM_ITYb1": {
+        "pair": "PTB_Yb_CombKnoten-INRIM_ITYb1",
+        "lab_A": "PTB",
+        "lab_B": "INRIM",
+        "category": "remote_gt_500km",
+        "geodesic_km": 835.5,
+        "approx_fiber_km": 2450.0,
+        "date_start": "2022-02-21",
+        "date_end": "2022-04-01",
+        "n_daily_files": 29,
+        "n_days_ge_1h": 26,
+        "n_valid_seconds": 653875,
+        "sigma_y_100s_1e18": 213.6,
+        "weighted_mean_y_1e18": 237.97,
+        "daily_birge_100s_block": 1.51,
+        "tau_DL_100s_block_1e18": 15.82,
+        "tau_DL_60s_block_1e18": 15.74,
+        "tau_DL_1s_sem_1e18": 19.07,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 29,
+          "n_600s_bins": 1358,
+          "M2_amp_1e18": 7.94,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 2.812,
+          "p_wcb_unadjusted": 0.3286,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.84
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 29,
+          "n_600s_bins": 1358,
+          "M2_amp_1e18": 9.05,
+          "S2_amp_1e18": 14.27,
+          "M2_over_S2": 0.63,
+          "wald_cr1_2dof": 4.146,
+          "p_wcb_unadjusted": 0.308,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.616
+        }
+      },
+      "PTB_Yb_CombKnoten-PTB_Sr3_CombKnoten": {
+        "pair": "PTB_Yb_CombKnoten-PTB_Sr3_CombKnoten",
+        "lab_A": "PTB",
+        "lab_B": "PTB",
+        "category": "colocated_0km",
+        "geodesic_km": 0.0,
+        "approx_fiber_km": 0.0,
+        "date_start": "2022-02-28",
+        "date_end": "2022-04-05",
+        "n_daily_files": 24,
+        "n_days_ge_1h": 23,
+        "n_valid_seconds": 1231173,
+        "sigma_y_100s_1e18": 89.7,
+        "weighted_mean_y_1e18": 273.64,
+        "daily_birge_100s_block": 2.18,
+        "tau_DL_100s_block_1e18": 8.22,
+        "tau_DL_60s_block_1e18": 8.39,
+        "tau_DL_1s_sem_1e18": 9.17,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 24,
+          "n_600s_bins": 2135,
+          "M2_amp_1e18": 2.98,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 6.269,
+          "p_wcb_unadjusted": 0.0846,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.6312
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 24,
+          "n_600s_bins": 2135,
+          "M2_amp_1e18": 1.98,
+          "S2_amp_1e18": 2.14,
+          "M2_over_S2": 0.92,
+          "wald_cr1_2dof": 4.991,
+          "p_wcb_unadjusted": 0.1442,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.4326
+        }
+      },
+      "PTB_Yb_CombKnoten-SYRTE_Sr2": {
+        "pair": "PTB_Yb_CombKnoten-SYRTE_Sr2",
+        "lab_A": "PTB",
+        "lab_B": "SYRTE",
+        "category": "remote_gt_500km",
+        "geodesic_km": 690.4,
+        "approx_fiber_km": 1400.0,
+        "date_start": "2022-02-28",
+        "date_end": "2022-04-01",
+        "n_daily_files": 31,
+        "n_days_ge_1h": 31,
+        "n_valid_seconds": 1039413,
+        "sigma_y_100s_1e18": 238.1,
+        "weighted_mean_y_1e18": 424.28,
+        "daily_birge_100s_block": 5.1,
+        "tau_DL_100s_block_1e18": 63.95,
+        "tau_DL_60s_block_1e18": 64.43,
+        "tau_DL_1s_sem_1e18": 65.93,
+        "m2_wcb_daily_demeaned_2param": {
+          "n_days_clusters": 31,
+          "n_600s_bins": 2365,
+          "M2_amp_1e18": 0.95,
+          "S2_amp_1e18": null,
+          "M2_over_S2": null,
+          "wald_cr1_2dof": 0.071,
+          "p_wcb_unadjusted": 0.965,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.965
+        },
+        "m2_wcb_daily_demeaned_5tide": {
+          "n_days_clusters": 31,
+          "n_600s_bins": 2365,
+          "M2_amp_1e18": 1.31,
+          "S2_amp_1e18": 5.57,
+          "M2_over_S2": 0.23,
+          "wald_cr1_2dof": 0.115,
+          "p_wcb_unadjusted": 0.9532,
+          "n_bootstrap": 4999,
+          "p_holm_12links": 1.0,
+          "p_bh_fdr_12links": 0.9532
+        }
+      }
+    }
+  },
+  "long_haul_optical_links_2026": {
+    "uk_germany_2220km_october_2026": {
+      "citation": "Tofful, Filzinger et al. (2026), arXiv:2610.29980",
+      "clocks": [
+        "NPL-E3Yb+3",
+        "PTB-Yb1E3"
+      ],
+      "fiber_length_km": 2220.0,
+      "geodesic_chord_km": 705.0,
+      "link_architecture": "Two-way actively phase-stabilized terrestrial+subsea optical fiber",
+      "static_geopotential_agreement_1e18": 1.0,
+      "static_geopotential_uncertainty_1e18": 4.8,
+      "robertson_mansouri_sexl_modulation_1e18": -1.0,
+      "robertson_mansouri_sexl_uncertainty_1e18": 1.0,
+      "rms_alpha_parameter_1e9": -2.4,
+      "rms_alpha_uncertainty_1e9": 2.3,
+      "tep_consistency": "Confirms Rule 21 strict local Lorentz invariance in freely falling matter frames of g_tilde_munu (alpha = -2.4(2.3) x 10^-9) and exact reciprocal two-way optical-path cancellation across a 2,220 km Doppler-stabilized link (static endpoint differential 1.0(4.8) x 10^-18, tightening the 2023 -7.1(7.7) x 10^-18 NPL-PTB bound while underscoring that disformal synchronization holonomy H_resid requires a physically closed b_1 >= 1 one-way loop)."
+    },
+    "transatlantic_7100km_december_2026": {
+      "citation": "arXiv:2612.33306 (December 2026)",
+      "fiber_length_km": 7100.0,
+      "link_architecture": "Transatlantic coherent optical-frequency transfer demonstration",
+      "baseline_over_lambda_T": 1.69,
+      "tep_relevance": "Extends coherent optical-frequency metrology across intercontinental baselines exceeding the terrestrial correlation scale lambda_T ~ 4,200 km, establishing the link-budget prerequisite for continental-scale closed-loop (b_1 >= 1) optical holonomy triangles."
+    }
+  }
+}

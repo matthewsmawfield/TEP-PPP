@@ -24,7 +24,7 @@ PTB, and INRIM) along seven complementary axes:
      to extract the between-day excess standard deviation tau_DL and strictly contiguous true-UTC
      40,000 s Allan deviation excess sigma_exc(40 ks) (zero cross-day gap stitching, duty-cycle
      white-noise calibrated). Across the 8 non-interleaved clock pairs
-     (0 km -> 705 km -> 755 km -> 915 km), tau_DL increases monotonically with geodesic
+     (0 km -> 705 km -> 835.5 km -> 915 km), tau_DL increases monotonically with geodesic
      chord distance d_geo (Spearman rho = +0.927, p = 0.00094), and increases by
      +72% to +89% from NPL-PTB (d_geo = 705 km, L_fiber = 2,155 km, tau_DL = 9.65-10.61e-18)
      to INRIM-NPL (d_geo = 915 km, L_fiber = 1,808 km, tau_DL = 18.23e-18) even as the
@@ -33,7 +33,7 @@ PTB, and INRIM) along seven complementary axes:
   3. Simultaneous 5-Tide (M2, S2, N2, K1, O1) and 6-Tide (+S1 at 24.00 h) Harmonic
      Regression on 600 s True-UTC Bins with 6-Hour Block and Whole-Day MJD-Date Permutations:
      Documents statistically significant lunar M2 (12.4206 h) modulation across the
-     705-755 km baselines (M2 > S2, Fisher combined chi^2_4 = 17.69, p = 0.0014 on raw 6-h
+     705-835.5 km baselines (M2 > S2, Fisher combined chi^2_4 = 17.69, p = 0.0014 on raw 6-h
      block permutation, chi^2_4 = 17.03, p = 0.0019 on daily-demeaned 6-h block permutation,
      and chi^2_4 = 12.41, p = 0.0146 under whole-day MJD-date permutation on the two 705 km
      homonuclear NPL-PTB pairs; the two homonuclear detections occur on disjoint uptime halves,
@@ -90,7 +90,7 @@ PTB, and INRIM) along seven complementary axes:
      cancels all per-clock variances algebraically, isolating a 705 km baseline
      floor of sigma_baseline = 7.30e-18 per link (remote/local variance ratio 2.73);
      a non-negative least-squares clock/link variance decomposition attributes
-     most of the 755-915 km elevation to INRIM-ITYb1 wander (19.55e-18) while a
+     most of the 835.5-915 km elevation to INRIM-ITYb1 wander (19.55e-18) while a
      coherent +3.5 to +5.2e-18 remote residual survives leave-INRIM-out refits.
      Diurnal/semidiurnal mode exclusion (f > 30 uHz, 41 modes) leaves the
      localisation errors at 704-1,285 km, ruling out a shared European diurnal
@@ -125,6 +125,7 @@ from scipy.optimize import nnls
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from scripts.utils.strict_json import dumps_strict
 from scripts.steps.step_80_clock_field_localisation import (
     candidate_grid,
     estimate_separation,
@@ -166,8 +167,8 @@ PUBLISHED_TABLE_II = {
     "NPL_YbE3-PTB_Yb_CombKnoten": {"published_birge": 1.13, "baseline_km": 705.0, "fiber_km": 2155.0, "arch": "Ion x Ion (remote)"},
     "PTB_Yb_CombKnoten-NPL_Sr1": {"published_birge": 2.15, "baseline_km": 705.0, "fiber_km": 2155.0, "arch": "Ion x Lattice (remote)"},
     "NPL_Sr1-PTB_Sr3_CombKnoten": {"published_birge": 4.51, "baseline_km": 705.0, "fiber_km": 2155.0, "arch": "Lattice x Lattice (remote)"},
-    "PTB_Yb_CombKnoten-INRIM_ITYb1": {"published_birge": 1.55, "baseline_km": 755.0, "fiber_km": 2393.0, "arch": "Ion x Lattice (remote)"},
-    "INRIM_ITYb1-PTB_Sr3_CombKnoten": {"published_birge": 1.68, "baseline_km": 755.0, "fiber_km": 2393.0, "arch": "Lattice x Lattice (remote)"},
+    "PTB_Yb_CombKnoten-INRIM_ITYb1": {"published_birge": 1.55, "baseline_km": 835.5, "fiber_km": 2393.0, "arch": "Ion x Lattice (remote)"},
+    "INRIM_ITYb1-PTB_Sr3_CombKnoten": {"published_birge": 1.68, "baseline_km": 835.5, "fiber_km": 2393.0, "arch": "Lattice x Lattice (remote)"},
     "INRIM_ITYb1-NPL_Sr1": {"published_birge": 1.26, "baseline_km": 915.0, "fiber_km": 1808.0, "arch": "Lattice x Lattice (remote)"},
 }
 
@@ -1229,7 +1230,7 @@ def main() -> None:
             },
         }
 
-    # Distance scaling across the 8 non-interleaved clock pairs (0 -> 705 -> 755 -> 915 km)
+    # Distance scaling across the 8 non-interleaved clock pairs (0 -> 705 -> 835.5 -> 915 km)
     non_interleaved = [k for k in PUBLISHED_TABLE_II if k != "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten"]
     d_geo_8 = np.array([PUBLISHED_TABLE_II[k]["baseline_km"] for k in non_interleaved])
     tau_dl_8 = np.array([dl_table[k]["excess_daily_std_tau_DL_1e18"] for k in non_interleaved])
@@ -1591,7 +1592,7 @@ def main() -> None:
             "n_nominal_p_lt_0_05": len(disjoint_correlations),
         },
     }
-    OUT.write_text(json.dumps(out, indent=2))
+    OUT.write_text(dumps_strict(out, indent=2))
     print(json.dumps(out["zero_fiber_705km_antiphase_coherence"], indent=2))
     print(json.dumps(out["zero_satellite_global_clock_field_localisation"], indent=2))
     print(f"Saved {OUT}")

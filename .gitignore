@@ -73,8 +73,10 @@ docs/_build/
 site/node_modules/
 site/dist/
 
-# Data — large raw data files
-data/
+# Data — large raw data files. Keep the directory itself visible so selected
+# manuscript-cited compact summaries can be released while bulk inputs stay ignored.
+data/*
+!data/optical_rocit_2022_summary.csv
 
 # Local reference & legacy archive dirs
 archive/
@@ -115,3 +117,6 @@ cline-runner*
 
 # Cleanup / hygiene rules
 .venv*/
+
+!results/
+!results/**

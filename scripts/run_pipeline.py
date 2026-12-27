@@ -100,6 +100,7 @@ STEPS = [
     Step("step_101_full_field_predictor.py", "Full-field spatiotemporal predictor (no detrending)", tags=frozenset({"heavy"})),
     Step("step_102_causal_deployable_p1_gate.py", "Causally-tuned deployable P1 gate", tags=frozenset({"heavy"})),
     Step("step_103_atomic_quartz_gradients.py", "Direct atomic-vs-quartz phase + independent gradients", tags=frozenset({"heavy"})),
+    Step("step_181b_rocit2022_and_2026_optical_links.py", "ROCIT 2022 optical-clock audit and 2026 long-haul link ledger", tags=frozenset({"heavy"})),
 ]
 
 
