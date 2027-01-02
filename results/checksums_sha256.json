@@ -131,6 +131,8 @@
   "results/outputs/step_181_european_optical_fiber_2023.json": "86efc75a9a9eae99a08a2450ad4edd89f01ade9dc919cff4b2bf9c434c49fe2c",
   "results/outputs/step_181b_rocit2022_and_2026_optical_links.json": "29795d770e90448ec62470f996c64b0bc8a866847d7f791796f7e9e514667660",
   "results/outputs/step_181c_mask_preserving_null.json": "ef13704bf76f788cfe28f07e66f9d3f6ca77a9c15478f53f6a81f206e2d29f80",
+  "results/outputs/step_181d_frozen_optical_hardening.json": "4fcf2ebdce665e83a490479221b59364fef47c08e57a33dd964fb990bc7722e6",
+  "results/outputs/step_181e_matched_domain_optical_localisation.json": "a01e3cdda2224fd8952cca353a92a486b57d616771d29f92311a12f154e4074c",
   "results/outputs/step_21_position_information.json": "61073b3721007d9f972e381c8a3ebd3a5d82532ad64d089eca3c7af7a0ae88b2",
   "results/outputs/step_23_pride_endtoend.json": "e9d877715e300b588b52a436dd559e632534d88fdcc58484f8bb05f6befbb9de",
   "results/outputs/step_24_degraded_geometry.json": "b5ee305bf757090112a407bc2eaf365e839a3c0cd65cf442dec4aecc541ba0c7",

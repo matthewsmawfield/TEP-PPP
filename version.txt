@@ -1,5 +1,6 @@
-v0.9 (Pune) — 27 December 2026 — 2022 ROCIT optical-clock audit (clock-confounded, non-decisive) and long-haul link constraints
+v0.10 (Pune) — 2 January 2027 — Cross-campaign optical-clock hardening, matched-domain localisation, and quartz-stratified GNSS bounds
 
-- Reanalysed the 2022 ROCIT eight-optical-clock campaign across all 12 valid links: the unadjusted remote-over-local between-day excess floor ratio is 1.82-3.04x, but the eight-clock NNLS decomposition explains R^2 = 97.10% of centred variance with clock terms alone (unanchored SYRTE-Sr2 and INRIM-ITYb1), so the contrast is clock-confounded and non-decisive; lunar M2 tests give 0/12 post-Holm detections.
-- Added the 2026 UK-Germany 2,220 km two-way optical-clock comparison and 7,100 km transatlantic coherent optical-frequency transfer constraints.
-- Verified full reproducibility of the 2022 ROCIT archive with unified DerSimonian-Laird summary bounds and standardized equation boxing and numbering.
+- Extended the optical-clock analysis across both the 2022 ROCIT and 2023 European fibre campaigns with uniform outlier cleaning and dependence-aware uncertainty estimates, replicating the zero-fibre 705 km anti-phase coherence out of sample while keeping the separate-clock control null in both years.
+- Added matched-domain optical-to-GNSS global localisation without gap-edge artifacts, localising the single-trap PTB optical pair across all four frequency and phase combinations (610–994 km) and the co-located PTB pair across three of four combinations.
+- Promoted oscillator-stratified global precise clock results isolating the multi-thousand-kilometre spatial correlation to quartz–quartz pairs (zero-shared-satellite R^2 = 0.402 versus 0.000 for atomic–atomic pairs) alongside closed-loop carrier-phase holonomy bounds.
+- Separated the replayable physics-fixed GNSS clock prior cleanly from the archived, non-replayable October 2026 adaptive benchmark ledger (now quarantined in an appendix alongside a pre-registered prospective protocol).

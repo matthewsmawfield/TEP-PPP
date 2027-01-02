@@ -1,0 +1,137 @@
+{
+  "step": "181e",
+  "title": "Matched-domain (matched fractional-frequency and matched integrated-phase) 43-mode optical-to-GNSS global localisation",
+  "runtime_environment": {
+    "python_version": "3.14.7",
+    "numpy_version": "2.5.5"
+  },
+  "frequency_band_uHz": [
+    10.0,
+    500.0
+  ],
+  "n_modes": 43,
+  "kernel_lambda_km": 4201.0,
+  "pairs": {
+    "PTB_Yb1E2_CombYb-PTB_Yb_CombKnoten": {
+      "laboratory": "PTB",
+      "n_optical_days": 45,
+      "matched_frequency_ionofree": {
+        "n_reference_stations": 366,
+        "surface_error_km": 989.4,
+        "p_err": 0.008,
+        "p_score": 0.002,
+        "even_modes_error_km": 515.1,
+        "odd_modes_error_km": 1469.4,
+        "geometry_null_median_error_km": 8878.6
+      },
+      "matched_frequency_precise": {
+        "n_reference_stations": 366,
+        "surface_error_km": 993.9,
+        "p_err": 0.004,
+        "p_score": 0.002,
+        "even_modes_error_km": 351.7,
+        "odd_modes_error_km": 1986.9,
+        "geometry_null_median_error_km": 9164.5
+      },
+      "matched_phase_ionofree": {
+        "n_reference_stations": 366,
+        "surface_error_km": 609.5,
+        "p_err": 0.012,
+        "p_score": 0.002,
+        "even_modes_error_km": 1029.3,
+        "odd_modes_error_km": 1514.0,
+        "geometry_null_median_error_km": 9070.4
+      },
+      "matched_phase_precise": {
+        "n_reference_stations": 366,
+        "surface_error_km": 665.3,
+        "p_err": 0.008,
+        "p_score": 0.002,
+        "even_modes_error_km": 145.1,
+        "odd_modes_error_km": 1647.1,
+        "geometry_null_median_error_km": 9037.5
+      }
+    },
+    "PTB_Yb_CombKnoten-PTB_Sr3_CombKnoten": {
+      "laboratory": "PTB",
+      "n_optical_days": 35,
+      "matched_frequency_ionofree": {
+        "n_reference_stations": 366,
+        "surface_error_km": 8225.3,
+        "p_err": 0.4391,
+        "p_score": 0.2176,
+        "even_modes_error_km": 8534.9,
+        "odd_modes_error_km": 9061.8,
+        "geometry_null_median_error_km": 9067.7
+      },
+      "matched_frequency_precise": {
+        "n_reference_stations": 366,
+        "surface_error_km": 1065.9,
+        "p_err": 0.018,
+        "p_score": 0.0539,
+        "even_modes_error_km": 645.2,
+        "odd_modes_error_km": 1394.9,
+        "geometry_null_median_error_km": 9190.8
+      },
+      "matched_phase_ionofree": {
+        "n_reference_stations": 366,
+        "surface_error_km": 1429.9,
+        "p_err": 0.0399,
+        "p_score": 0.002,
+        "even_modes_error_km": 3898.1,
+        "odd_modes_error_km": 1463.2,
+        "geometry_null_median_error_km": 8964.2
+      },
+      "matched_phase_precise": {
+        "n_reference_stations": 366,
+        "surface_error_km": 1174.7,
+        "p_err": 0.02,
+        "p_score": 0.002,
+        "even_modes_error_km": 1184.4,
+        "odd_modes_error_km": 11880.5,
+        "geometry_null_median_error_km": 8935.1
+      }
+    },
+    "NPL_YbE3-NPL_Sr1": {
+      "laboratory": "NPL",
+      "n_optical_days": 19,
+      "matched_frequency_ionofree": {
+        "n_reference_stations": 363,
+        "surface_error_km": 323.5,
+        "p_err": 0.002,
+        "p_score": 0.0359,
+        "even_modes_error_km": 13024.9,
+        "odd_modes_error_km": 1456.3,
+        "geometry_null_median_error_km": 9220.9
+      },
+      "matched_frequency_precise": {
+        "n_reference_stations": 363,
+        "surface_error_km": 4719.9,
+        "p_err": 0.1657,
+        "p_score": 0.6427,
+        "even_modes_error_km": 15760.2,
+        "odd_modes_error_km": 7030.0,
+        "geometry_null_median_error_km": 8882.9
+      },
+      "matched_phase_ionofree": {
+        "n_reference_stations": 363,
+        "surface_error_km": 11142.1,
+        "p_err": 0.6627,
+        "p_score": 0.002,
+        "even_modes_error_km": 11644.9,
+        "odd_modes_error_km": 10787.4,
+        "geometry_null_median_error_km": 9173.7
+      },
+      "matched_phase_precise": {
+        "n_reference_stations": 363,
+        "surface_error_km": 11116.7,
+        "p_err": 0.6327,
+        "p_score": 0.002,
+        "even_modes_error_km": 11350.7,
+        "odd_modes_error_km": 10946.9,
+        "geometry_null_median_error_km": 9146.2
+      }
+    }
+  },
+  "runtime_seconds": 29.87
+}

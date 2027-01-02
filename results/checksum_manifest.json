@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-27T12:45:55.706776+00:00",
+  "generated": "2027-01-02T13:00:31.850210+00:00",
   "project": "TEP-PPP",
-  "version": "0.9",
+  "version": "0.10",
   "codename": "Pune",
   "files": {
     "results/figures/step_06_falsification.png": {
@@ -663,6 +663,16 @@
       "sha256": "ef13704bf76f788cfe28f07e66f9d3f6ca77a9c15478f53f6a81f206e2d29f80",
       "size_bytes": 97875,
       "modified": "2026-11-02T02:50:49"
+    },
+    "results/outputs/step_181d_frozen_optical_hardening.json": {
+      "sha256": "4fcf2ebdce665e83a490479221b59364fef47c08e57a33dd964fb990bc7722e6",
+      "size_bytes": 315189,
+      "modified": "2027-01-02T15:59:06"
+    },
+    "results/outputs/step_181e_matched_domain_optical_localisation.json": {
+      "sha256": "a01e3cdda2224fd8952cca353a92a486b57d616771d29f92311a12f154e4074c",
+      "size_bytes": 4207,
+      "modified": "2027-01-02T15:57:52"
     },
     "results/outputs/step_21_position_information.json": {
       "sha256": "61073b3721007d9f972e381c8a3ebd3a5d82532ad64d089eca3c7af7a0ae88b2",

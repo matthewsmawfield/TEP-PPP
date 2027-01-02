@@ -1271,11 +1271,40 @@ def main() -> int:
             problems.append("Step 181b 2026 long-haul optical-link static/RMS bounds not quoted in manuscript")
         import hashlib
         cs_ledger = json.loads((ROOT / "results" / "checksums_sha256.json").read_text())
-        for step_fn in ("step_167_clocktype_gravitational_phase.json", "step_181_european_optical_fiber_2023.json", "step_181b_rocit2022_and_2026_optical_links.json"):
+        for step_fn in (
+            "step_167_clocktype_gravitational_phase.json",
+            "step_181_european_optical_fiber_2023.json",
+            "step_181b_rocit2022_and_2026_optical_links.json",
+            "step_181d_frozen_optical_hardening.json",
+        ):
             sp = OUT / step_fn
             sha = hashlib.sha256(sp.read_bytes()).hexdigest()
             if cs_ledger.get(f"results/outputs/{step_fn}") != sha:
                 problems.append(f"{step_fn} SHA-256 out of sync with results/checksums_sha256.json")
+        s181d = load("step_181d_frozen_optical_hardening.json")
+        if not all(s181d["interpretation_gates"].values()):
+            problems.append("Step 181d optical-clock hardening gates do not all pass")
+        ap_can = s181d["antiphase"]["canonical_sub_mhz_500uHz"]
+        ap_22 = ap_can["2022"]["observed"]
+        ap_meta = ap_can["cross_campaign_synthesis"]["pooled_windows"]
+        dl_23 = s181d["tau_dl_frozen_cross_campaign"]["summaries"]["2023_non_interleaved_8pairs_primary"]
+        dl_hac = dl_23["by_uncertainty_scale"]["100s_HAC_NW"]["spearman_all_links"]
+        fc_181d = s181d["tau_dl_frozen_cross_campaign"]["fourclock_cancellation_hardened"]["simultaneous_common_epoch_exact_cancellation"]
+        loc_181d = s181d["colored_noise_localisation_null"]
+        m2_3h_181d = s181d["tidal"]["2023"]["_summary_remote_signal_links_m2_wcb_daily_demeaned_4tide_ge3h_nonstub"]
+        spec_181d = s181d["antiphase"]["apparatus_specificity_separate_clock_null_control"]["2023_W_3h_f_le_500uHz"]
+        for tok in (
+            f"{ap_22['mean_pa']:.3f}",
+            f"{ap_meta['mean_pa']:.3f}",
+            f"{dl_23['remote_over_colocated_mean_ratio']:.2f}",
+            f"+{dl_hac['rho']:.3f}",
+            f"{fc_181d['dl_baseline_floor_std_1e18']:.2f}",
+            f"{loc_181d['joint_max_error_p_colored_null']:.5f}",
+            f"{m2_3h_181d['min_p_holm_remote']:.4f}",
+            f"+{spec_181d['mean_pa']:.3f}",
+        ):
+            if tok not in text:
+                problems.append(f"Step 181d hardened optical-clock token {tok!r} not quoted in manuscript")
         wf = s181.get("contemporaneous_optical_gnss_waveform_correlations") or {}
         if wf:
             for wk in (

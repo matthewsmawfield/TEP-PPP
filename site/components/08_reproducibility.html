@@ -12,7 +12,7 @@
  GitHub Repository: <a href="https://github.com/matthewsmawfield/TEP-PPP">github.com/matthewsmawfield/TEP-PPP</a>
  </p>
  <p>
- The repository contains a deterministic, version-controlled analysis pipeline. The numbered scripts (<code>step_01</code>..<code>step_181</code> plus <code>step_181b</code> and the archived ROCIT summary table <code>data/optical_rocit_2022_summary.csv</code>) record a complete chronological log of every analysis run &mdash; pre-registered evaluations, primary analyses, adversarial null controls, and exploratory checks alike &mdash; so that readers can enumerate the full set of tests rather than a selected subset, organised into five evidentiary pillars: (i) <em>data acquisition, preprocessing, and common-mode control batteries</em> on broadcast and precise products (Steps 01–03c, 06, 10–19, 32, 38, 40, 45–45b); (ii) <em>physical field characterisation and geometry-free channels</em>, including cross-spectral phase alignment, cross-constellation satellite-clock pairs, sub-diurnal CMB-axis aperture synthesis, oscillator-class screening, co-located monument differentials, and the 65-day European optical-fibre clock network reanalysis (Steps 27, 50, 53, 58–59, 65–65d, 75–80, 98, 103, 137, 158–167, 178–179, 181); (iii) <em>causal clock outage bridging and timing holdover</em> across EUREF and multi-year global archives (Steps 25, 34, 55–56, 60, 85–90, 96, 104b, 140, 153); (iv) <em>degraded-geometry positioning and blind localisation</em> across raw-observation code SPP, production PRIDE-PPP-AR, and carrier-phase outage solves (Steps 22–23, 26, 33/39, 44, 48, 52, 57, 62, 99, 106); and (v) <em>the 68-station NTRIP observatory, archived sealed-weight scores and prospective clean-origin protocol</em> (Steps 37–37c, 168–174, 180). The
+ The repository contains a deterministic, version-controlled analysis pipeline. The numbered scripts (<code>step_01</code>..<code>step_182</code>, including <code>step_181b</code>, <code>step_181c</code>, <code>step_181d</code>, <code>step_181e</code>, and the archived ROCIT summary table <code>data/optical_rocit_2022_summary.csv</code>) record a complete chronological log of every analysis run &mdash; pre-registered evaluations, primary analyses, adversarial null controls, and exploratory checks alike &mdash; so that readers can enumerate the full set of tests rather than a selected subset, organised into five evidentiary pillars: (i) <em>data acquisition, preprocessing, and common-mode control batteries</em> on broadcast and precise products (Steps 01–03c, 06, 10–19, 32, 38, 40, 45–45b); (ii) <em>physical field characterisation and geometry-free channels</em>, including cross-spectral phase alignment, cross-constellation satellite-clock pairs, sub-diurnal CMB-axis aperture synthesis, oscillator-class screening, co-located monument differentials, and the 2022/2023 European optical-fibre clock network reanalysis and frozen hardening (Steps 27, 50, 53, 58–59, 65–65d, 75–80, 98, 103, 137, 158–167, 178–179, 181–181e); (iii) <em>causal clock outage bridging and timing holdover</em> across EUREF and multi-year global archives (Steps 25, 34, 55–56, 60, 85–90, 96, 104b, 140, 153); (iv) <em>degraded-geometry positioning and blind localisation</em> across raw-observation code SPP, production PRIDE-PPP-AR, and carrier-phase outage solves (Steps 22–23, 26, 33/39, 44, 48, 52, 57, 62, 99, 106); and (v) <em>the 68-station NTRIP observatory, archived sealed-weight scores and prospective clean-origin protocol</em> (Steps 37–37c, 168–174, 180, 182). The
  Kalman-filter simulations (Steps 04, 07, 20) are exploratory and not relied on for any claim.
  The driver <code>scripts/run_pipeline.py</code> runs a curated subset through Step 103. Later analyses have separate entry points and input requirements.
  </p>
@@ -22,8 +22,8 @@
  <a href="https://github.com/matthewsmawfield/TEP-PPP" target="_blank">project repository</a>
  under CC-BY 4.0
  (<a href="https://doi.org/10.5281/zenodo.23704945" target="_blank">DOI: 10.5281/zenodo.23704945</a>).
- The full codebase and execution environment are identical to the published version.
- Version: v0.9 (Pune), initially published 29 October 2026; last updated 27 December 2026.
+ The full codebase and execution environment are identical to the published version for all replayable pipeline steps (archived non-replayable October 2026 RRR raw streams are quarantined in Appendix A.21).
+ Version: v0.10 (Pune), initially published 29 October 2026; last updated 2 January 2027.
  </p>
 
  <h4>Repository Structure</h4>
@@ -38,7 +38,7 @@ TEP-PPP/
 │   ├── gps_web.py                  # FastAPI server, 1 Hz EKF, Rolling-Ridge Refit, PPP-AR
 │   └── static/                     # Live Skill Observatory web dashboard (HTML/JS/CSS)
 ├── scripts/
-│   ├── steps/                      # Numbered analysis steps (step_01 .. step_181)
+│   ├── steps/                      # Numbered analysis steps (step_01 .. step_182)
 │   ├── lib/                        # PPP estimators, kernel, NTRIP &amp; OS Net clients
 │   ├── live/                       # Real-time 68-station NTRIP kriging server &amp; product fetcher
 │   ├── utils/                      # Logging, plot style
@@ -98,8 +98,14 @@ TEP-PPP/
  <tr style="border-bottom: 1px solid #d0d7e0; background: #f8f9fb;">
  <td style="padding: 0.5em;">2023 European optical-fibre clock comparison campaign (65 days, 1 Hz)</td>
  <td style="padding: 0.5em;">NPL / LNE-OP (SYRTE) / PTB / INRIM (Pizzocaro et al. 2026 [22])</td>
- <td style="padding: 0.5em;">Zenodo <code>10.5281/zenodo.16539534</code> (Pipeline Step 181)</td>
- <td style="padding: 0.5em;"><code>data/optical_fiber_2023/</code> &amp;<br><code>results/outputs/step_181_*.json</code></td>
+ <td style="padding: 0.5em;">Zenodo <code>10.5281/zenodo.16539534</code> (Steps 181, 181c, 181d, 181e)</td>
+ <td style="padding: 0.5em;"><code>data/optical_fiber_2023/</code> &amp;<br><code>results/outputs/step_181_*.json</code>, <code>step_181e_*.json</code></td>
+ </tr>
+ <tr style="border-bottom: 1px solid #d0d7e0;">
+ <td style="padding: 0.5em;">2022 European ROCIT optical-clock campaign (44 days, 1 Hz)</td>
+ <td style="padding: 0.5em;">NPL / LNE-OP (SYRTE) / PTB / INRIM (Lindvall, Pizzocaro et al. 2025 [23])</td>
+ <td style="padding: 0.5em;">Zenodo <code>10.5281/zenodo.17107693</code> (Steps 181b, 181d)</td>
+ <td style="padding: 0.5em;"><code>data/optical_rocit_2022_summary.csv</code> &amp;<br><code>results/outputs/step_181b_*.json</code>, <code>step_181d_*.json</code></td>
  </tr>
  </tbody>
  </table>
@@ -128,21 +134,26 @@ python scripts/reproduce.py --verify-only
  </div>
 
  <h4>Checking the historical scores (Step 174)</h4>
- <p>From the repository root, run <code>python scripts/check_sealed_records.py</code>. This checks the 24 retrospective origins, matches the 120 first-window scores by envelope and window identifier, and counts the 7,262 recorded envelope&ndash;window pairs. The strict-future result is available as a summary over 7,140 pairs. Section 3.9 reports the difference between the two first-window records.</p>
+ <p>From the repository root, run <code>python scripts/check_sealed_records.py</code>. This checks the 24 retrospective origins, matches the 120 first-window scores by envelope and window identifier, and counts the 7,262 recorded envelope&ndash;window pairs. The strict-future result is available as a summary over 7,140 pairs. Appendix A.21 reports the difference between the two first-window records.</p>
  <p>A full replay would require the 40 original input windows ending at window 1793132392, the subsequent observations, the envelope manifests, frozen weights and original anchor log. The release contains neither those inputs nor the per-epoch arrays needed to reconstruct them. The stored 122-link chain status records the original check. Readers cannot independently verify the seals, their timing or the raw-data scores from these summaries.</p>
 
  <h4>Prospective replay and preregistration verification (Steps 180 and 182)</h4>
  <p>To eliminate reliance on uncommitted historical raw archives, the forward-prediction protocol is preregistered under cryptographic seal in Step 180 (commitment SHA-256 <code>e12f4d5fd07d5c93af57d8187d9fbd0c31f09b7e62837aefcfac1baaa604aaaf</code>, committed 2026-10-29T22:26:27Z). Step 182 (<code>python scripts/steps/step_182_prospective_forward_score.py</code>) reconstructs weights from archived windows. Scoring is restricted to epochs after both commitment and the end of the holdout used to select the ridge penalty. The scorer omits completed-window centring and stops if a required training Gram matrix is unavailable. The decision uses non-overlapping one-step windows with sufficient eligible epochs. A custom cutoff is recorded separately. This replay does not authenticate live envelopes. The synthetic test (<code>pytest tests/test_step_182_prospective.py</code>) checks training, cutoff enforcement and the effect of changing later predictions.</p>
- <h4>Additional analyses with separately staged inputs</h4>
+ <h4>Additional analyses with separately staged inputs (Steps 178–182)</h4>
  <div class="code-block" style="background: #f5f7fa; padding: 1em; border: 1px solid #d0d7e0; overflow-x: auto;">
 <pre>
-# Re-run the satellite-scale reconciliation (Step 178), CMB-axis cluster
-# robustness (Step 179), clean-origin prospective preregistration (Step 180),
-# and 65-day European optical-fibre clock network reanalysis (Step 181)
+# Re-run satellite-scale reconciliation (Step 178), CMB-axis cluster
+# robustness (Step 179), clean-origin prospective preregistration and scoring
+# (Steps 180, 182), and the 2022/2023 European optical-clock audits (Steps 181–181e)
 python scripts/steps/step_178_satellite_scale_reconciliation.py
 python scripts/steps/step_179_axis_robustness.py
 python scripts/steps/step_180_prospective_preregistration.py
 python scripts/steps/step_181_european_optical_fiber_2023.py
+python scripts/steps/step_181b_rocit2022_and_2026_optical_links.py
+python scripts/steps/step_181c_mask_preserving_null.py
+python scripts/steps/step_181d_frozen_optical_hardening.py
+python scripts/steps/step_181e_matched_domain_optical_localisation.py
+python scripts/steps/step_182_prospective_forward_score.py
 </pre>
  </div>
  <h4>System Requirements</h4>
